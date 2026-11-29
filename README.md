@@ -21,11 +21,15 @@
 ncu-course-helper/
 ├── main.py                 # Python 課程爬蟲與資料解析腳本
 ├── requirements.txt         # Python 爬蟲依賴庫
-├── index.html              # 前端網頁排課模擬器（包含 HTML、CSS 與 JS）
-├── courses_processed.json   # 爬蟲產出的結構化課程資料庫 (JSON 格式)
-├── 1142/                   # 歷年/特定學期資料備份目錄 (如 114-2 學期)
+├── index.html              # 1152 學期前端網頁排課模擬器
+├── courses_processed.json   # 1152 學期結構化課程資料
+├── courses_backup.xml      # 1152 學期原始課程資料備份
+├── 1151/                   # 1151 學期網頁與課程資料備份
+├── 1142/                   # 114-2 學期網頁與課程資料備份
 └── s/                      # 輔助資料與測試 CSV/HTML 目錄
 ```
+
+根目錄網站讀取根目錄的課程資料；歷史學期請從對應資料夾的 `index.html` 開啟，該網頁會讀取同資料夾內的課程資料。
 
 ---
 
