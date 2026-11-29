@@ -271,10 +271,13 @@
 
   function close(){
     if(!dialog) return;
+    // Removing focus from a hidden dialog avoids Safari keeping focus in an invisible layer.
+    const wasInside=dialog.contains(document.activeElement);
+    if(wasInside && document.activeElement.blur) document.activeElement.blur();
     dialog.hidden=true;
     document.body.classList.remove('ncu-room-open');
     hideBackgroundToggle(false);
-    if(restoreFocus && document.contains(restoreFocus)) restoreFocus.focus();
+    if(restoreFocus && document.contains(restoreFocus)) restoreFocus.focus({preventScroll:true});
   }
   function open(){
     if(!dialog)return;
@@ -312,6 +315,7 @@
       '.ncu-room-controls label{font-size:14px;font-weight:600}',
       '.ncu-room-controls input{flex:1;min-width:145px;max-width:350px;padding:9px 10px;border:1px solid #cbd5e1;border-radius:7px;font-size:15px}',
       '.ncu-room-search{padding:9px 16px;border:0;border-radius:7px;background:#2563eb;color:#fff;font-size:14px;cursor:pointer}',
+      '.ncu-room-dismiss,.ncu-room-bottom-actions{display:none}',
       '.ncu-room-status{font-size:13px;color:#475569;padding:0 18px 10px;min-height:18px}',
       '.ncu-room-scroll{flex:1;min-height:0;margin:0 12px;overflow:auto;overscroll-behavior:contain;border:1px solid #e2e8f0;border-radius:8px}',
       '.ncu-room-grid{display:grid;grid-template-columns:46px repeat(7,minmax(105px,1fr));grid-auto-rows:minmax(60px,auto);min-width:800px;gap:1px;background:#dbe3ec}',
@@ -349,6 +353,9 @@
       '.ncu-room-controls label{width:100%;font-size:13px}',
       '.ncu-room-controls input{font-size:16px!important;min-width:0;width:0;max-width:none;flex:1;min-height:44px;box-sizing:border-box}',
       '.ncu-room-search{min-width:64px;min-height:44px;font-size:14px}',
+      '.ncu-room-dismiss{display:inline-flex;align-items:center;justify-content:center;min-width:64px;min-height:44px;padding:8px 10px;flex-shrink:0;box-sizing:border-box;border:1px solid #94a3b8;border-radius:7px;background:#fff;color:#334155;font-size:14px;font-weight:700;cursor:pointer;touch-action:manipulation}',
+      '.ncu-room-bottom-actions{display:flex;flex-shrink:0;justify-content:stretch;padding:7px 12px calc(10px + env(safe-area-inset-bottom,0px));background:white;border-top:1px solid #e2e8f0}',
+      '.ncu-room-bottom-close{width:100%;min-height:46px;border:1px solid #bfdbfe;border-radius:9px;background:#eff6ff;color:#1d4ed8;font-size:15px;font-weight:700;cursor:pointer;touch-action:manipulation}',
       '.ncu-room-suggestions{flex-shrink:0;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding:3px 12px 8px;max-height:56px;min-height:0}',
       '.ncu-room-suggestion{min-height:44px;flex-shrink:0;white-space:nowrap}',
       '.ncu-room-status{flex-shrink:0;padding:4px 12px 9px!important;font-size:12px;min-height:0}',
@@ -366,7 +373,7 @@
       '.ncu-room-mobile-course small{font-size:12px;color:#475569}',
       '.ncu-room-empty{font-size:13px;color:#64748b;padding:10px 0}',
       '.ncu-room-scroll{display:none!important}',
-      '.ncu-room-note{flex-shrink:0;padding:7px 12px calc(7px + env(safe-area-inset-bottom,0px))!important;font-size:11px;line-height:1.35;border-top:1px solid #e2e8f0}',
+      '.ncu-room-note{flex-shrink:0;padding:7px 12px 6px!important;font-size:11px;line-height:1.35;border-top:1px solid #e2e8f0}',
       '}',
       '@media(max-width:768px) and (max-height:440px){.ncu-room-note{display:none}}'
     ].join('\n');
@@ -393,17 +400,23 @@
       '<div class="ncu-room-title"><h2>教室課表</h2><button type="button" class="ncu-room-close" aria-label="關閉">×</button></div>',
       '<div class="ncu-room-controls"><label for="ncu-room-input">教室</label>',
       '<input id="ncu-room-input" type="search" inputmode="search" autocapitalize="characters" spellcheck="false" autocomplete="off" placeholder="例如 E1-123">',
-      '<button id="ncu-room-search" class="ncu-room-search" type="button">查詢</button></div>',
+      '<button id="ncu-room-search" class="ncu-room-search" type="button">查詢</button>',
+      '<button id="ncu-room-dismiss" class="ncu-room-dismiss" type="button" aria-label="關閉教室課表">關閉</button></div>',
 
       '<div class="ncu-room-status" id="ncu-room-status" aria-live="polite">請輸入或選擇教室。</div>',
       '<div class="ncu-room-results" id="ncu-room-results" aria-label="教室搜尋結果"></div>',
       '<div class="ncu-room-mobile" id="ncu-room-mobile" hidden><div id="ncu-room-days" class="ncu-room-days" role="tablist" aria-label="選擇星期"></div><div id="ncu-room-day-view" class="ncu-room-day-view"></div></div>',
       '<div class="ncu-room-scroll" id="ncu-room-scroll" hidden><div class="ncu-room-grid" id="ncu-room-grid"></div></div>',
       '<div class="ncu-room-note">依該學期公布的課程資料整理，並非教室借用紀錄或空堂保證。點選課程可查看學校資訊。</div>',
+      '<div class="ncu-room-bottom-actions"><button type="button" class="ncu-room-bottom-close" aria-label="關閉教室課表並返回選課">返回選課頁面</button></div>',
       '</section>'
     ].join('');
     document.body.appendChild(dialog);
-    dialog.querySelector('.ncu-room-close').addEventListener('click',close);
+    dialog.querySelectorAll('.ncu-room-close, .ncu-room-dismiss, .ncu-room-bottom-close')
+      .forEach(button=>button.addEventListener('click',event=>{
+        event.preventDefault();
+        close();
+      }));
     dialog.addEventListener('click',event=>{if(event.target===dialog)close();});
     document.getElementById('ncu-room-search').addEventListener('click',search);
     const input=document.getElementById('ncu-room-input');
