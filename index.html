@@ -1364,7 +1364,7 @@
                         <div class="form-group"><label>學制</label><select id="userSystem" onchange="saveAndRefresh()"><option value="學士班">學士班</option><option value="碩士班">碩士班</option><option value="博士班">博士班</option></select></div>
                         <div class="form-group"><label>學院</label><select id="userCollege" onchange="updateDeptOptions()"></select></div>
                     </div>
-                    <div class="form-group"><label>系所</label><select id="userDept" onchange="saveAndRefresh()"></select></div>
+                    <div class="form-group"><label>系所</label><select id="userDept" onchange="updateClassOptions(); saveAndRefresh()"></select></div>
                     <div class="form-group"><label>學程 / 第二專長 (可多選)</label><div id="userProgramContainer" class="multi-select-box" onchange="saveAndRefresh()"></div></div>
                     <div class="row">
                         <div class="form-group"><label>年級</label><select id="userGrade" onchange="saveAndRefresh()"><option value="1">一年級</option><option value="2">二年級</option><option value="3">三年級</option><option value="4">四年級</option></select></div>
@@ -1641,9 +1641,9 @@
                 collegeSel.appendChild(opt);
             });
             collegeSel.value = "工學院";
-            updateDeptOptions();
+            updateDeptOptions(false); // 初始化時不要覆蓋已儲存的身分設定
         }
-        function updateDeptOptions() {
+        function updateDeptOptions(shouldSave = true) {
             const college = document.getElementById('userCollege').value;
             const deptSel = document.getElementById('userDept');
             const depts = NCU_STRUCTURE[college] || [];
@@ -1657,7 +1657,8 @@
             });
             if (depts.includes(currentVal)) deptSel.value = currentVal;
             else if (depts.length > 0) deptSel.selectedIndex = 0;
-            saveAndRefresh(); // 確保在所有選項更新後再刷新列表
+            updateClassOptions();
+            if (shouldSave) saveAndRefresh(); // 使用者更換學院時才儲存
         }
         function initProgramSelect() {
             const container = document.getElementById('userProgramContainer');
@@ -1686,38 +1687,49 @@
                 div.appendChild(input); div.appendChild(span); container.appendChild(div);
             });
         }
-        // [NEW] Function to dynamically update class options based on selected department
-        function updateClassOptions() {
+        // 班級是使用者身分，不應因課程缺少分發條件就被清除。
+        // 1152 課程資料的班級規則並不完整，因此 A/B/C 一律可供使用者選擇。
+        function updateClassOptions(preferredClass) {
             const dept = document.getElementById('userDept').value;
             const classSel = document.getElementById('userClass');
-            const currentVal = classSel.value;
-            classSel.innerHTML = "";
+            const previousValue = preferredClass === undefined ? classSel.value : preferredClass;
+            const classSet = new Set(['A', 'B', 'C']);
 
-            if (!dept || allCourses.length === 0) {
-                classSel.innerHTML = '<option value="">-</option>';
-                return;
+            // 若有其他班級（例如 D 班），仍從該系的課程規則補入。
+            if (dept) {
+                allCourses.forEach(course => {
+                    const belongsToDept = course.dept_name === dept ||
+                        (course.sources || []).some(src => src.dept === dept);
+                    (course.rules_parsed || []).forEach(group => {
+                        const rules = group.rules || {};
+                        if (!rules.class || !Array.isArray(rules.class.values)) return;
+                        const explicitlyTargetsDept = rules.dept &&
+                            Array.isArray(rules.dept.values) &&
+                            rules.dept.values.includes(dept);
+                        if (!belongsToDept && !explicitlyTargetsDept) return;
+                        rules.class.values.forEach(value => {
+                            const code = String(value).trim().toUpperCase().replace(/班$/, '');
+                            if (/^[A-Z]$/.test(code)) classSet.add(code);
+                        });
+                    });
+                });
             }
 
-            const classSet = new Set();
-            // [REVISED] The class information is inside `rules_parsed`.
-            // We need to iterate through all courses and their rules to find the classes for a given department.
-            allCourses.forEach(course => {
-                if (!course.rules_parsed || course.rules_parsed.length === 0) return;
-
-                course.rules_parsed.forEach(group => {
-                    const r = group.rules;
-                    // Check if the rule is for the selected department
-                    const isDeptMatch = r.dept && r.dept.values.includes(dept);
-                    if (isDeptMatch && r.class && r.class.values) {
-                        r.class.values.forEach(classVal => classSet.add(classVal));
-                    }
-                });
+            classSel.innerHTML = '';
+            const classes = Array.from(classSet).sort();
+            classes.forEach(c => {
+                const option = document.createElement('option');
+                option.value = c;
+                option.textContent = c + '班';
+                classSel.appendChild(option);
             });
+            const unassigned = document.createElement('option');
+            unassigned.value = '';
+            unassigned.textContent = '不分班';
+            classSel.appendChild(unassigned);
 
-            const sortedClasses = Array.from(classSet).sort();
-            sortedClasses.forEach(c => classSel.innerHTML += `<option value="${c}">${c}班</option>`);
-            if (sortedClasses.length === 0) classSel.innerHTML = '<option value="">不分班</option>';
-            if (sortedClasses.includes(currentVal)) classSel.value = currentVal;
+            // 保留使用者選的班級（包含不分班），不要因切換其他選項而重設。
+            classSel.value = classes.includes(previousValue) || previousValue === '' ? previousValue : 'A';
         }
         function getUserProfile() {
             const checkedProgs = Array.from(document.querySelectorAll('#userProgramContainer input:checked')).map(cb => cb.value);
@@ -1732,7 +1744,6 @@
             };
         }
         function saveAndRefresh() { 
-            updateClassOptions(); // 當任何設定變動時，都重新檢查班級選項
             saveProfileToLocal(); 
             updateProfileSummary(); 
             renderCourseList(); }
@@ -2605,14 +2616,12 @@
                     if (p.college && document.querySelector(`#userCollege option[value="${p.college}"]`)) {
                         document.getElementById('userCollege').value = p.college;
                     }
-                    updateDeptOptions();
+                    updateDeptOptions(false);
                     if (p.dept && document.querySelector(`#userDept option[value="${p.dept}"]`)) {
                         document.getElementById('userDept').value = p.dept;
                     }
                     if (p.grade) document.getElementById('userGrade').value = p.grade;
-                    if (p.class && document.querySelector(`#userClass option[value="${p.class}"]`)) {
-                        document.getElementById('userClass').value = p.class;
-                    }
+                    updateClassOptions(p.class); // 系所還原後才能正確還原班級
                     if (p.identity) document.getElementById('userIdentity').value = p.identity;
                     if (p.parity) document.getElementById('userParity').value = p.parity;
                     if (p.system) document.getElementById('userSystem').value = p.system;
@@ -2630,7 +2639,7 @@
             updateDeptOptions();
             document.getElementById('userDept').value = '機械工程學系';
             document.getElementById('userGrade').value = '1';
-            document.getElementById('userClass').value = 'B';
+            updateClassOptions('B');
             document.getElementById('userParity').value = 'odd';
         }
 
