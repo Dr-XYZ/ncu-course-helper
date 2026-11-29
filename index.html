@@ -2603,11 +2603,11 @@
         function saveProfileToLocal() {
             const p = getUserProfile();
             p.college = document.getElementById('userCollege').value;
-            localStorage.setItem('ncu_profile', JSON.stringify(p));
+            localStorage.setItem('ncu_profile_1152', JSON.stringify(p));
         }
 
                 function loadProfileFromLocal() {
-            const saved = localStorage.getItem('ncu_profile');
+            const saved = localStorage.getItem('ncu_profile_1152');
             if (saved) {
                 try {
                     const p = JSON.parse(saved);
@@ -2642,14 +2642,14 @@
             document.getElementById('userParity').value = 'odd';
         }
 
-        function saveScheduleToLocal() { localStorage.setItem('ncu_schedule', JSON.stringify(mySchedule)); }
+        function saveScheduleToLocal() { localStorage.setItem('ncu_schedule_1152', JSON.stringify(mySchedule)); }
         function loadScheduleFromLocal() {
-            const saved = localStorage.getItem('ncu_schedule');
+            const saved = localStorage.getItem('ncu_schedule_1152');
             if (saved) { try { mySchedule = JSON.parse(saved); } catch (e) { } }
         }
-        function saveWishlistToLocal() { localStorage.setItem('ncu_wishlist', JSON.stringify(myWishlist)); }
+        function saveWishlistToLocal() { localStorage.setItem('ncu_wishlist_1152', JSON.stringify(myWishlist)); }
         function loadWishlistFromLocal() {
-            const saved = localStorage.getItem('ncu_wishlist');
+            const saved = localStorage.getItem('ncu_wishlist_1152');
             if (saved) { try { myWishlist = JSON.parse(saved); } catch (e) { } }
         }
 
