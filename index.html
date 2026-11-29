@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="./room-timetable.js" defer></script>
     <title>NCU 智慧選課模擬</title>
     
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -1568,7 +1569,8 @@
                 const jsonData = await res.json();
                 
                 // [MODIFIED] Handle new JSON structure
-                allCourses = jsonData.courses; 
+                allCourses = jsonData.courses;
+                if (window.NCURoomTimetable) window.NCURoomTimetable.setCourses(allCourses); 
                 if (jsonData.last_update) {
                     // [FIX] 將 UTC 時間轉換為 UTC+8 (台灣時間) 顯示
                     const utcDate = new Date(jsonData.last_update);
