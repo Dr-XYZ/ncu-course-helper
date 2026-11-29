@@ -1367,7 +1367,7 @@
                     <div class="form-group"><label>系所</label><select id="userDept" onchange="updateClassOptions(); saveAndRefresh()"></select></div>
                     <div class="form-group"><label>學程 / 第二專長 (可多選)</label><div id="userProgramContainer" class="multi-select-box" onchange="saveAndRefresh()"></div></div>
                     <div class="row">
-                        <div class="form-group"><label>年級</label><select id="userGrade" onchange="saveAndRefresh()"><option value="1">一年級</option><option value="2">二年級</option><option value="3">三年級</option><option value="4">四年級</option></select></div>
+                        <div class="form-group"><label>年級</label><select id="userGrade" onchange="updateClassOptions(); saveAndRefresh()"><option value="1">一年級</option><option value="2">二年級</option><option value="3">三年級</option><option value="4">四年級</option></select></div>
                         <div class="form-group"><label>班級</label><select id="userClass" onchange="saveAndRefresh()"><option value="A">A班</option><option value="B">B班</option><option value="C">C班</option></select></div>
                     </div>
                     <div class="row">
@@ -1687,49 +1687,49 @@
                 div.appendChild(input); div.appendChild(span); container.appendChild(div);
             });
         }
-        // 班級是使用者身分，不應因課程缺少分發條件就被清除。
-        // 1152 課程資料的班級規則並不完整，因此 A/B/C 一律可供使用者選擇。
+        // 依目前系所及年級的分發條件動態產生班級，不預設任何班別。
         function updateClassOptions(preferredClass) {
             const dept = document.getElementById('userDept').value;
+            const grade = document.getElementById('userGrade').value;
             const classSel = document.getElementById('userClass');
             const previousValue = preferredClass === undefined ? classSel.value : preferredClass;
-            const classSet = new Set(['A', 'B', 'C']);
+            const classSet = new Set();
 
-            // 若有其他班級（例如 D 班），仍從該系的課程規則補入。
-            if (dept) {
-                allCourses.forEach(course => {
-                    const belongsToDept = course.dept_name === dept ||
-                        (course.sources || []).some(src => src.dept === dept);
-                    (course.rules_parsed || []).forEach(group => {
-                        const rules = group.rules || {};
-                        if (!rules.class || !Array.isArray(rules.class.values)) return;
-                        const explicitlyTargetsDept = rules.dept &&
-                            Array.isArray(rules.dept.values) &&
-                            rules.dept.values.includes(dept);
-                        if (!belongsToDept && !explicitlyTargetsDept) return;
-                        rules.class.values.forEach(value => {
-                            const code = String(value).trim().toUpperCase().replace(/班$/, '');
-                            if (/^[A-Z]$/.test(code)) classSet.add(code);
-                        });
+            allCourses.forEach(course => {
+                (course.rules_parsed || []).forEach(group => {
+                    const r = group.rules || {};
+                    if (!r.dept || r.dept.mode !== 'include' || !Array.isArray(r.dept.values) ||
+                        !r.dept.values.includes(dept)) return;
+                    if (!r.class || r.class.mode !== 'include' || !Array.isArray(r.class.values)) return;
+                    if (r.grade && Array.isArray(r.grade.values)) {
+                        const matchesGrade = r.grade.values.includes(grade);
+                        if ((r.grade.mode === 'include' && !matchesGrade) ||
+                            (r.grade.mode === 'exclude' && matchesGrade)) return;
+                    }
+                    r.class.values.forEach(value => {
+                        const className = String(value).trim();
+                        if (/^[A-Z]$/.test(className)) classSet.add(className);
                     });
                 });
-            }
+            });
 
             classSel.innerHTML = '';
             const classes = Array.from(classSet).sort();
-            classes.forEach(c => {
+            if (classes.length === 0) {
                 const option = document.createElement('option');
-                option.value = c;
-                option.textContent = c + '班';
+                option.value = '';
+                option.textContent = '不分班';
                 classSel.appendChild(option);
-            });
-            const unassigned = document.createElement('option');
-            unassigned.value = '';
-            unassigned.textContent = '不分班';
-            classSel.appendChild(unassigned);
-
-            // 保留使用者選的班級（包含不分班），不要因切換其他選項而重設。
-            classSel.value = classes.includes(previousValue) || previousValue === '' ? previousValue : 'A';
+            } else {
+                classes.forEach(c => {
+                    const option = document.createElement('option');
+                    option.value = c;
+                    option.textContent = c + '班';
+                    classSel.appendChild(option);
+                });
+                // 只有原班級仍符合新系所／年級時才保留，否則選第一個有效班級。
+                classSel.value = classes.includes(previousValue) ? previousValue : classes[0];
+            }
         }
         function getUserProfile() {
             const checkedProgs = Array.from(document.querySelectorAll('#userProgramContainer input:checked')).map(cb => cb.value);
@@ -2636,7 +2636,7 @@
             }
             // No saved profile -> set sensible defaults
             document.getElementById('userCollege').value = '工學院';
-            updateDeptOptions();
+            updateDeptOptions(false);
             document.getElementById('userDept').value = '機械工程學系';
             document.getElementById('userGrade').value = '1';
             updateClassOptions('B');
