@@ -25,7 +25,7 @@
             --text: #333;
         }
 
-        body { font-family: "Microsoft JhengHei", "Segoe UI", sans-serif; margin: 0; background: var(--bg); height: 100vh; display: flex; flex-direction: column; overflow: hidden; color: var(--text); }
+        body { font-family: "Microsoft JhengHei", "Segoe UI", sans-serif; margin: 0; background: var(--bg); height: 100vh; min-height: 0; display: flex; flex-direction: column; overflow: hidden; color: var(--text); }
 
         /* =========================================
            2. Header Styling
@@ -145,14 +145,14 @@
            [NEW] 6. Mobile & Responsive Design
            ========================================= */
         @media (max-width: 768px) {
-            body { height: auto; overflow: auto; } /* Allow body to scroll on mobile */
+            body { height: auto; min-height: 100dvh; overflow: auto; } /* Keep full content scrollable above Safari toolbars */
             .main-container { flex-direction: column; height: auto; overflow: visible; }
 
             /* Sidebar becomes top section */
             .sidebar { 
                 width: 100%; 
                 max-width: 100%;
-                height: 60vh; /* Give sidebar a fixed portion of the screen height */
+                height: 60vh; height: 60dvh; /* Allow Safari/Chrome URL bars to reduce the available viewport */
                 resize: none; /* Disable resizing on mobile */
                 border-right: none;
                 border-bottom: 2px solid var(--border);
@@ -179,7 +179,7 @@
             .header-controls button { padding: 5px 8px; font-size: 12px; }
 
             /* Modal adjustments */
-            .modal-box { width: 95%; max-width: 95%; }
+            .modal-box { width: 95%; max-width: 95%; max-height: min(85vh, 85dvh); }
 
             /* [MODIFIED] Adjust course block for smaller grid */
             .course-block { font-size: 9px; padding: 2px; -webkit-line-clamp: 3; }
