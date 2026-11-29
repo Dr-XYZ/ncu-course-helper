@@ -7,6 +7,7 @@
   const compareRooms = new Intl.Collator('zh-TW',{numeric:true,sensitivity:'base'});
   const index = new Map();
   let rooms = [], dialog = null, restoreFocus = null;
+  let selectedRoom = '', selectedDay = 1;
   const norm = value => String(value || '').trim().toUpperCase();
 
   function expand(raw) {
@@ -76,15 +77,101 @@
       encodeURIComponent(String(course['課程編號']||''));
   }
 
+  function drawMobileDay(room) {
+    const tabs=document.getElementById('ncu-room-days');
+    const view=document.getElementById('ncu-room-day-view');
+    if(!tabs || !view)return;
+    tabs.replaceChildren();
+    view.replaceChildren();
+    const slots=index.get(room);
+    if(!slots)return;
+
+    DAYS.forEach((day,d)=>{
+      const button=el('button','ncu-room-day'+(d===selectedDay?' active':''),'週'+day);
+      button.type='button';
+      button.setAttribute('role','tab');
+      button.setAttribute('aria-selected',String(d===selectedDay));
+      button.addEventListener('click',()=>{
+        selectedDay=d;
+        drawMobileDay(room);
+        view.scrollTop=0;
+      });
+      tabs.appendChild(button);
+    });
+
+    // 把連續相同的課程或空堂合併，以免手機重複顯示同一門課。
+    const segments=[];
+    PERIODS.forEach((period,p)=>{
+      const courses=slots.get(selectedDay+':'+p) || new Map();
+      const signature=[...courses.keys()].sort().join('|');
+      const last=segments[segments.length-1];
+      if(last && last.signature===signature && last.end===p-1)last.end=p;
+      else segments.push({start:p,end:p,courses,signature});
+    });
+    segments.forEach(item=>{
+      const empty=item.courses.size===0;
+      const row=el('div','ncu-room-mobile-row'+(empty?' empty':''));
+      const period=PERIODS[item.start]+(item.end>item.start?'–'+PERIODS[item.end]:'')+' 節';
+      row.appendChild(el('span','ncu-room-mobile-period',period));
+      const column=el('div','ncu-room-mobile-courses');
+      if(empty)column.appendChild(el('span','ncu-room-empty','無排課'));
+      else item.courses.forEach(course=>{
+        const link=el('a','ncu-room-mobile-course');
+        link.href=courseURL(course);
+        link.target='_blank';
+        link.rel='noopener noreferrer';
+        link.appendChild(el('strong','',course['課程名稱']||'未命名課程'));
+        link.appendChild(el('small','',course['授課教師']||'教師未定'));
+        column.appendChild(link);
+      });
+      row.appendChild(column);
+      view.appendChild(row);
+    });
+  }
+
+  function showSuggestions() {
+    const input=document.getElementById('ncu-room-input');
+    const list=document.getElementById('ncu-room-suggestions');
+    if(!input || !list)return;
+    const query=norm(input.value);
+    // Empty search has no suggestions: avoid covering timetable with huge options list.
+    const names=query?rooms.filter(r=>norm(r).includes(query)).slice(0,12):[];
+    list.replaceChildren();
+    list.hidden=names.length===0;
+    names.forEach(room=>{
+      const button=el('button','ncu-room-suggestion',room);
+      button.type='button';
+      button.addEventListener('click',()=>{
+        input.value=room;
+        list.hidden=true;
+        showRoom(room);
+      });
+      list.appendChild(button);
+    });
+  }
+
+  function clearMobile(){
+    const tabs=document.getElementById('ncu-room-days');
+    const day=document.getElementById('ncu-room-day-view');
+    if(tabs)tabs.replaceChildren();
+    if(day)day.replaceChildren();
+  }
+
   function showRoom(room){
     const grid=document.getElementById('ncu-room-grid');
     const status=document.getElementById('ncu-room-status');
     grid.replaceChildren();
     const slots=index.get(room);
     if(!slots){
+      selectedRoom='';
+      clearMobile();
       status.textContent=rooms.length?'沒有這間教室，請從清單選擇完整名稱。':'本學期尚無教室資料。';
       return;
     }
+    selectedRoom=room;
+    const list=document.getElementById('ncu-room-suggestions');
+    if(list)list.hidden=true;
+    drawMobileDay(room);
     const unique=new Set();
     grid.appendChild(el('div','ncu-rc ncu-rc-label','節次'));
     DAYS.forEach(day=>grid.appendChild(el('div','ncu-rc ncu-rc-day','星期'+day)));
@@ -122,6 +209,7 @@
     if(!q){
       status.textContent='請輸入或選擇教室。';
       document.getElementById('ncu-room-grid').replaceChildren();
+      clearMobile();
       return;
     }
     const exact=rooms.find(room=>norm(room)===q);
@@ -131,14 +219,38 @@
       showRoom(partial[0]);
     }else{
       document.getElementById('ncu-room-grid').replaceChildren();
+      clearMobile();
+      showSuggestions();
       status.textContent=partial.length?'找到 '+partial.length+' 間教室，請選擇完整名稱。':'找不到符合的教室。';
     }
+  }
+
+  function adaptVisibleViewport(){
+    if(!dialog || dialog.hidden)return;
+    const small=window.matchMedia && window.matchMedia('(max-width:768px)').matches;
+    if(!small){
+      ['--ncu-visible-height','--ncu-visible-top','--ncu-visible-left','--ncu-visible-width']
+        .forEach(property=>dialog.style.removeProperty(property));
+      return;
+    }
+    const v=window.visualViewport;
+    // visualViewport excludes Safari/Chrome's moving URL/tool bars and the on-screen keyboard.
+    const height=v?v.height:window.innerHeight;
+    const width=v?v.width:window.innerWidth;
+    const top=v?v.offsetTop:0;
+    const left=v?v.offsetLeft:0;
+    dialog.style.setProperty('--ncu-visible-height',Math.round(height)+'px');
+    dialog.style.setProperty('--ncu-visible-width',Math.round(width)+'px');
+    dialog.style.setProperty('--ncu-visible-top',Math.round(top)+'px');
+    dialog.style.setProperty('--ncu-visible-left',Math.round(left)+'px');
   }
 
   function close(){
     if(!dialog) return;
     dialog.hidden=true;
     document.body.classList.remove('ncu-room-open');
+    const list=document.getElementById('ncu-room-suggestions');
+    if(list)list.hidden=true;
     if(restoreFocus && document.contains(restoreFocus)) restoreFocus.focus();
   }
   function open(){
@@ -146,7 +258,10 @@
     restoreFocus=document.activeElement;
     dialog.hidden=false;
     document.body.classList.add('ncu-room-open');
-    document.getElementById('ncu-room-input').focus();
+    adaptVisibleViewport();
+    // Don't force the software keyboard open on a phone: it would hide half the schedule.
+    if(!(window.matchMedia && window.matchMedia('(max-width:768px)').matches))
+      document.getElementById('ncu-room-input').focus();
     if(!rooms.length)document.getElementById('ncu-room-status').textContent='課程資料尚未載入。';
   }
 
@@ -190,7 +305,45 @@
       '.ncu-rc-slot.overlap .ncu-rc-course{background:#ffedd5;border-left-color:#f97316;color:#7c2d12}',
       '.ncu-room-note{padding:9px 18px;font-size:12px;color:#64748b;line-height:1.45}',
       'body.ncu-room-open{overflow:hidden}',
-      '@media(max-width:600px){.ncu-room-panel{height:95vh}.ncu-room-controls{padding:9px 12px}.ncu-room-title{padding:9px 12px}.ncu-room-scroll{margin:0 6px}.ncu-room-note{padding:7px 12px}}'
+      '@media(max-width:600px){.ncu-room-controls{padding:9px 12px}.ncu-room-title{padding:9px 12px}.ncu-room-scroll{margin:0 6px}.ncu-room-note{padding:7px 12px}}'
+    ].join('\n');
+    style.textContent += [
+      '.ncu-room-suggestions[hidden]{display:none!important}',
+      '.ncu-room-suggestions{padding:0 18px 10px;display:flex;gap:6px;flex-wrap:wrap;max-height:110px;overflow-y:auto}',
+      '.ncu-room-suggestion{font-size:13px;min-height:40px;cursor:pointer;border:1px solid #bfdbfe;background:#eff6ff;color:#1e40af;border-radius:8px;padding:8px 12px}',
+      '.ncu-room-mobile{display:none}',
+      '.ncu-room-overlay{z-index:20000}',
+      'body.ncu-room-open .mobile-toggle-btn{display:none!important}',
+      '@media(max-width:768px){',
+      '.ncu-room-overlay{inset:auto!important;left:var(--ncu-visible-left,0px)!important;top:var(--ncu-visible-top,0px)!important;width:var(--ncu-visible-width,100vw)!important;height:var(--ncu-visible-height,100dvh)!important;max-width:none!important;padding:0!important;align-items:stretch!important;justify-content:stretch!important;background:#fff}',
+      '.ncu-room-panel{width:100%!important;height:100%!important;max-height:none!important;min-height:0;border-radius:0!important;box-shadow:none!important;overflow:hidden}',
+      '.ncu-room-title{flex-shrink:0;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 8px!important}',
+      '.ncu-room-title h2{font-size:18px}',
+      '.ncu-room-close{width:44px;height:44px;min-width:44px;min-height:44px}',
+      '.ncu-room-controls{padding:8px 12px!important;gap:8px!important;flex-shrink:0}',
+      '.ncu-room-controls label{width:100%;font-size:13px}',
+      '.ncu-room-controls input{font-size:16px!important;min-width:0;width:0;max-width:none;flex:1;min-height:44px;box-sizing:border-box}',
+      '.ncu-room-search{min-width:64px;min-height:44px;font-size:14px}',
+      '.ncu-room-suggestions{flex-shrink:0;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding:3px 12px 8px;max-height:56px;min-height:0}',
+      '.ncu-room-suggestion{min-height:44px;flex-shrink:0;white-space:nowrap}',
+      '.ncu-room-status{flex-shrink:0;padding:4px 12px 9px!important;font-size:12px;min-height:0}',
+      '.ncu-room-mobile{display:flex;flex:1;min-height:0;flex-direction:column;overflow:hidden}',
+      '.ncu-room-days{display:flex;flex-shrink:0;gap:6px;overflow-x:auto;padding:5px 12px 10px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}',
+      '.ncu-room-day{flex:1;min-width:43px;height:44px;border-radius:9px;border:1px solid #cbd5e1;background:#f8fafc;color:#334155;font-size:13px;font-weight:700;cursor:pointer}',
+      '.ncu-room-day.active{background:#2563eb;color:#fff;border-color:#2563eb}',
+      '.ncu-room-day-view{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;padding:0 12px 14px}',
+      '.ncu-room-mobile-row{display:grid;grid-template-columns:54px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid #e2e8f0}',
+      '.ncu-room-mobile-row.empty{opacity:.65}',
+      '.ncu-room-mobile-period{font-size:13px;font-weight:700;color:#334155;padding-top:8px}',
+      '.ncu-room-mobile-courses{min-width:0;display:flex;flex-direction:column;gap:5px}',
+      '.ncu-room-mobile-course{min-height:42px;box-sizing:border-box;padding:9px 12px;border-radius:9px;background:#e0ecfa;border-left:3px solid #3b82f6;color:#1e40af;text-decoration:none;display:flex;flex-direction:column;gap:4px;overflow-wrap:anywhere}',
+      '.ncu-room-mobile-course strong{font-size:14px;line-height:1.3}',
+      '.ncu-room-mobile-course small{font-size:12px;color:#475569}',
+      '.ncu-room-empty{font-size:13px;color:#64748b;padding:10px 0}',
+      '.ncu-room-scroll{display:none!important}',
+      '.ncu-room-note{flex-shrink:0;padding:7px 12px calc(7px + env(safe-area-inset-bottom,0px))!important;font-size:11px;line-height:1.35;border-top:1px solid #e2e8f0}',
+      '}',
+      '@media(max-width:768px) and (max-height:440px){.ncu-room-note{display:none}}'
     ].join('\n');
     document.head.appendChild(style);
     dialog=el('div','ncu-room-overlay');
@@ -205,7 +358,9 @@
       '<div class="ncu-room-controls"><label for="ncu-room-input">教室</label>',
       '<input id="ncu-room-input" type="text" list="ncu-room-options" autocomplete="off" placeholder="例如 E1-123">',
       '<datalist id="ncu-room-options"></datalist><button id="ncu-room-search" class="ncu-room-search" type="button">查詢</button></div>',
+      '<div id="ncu-room-suggestions" class="ncu-room-suggestions" hidden></div>',
       '<div class="ncu-room-status" id="ncu-room-status" aria-live="polite">請輸入或選擇教室。</div>',
+      '<div class="ncu-room-mobile" id="ncu-room-mobile"><div id="ncu-room-days" class="ncu-room-days" role="tablist" aria-label="選擇星期"></div><div id="ncu-room-day-view" class="ncu-room-day-view"></div></div>',
       '<div class="ncu-room-scroll"><div class="ncu-room-grid" id="ncu-room-grid"></div></div>',
       '<div class="ncu-room-note">依該學期公布的課程資料整理，並非教室借用紀錄或空堂保證。點選課程可查看學校資訊。</div>',
       '</section>'
@@ -214,9 +369,16 @@
     dialog.querySelector('.ncu-room-close').addEventListener('click',close);
     dialog.addEventListener('click',event=>{if(event.target===dialog)close();});
     document.getElementById('ncu-room-search').addEventListener('click',search);
-    document.getElementById('ncu-room-input').addEventListener('change',search);
-    document.getElementById('ncu-room-input').addEventListener('keydown',event=>{if(event.key==='Enter')search();});
+    const input=document.getElementById('ncu-room-input');
+    input.addEventListener('input',showSuggestions);
+    input.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();search();}});
     document.addEventListener('keydown',event=>{if(event.key==='Escape'&&dialog&&!dialog.hidden)close();});
+    window.addEventListener('resize',adaptVisibleViewport);
+    window.addEventListener('orientationchange',adaptVisibleViewport);
+    if(window.visualViewport){
+      window.visualViewport.addEventListener('resize',adaptVisibleViewport);
+      window.visualViewport.addEventListener('scroll',adaptVisibleViewport);
+    }
   }
   window.NCURoomTimetable={open,close,setCourses,parseMeetings,getRooms:()=>rooms.slice(),getRoomSlots:room=>index.get(norm(room))};
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install);
