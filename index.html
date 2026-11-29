@@ -6,6 +6,7 @@
     <title>NCU 智慧選課模擬</title>
     
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="./enrollment-history-chart.js"></script>
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1019,6 +1020,82 @@
             border-right: 1px solid var(--border-light);
             letter-spacing: 0.5px;
         }
+
+        .enrollment-history {
+            margin: 8px 0 20px;
+            border-top: 1px solid var(--border-medium);
+            padding-top: 14px;
+        }
+
+        .enrollment-history-heading {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 10px;
+            color: var(--text-main);
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .enrollment-history-range {
+            color: var(--text-muted);
+            font-size: 11px;
+            font-weight: 500;
+            text-align: right;
+        }
+
+        .enrollment-history-chart {
+            overflow-x: auto;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-sm);
+            padding: 8px;
+        }
+
+        .enrollment-history-svg {
+            display: block;
+            width: 100%;
+            min-width: 520px;
+            height: auto;
+            cursor: crosshair;
+        }
+
+        .enrollment-history-detail {
+            display: grid;
+            gap: 4px;
+            margin: 4px 8px 8px;
+            padding: 8px 10px;
+            border-radius: var(--radius-sm);
+            background: #f5f7fa;
+            color: var(--text-secondary);
+            font-size: 12px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .enrollment-history-detail strong {
+            color: var(--text-main);
+        }
+
+        .enrollment-history-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 16px;
+            padding: 4px 8px 2px;
+            color: var(--text-secondary);
+            font-size: 12px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .enrollment-history-legend-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .enrollment-history-legend-swatch {
+            width: 12px;
+            height: 3px;
+            border-radius: 2px;
+        }
         
         .modal-actions { 
             display: flex; 
@@ -1341,7 +1418,7 @@
         <div class="content" id="captureArea">
             <div class="timetable-container">
                 <div class="timetable-header">
-                    <span style="font-size:20px;">115-1 學期課表</span>
+                    <span style="font-size:20px;">115-2 學期課表</span>
                     <span class="credits-info">總學分: <span id="totalCredits" class="credits-num">0</span></span>
                 </div>
                 <div class="timetable" id="timetableGrid"></div>
@@ -1446,6 +1523,8 @@
         let currentPlaceholder = null; 
         let currentFilterType = 'all'; 
         let currentDetailCourse = null;
+        let courseEnrollmentHistory = {};
+        let enrollmentHistoryLoadPromise = null;
 
         function toggleProfile() {
             const section = document.getElementById('profileSection');
@@ -1810,6 +1889,8 @@
         }
 
         function autoFillRequired() {
+            alert('提醒：1152 學期目前課程資訊較有限，自動帶入結果可能不完整；接下來仍會嘗試帶入目前可辨識的系定必修課程。');
+
             const user = getUserProfile();
             mySchedule = mySchedule.filter(c => !c.is_required);
             const allCandidates = allCourses.filter(c => isTargetRequired(c, user));
@@ -1942,7 +2023,15 @@
                     <tr><td class="label">分發條件</td><td>${course['分發條件'] || '無'}</td></tr>
                     <tr><td class="label">學校網頁</td><td><a href="${courseUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:600; text-decoration:none; display:inline-flex; align-items:center; gap:4px;">前往學校課務系統原始頁面 ↗</a></td></tr>
                 </table>
+                <section class="enrollment-history">
+                    <div class="enrollment-history-heading">
+                        <span>選課人數趨勢（Git 紀錄）</span>
+                        <span class="enrollment-history-range" id="enrollmentHistoryRange"></span>
+                    </div>
+                    <div class="enrollment-history-chart" id="enrollmentHistoryChart"></div>
+                </section>
             `;
+            renderEnrollmentHistory(course);
 
             const isAdded = mySchedule.some(s => s['課程編號'] === course['課程編號']);
             const isWished = myWishlist.some(w => w['課程編號'] === course['課程編號']);
@@ -1961,6 +2050,62 @@
             }
             actions.innerHTML = btnsHtml;
             modal.style.display = 'flex';
+        }
+
+        function loadEnrollmentHistory() {
+            if (Object.keys(courseEnrollmentHistory).length > 0) {
+                return Promise.resolve();
+            }
+            if (!enrollmentHistoryLoadPromise) {
+                enrollmentHistoryLoadPromise = fetch('./1152/enrollment_history.json')
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error(`Load failed: ${response.status}`);
+                        }
+                        return response.json();
+                    })
+                    .then(historyData => {
+                        if (!historyData || !historyData.courses ||
+                            typeof historyData.courses !== 'object' ||
+                            Array.isArray(historyData.courses) ||
+                            typeof historyData.first_snapshot !== 'string' ||
+                            typeof historyData.last_snapshot !== 'string') {
+                            throw new Error('Invalid enrollment history format');
+                        }
+                        courseEnrollmentHistory = historyData.courses;
+                    })
+                    .catch(error => {
+                        enrollmentHistoryLoadPromise = null;
+                        console.error('Enrollment history load failed:', error);
+                        showNotify('讀取 1152 Git 人數歷史失敗，請確認 enrollment_history.json。', 'error');
+                        throw error;
+                    });
+            }
+            return enrollmentHistoryLoadPromise;
+        }
+
+        async function renderEnrollmentHistory(course) {
+            const chart = document.getElementById('enrollmentHistoryChart');
+            const range = document.getElementById('enrollmentHistoryRange');
+            chart.textContent = '正在載入 Git 人數紀錄...';
+
+            try {
+                await loadEnrollmentHistory();
+            } catch {
+                if (chart.isConnected) chart.textContent = '無法載入人數歷史紀錄。';
+                return;
+            }
+            if (!chart.isConnected) return;
+
+            const serial = String(course['課程編號'] || '');
+            const records = (Array.isArray(courseEnrollmentHistory[serial])
+                ? courseEnrollmentHistory[serial]
+                : [])
+                .filter(record => record && typeof record.date === 'string' &&
+                    Number.isFinite(Number(record.admit_cnt)) &&
+                    Number.isFinite(Number(record.wait_cnt)))
+                .sort((a, b) => a.date.localeCompare(b.date));
+            window.renderEnrollmentHistoryChart(chart, range, records);
         }
 
         function confirmAdd() {
@@ -2585,7 +2730,7 @@
                             navigator.share({
                                 files: [file],
                                 title: 'NCU 課表模擬',
-                                text: '我的 114-2 學期課表'
+                                text: '我的 115-2 學期課表'
                             }).then(() => {
                                 updateStatus("已分享/儲存", "success");
                                 setTimeout(() => updateStatus("就緒", "ready"), 2000);

@@ -2,14 +2,8 @@ name: Automatically update course data
 
 on:
   schedule:
-    # 11, 12, 1, 2 月：每天台北時間 00:00 (UTC 16:00) 更新
-    - cron: '0 16 * 1,2,11,12 *'
-    
-    # 6, 7, 8, 9 月：每天台北時間 00:00 (UTC 16:00) 更新
-    - cron: '0 16 * 5,6,7,8,9 *'
-    
-    # 3, 4, 5, 10 月：每週一台北時間 00:00 (UTC 16:00) 更新
-    - cron: '0 16 * 3,4,10 1'
+    # 每天台北時間 00:00 更新並備份課程 XML
+    - cron: '0 16 * * *'
   
   workflow_dispatch: {}
 
@@ -19,6 +13,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v4
@@ -34,6 +30,9 @@ jobs:
             echo "No requirements.txt found, skipping pip install."
           fi
 
+      - name: Build 1152 enrollment history
+        run: python scripts/build_enrollment_history.py 1152
+
       - name: Run main.py (preferred) or fallback
         run: |
           if [ -f main.py ]; then
@@ -44,12 +43,15 @@ jobs:
             echo "No main.py found at repo root or scripts/main.py. Nothing to run."
           fi
 
+      - name: Archive each course XML
+        run: python scripts/archive_course_xml.py
+
       - name: Commit and push changes
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "docs: Automatically update course data"
-          # 同時提交處理後的 JSON 與原始 XML 備份檔
-          file_pattern: 'courses_processed.json courses_backup.xml'
+          # 同時提交課程資料、原始 XML 與每日逐課 XML 備份
+          file_pattern: 'courses_processed.json courses_backup.xml 1152/enrollment_history.json 1152/xml_history/'
 
     concurrency:
       group: weekly-python-job
