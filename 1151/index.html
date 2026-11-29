@@ -1641,9 +1641,9 @@
                 collegeSel.appendChild(opt);
             });
             collegeSel.value = "工學院";
-            updateDeptOptions();
+            updateDeptOptions(false); // 初始化不覆蓋學期專屬的儲存設定
         }
-        function updateDeptOptions() {
+        function updateDeptOptions(shouldSave = true) {
             const college = document.getElementById('userCollege').value;
             const deptSel = document.getElementById('userDept');
             const depts = NCU_STRUCTURE[college] || [];
@@ -1657,7 +1657,7 @@
             });
             if (depts.includes(currentVal)) deptSel.value = currentVal;
             else if (depts.length > 0) deptSel.selectedIndex = 0;
-            saveAndRefresh(); // 確保在所有選項更新後再刷新列表
+            if (shouldSave) saveAndRefresh(); // 僅使用者手動變更時更新儲存設定
         }
         function initProgramSelect() {
             const container = document.getElementById('userProgramContainer');
@@ -2586,11 +2586,11 @@
         function saveProfileToLocal() {
             const p = getUserProfile();
             p.college = document.getElementById('userCollege').value;
-            localStorage.setItem('ncu_profile', JSON.stringify(p));
+            localStorage.setItem('ncu_profile_1151', JSON.stringify(p));
         }
 
                 function loadProfileFromLocal() {
-            const saved = localStorage.getItem('ncu_profile');
+            const saved = localStorage.getItem('ncu_profile_1151');
             if (saved) {
                 try {
                     const p = JSON.parse(saved);
@@ -2598,11 +2598,12 @@
                     if (p.college && document.querySelector(`#userCollege option[value="${p.college}"]`)) {
                         document.getElementById('userCollege').value = p.college;
                     }
-                    updateDeptOptions();
+                    updateDeptOptions(false);
                     if (p.dept && document.querySelector(`#userDept option[value="${p.dept}"]`)) {
                         document.getElementById('userDept').value = p.dept;
                     }
                     if (p.grade) document.getElementById('userGrade').value = p.grade;
+                    updateClassOptions(); // 系所恢復後再產生對應班級選項
                     if (p.class && document.querySelector(`#userClass option[value="${p.class}"]`)) {
                         document.getElementById('userClass').value = p.class;
                     }
@@ -2620,10 +2621,11 @@
             }
             // No saved profile -> set sensible defaults
             document.getElementById('userCollege').value = '工學院';
-            updateDeptOptions();
+            updateDeptOptions(false);
             document.getElementById('userDept').value = '機械工程學系';
             document.getElementById('userGrade').value = '1';
-            document.getElementById('userClass').value = 'B';
+            updateClassOptions();
+            if (document.querySelector('#userClass option[value="B"]')) document.getElementById('userClass').value = 'B';
             document.getElementById('userParity').value = 'odd';
         }
 
