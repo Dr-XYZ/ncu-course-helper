@@ -27,16 +27,25 @@ ncu-course-helper/
 ├── courses_processed.json   # 1152 學期結構化課程資料
 ├── courses_backup.xml      # 1152 學期原始課程資料備份
 ├── 1151/                   # 1151 學期網頁、課程資料與人數歷史
-├── 1152/                   # 1152 網站入口、人數歷史與每日 XML 快照
+├── 1152/                   # 1152 網站入口、人數歷史、課程詳情 HTML 備份
 ├── 1142/                   # 114-2 學期網頁與課程資料備份
-├── scripts/                # 歷史資料產生與 XML 備份工具
+├── scripts/                # 歷史資料產生與課程詳情爬取工具
 └── s/                      # 輔助資料與測試 CSV/HTML 目錄
 ```
 
 根目錄網站讀取根目錄的課程資料；歷史學期請從對應資料夾的 `index.html` 開啟，該網頁會讀取同資料夾內的課程資料。
 `1152/index.html` 會導向根目錄的 1152 網站，讓 `/1152/` 路徑也能開啟目前學期介面。
 1151 與 1152 課程詳情皆以折線圖顯示 Git 紀錄中的已選與候補人數；長按圖表可查看該日期的人數、相較前次變化及 commit。可用 `python scripts/build_enrollment_history.py` 產生 1151 歷史，或加上 `1152` 產生 1152 歷史。
-自動更新工作流程每天台灣時間午夜執行爬蟲，並將完整原始 XML 逐課保存為 `1152/xml_history/<課程流水號>/<日期>.xml`；快照永久保留，不自動刪除。來源 XML 若超過 12 小時，備份會中止，避免把舊資料標成當日快照。
+自動更新工作流程每天台灣時間午夜執行課程爬蟲，保存 `courses_processed.json`（解析後的課程資料）、`courses_backup.xml`（course.xml API 的彙整資料），並逐門抓取 `https://cis.ncu.edu.tw/Course/main/support/courseDetail.html?crs=<課程編號>`，保留伺服器回傳的**完整原始 HTML**。備份使用固定檔名 `1152/course_details/<課程編號>.html`，以及 `1152/course_details_manifest.json`；更新時覆寫同一路徑，**不建立日期檔**。先前的 `1152/xml_history/` 歷史檔會保留，但不再新增。
+
+舊版本由 Git commit 保存。例如要查看 `51006` 的歷次備份：
+
+```bash
+git log -- 1152/course_details/51006.html
+git show <commit-hash>:1152/course_details/51006.html
+```
+
+備份會先驗證所有課程詳情頁都成功取得，任何一頁抓取失敗，就停止更新這批 HTML 備份並讓工作流程失敗，避免把不完整的結果提交到 Git。這份備份保存的是 HTTP 回傳的 HTML 原始內容，並非網頁執行 JavaScript 後的畫面；外部圖片、CSS、JavaScript 等資源未另行下載。
 
 ---
 
