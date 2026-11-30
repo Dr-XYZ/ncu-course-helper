@@ -2,7 +2,7 @@ name: Automatically update course data
 
 on:
   schedule:
-    # 每天台北時間 00:00 更新並備份課程 XML
+    # 每天台北時間 00:00 更新課程資料與詳細頁面備份，歷史版本由 git log 保留
     - cron: '0 16 * * *'
   
   workflow_dispatch: {}
@@ -43,15 +43,15 @@ jobs:
             echo "No main.py found at repo root or scripts/main.py. Nothing to run."
           fi
 
-      - name: Archive each course XML
-        run: python scripts/archive_course_xml.py
+      - name: Archive complete course detail HTML (stable filenames)
+        run: python scripts/archive_course_details.py
 
       - name: Commit and push changes
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "docs: Automatically update course data"
-          # 同時提交課程資料、原始 XML 與每日逐課 XML 備份
-          file_pattern: 'courses_processed.json courses_backup.xml 1152/enrollment_history.json 1152/xml_history/'
+          # 覆寫固定檔名，舊版由 Git commit 記錄；不再產生每日新檔案。
+          file_pattern: 'courses_processed.json courses_backup.xml 1152/enrollment_history.json 1152/course_details/ 1152/course_details_manifest.json'
 
     concurrency:
       group: weekly-python-job
