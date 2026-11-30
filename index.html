@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="./schedule-image-export.js" defer></script>
     <script src="./room-timetable.js" defer></script>
     <title>NCU 智慧選課模擬</title>
     
@@ -2695,93 +2696,16 @@
             setTimeout(() => n.classList.remove('show'), 2000);
         }
 
-        // [FIXED] Hybrid Solution: DataURL for Desktop (Stable), Web Share for Mobile (iOS Fix)
+        // Generate a full-size PNG then let the user explicitly download or share.
         function downloadImage() {
-            updateStatus("正在產生圖片...", "pending");
-            
-            // 1. Clone the node
-            const original = document.querySelector('.timetable-container');
-            const clone = original.cloneNode(true);
-            
-            // 2. Configure the clone
-            clone.classList.add('export-mode');
-            // [FIX] To prevent a blank image, render the clone on-screen but out of sight
-            // by placing it at the top-left corner and ensuring it's on top.
-            clone.style.position = 'absolute';
-            clone.style.top = '0';
-            clone.style.left = '0';
-            clone.style.zIndex = '9999';
-            document.body.appendChild(clone);
-
-            // [EDITED] 3. Capture (CSS controls width/height now)
-            html2canvas(clone, { 
-                scale: 3, 
-                backgroundColor: '#ffffff'
-            }).then(canvas => {
-                // Cleanup DOM immediately
-                document.body.removeChild(clone);
-
-                const timestamp = new Date().toISOString().slice(0,10);
-                const fileName = `NCU_Schedule_${timestamp}.png`;
-
-                // 4. Detect Environment
-                // Check if it's a mobile device or if the browser supports file sharing natively
-                const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-                const canShare = navigator.canShare && navigator.share;
-
-                if (isMobile && canShare) {
-                    // === MOBILE STRATEGY (Blob + Share API) ===
-                    canvas.toBlob(function(blob) {
-                        if (!blob) {
-                            // Fallback to Desktop strategy if Blob fails
-                            downloadAsDataURL(canvas, fileName);
-                            return;
-                        }
-                        const file = new File([blob], fileName, { type: 'image/png' });
-
-                        // Check if specifically capable of sharing FILES
-                        if (navigator.canShare({ files: [file] })) {
-                            navigator.share({
-                                files: [file],
-                                title: 'NCU 課表模擬',
-                                text: '我的 115-2 學期課表'
-                            }).then(() => {
-                                updateStatus("已分享/儲存", "success");
-                                setTimeout(() => updateStatus("就緒", "ready"), 2000);
-                            }).catch((err) => {
-                                console.log("分享取消:", err);
-                                updateStatus("就緒", "ready");
-                            });
-                        } else {
-                            // Can't share files? Fallback to DataURL
-                            downloadAsDataURL(canvas, fileName);
-                        }
-                    }, 'image/png');
-                } else {
-                    // === DESKTOP STRATEGY (Classic DataURL) ===
-                    // This is the most stable method for PC/Mac
-                    downloadAsDataURL(canvas, fileName);
-                }
-
-            }).catch(err => {
-                console.error(err);
-                showNotify('圖片產生失敗，請重試', 'error');
-                if (document.body.contains(clone)) document.body.removeChild(clone);
-                updateStatus("錯誤", "error");
+            if (!window.NCUScheduleExporter) {
+                showNotify('圖片工具尚未載入，請重新整理再試', 'error');
+                return;
+            }
+            return window.NCUScheduleExporter.exportSchedule({
+                status: (message, state) => updateStatus(message, state),
+                error: (message) => showNotify(message, 'error')
             });
-        }
-
-        // Helper: Classic Desktop Download
-        function downloadAsDataURL(canvas, fileName) {
-            const dataUrl = canvas.toDataURL('image/png');
-            const a = document.createElement('a');
-            a.href = dataUrl;
-            a.download = fileName;
-            document.body.appendChild(a); // Required for Firefox
-            a.click();
-            document.body.removeChild(a);
-            
-            updateStatus("下載完成", "success");
         }
 
         function downloadScheduleDetails() {
