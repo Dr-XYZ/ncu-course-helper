@@ -85,7 +85,7 @@ def scrape_table_page(target):
         rows = []
         for tr in table.find_all("tr"):
             tds = tr.find_all("td")
-            if len(tds) < 17: continue
+            if len(tds) < 18: continue
             try:
                 serial = tds[1].get_text(strip=True)
                 if not serial.isdigit(): continue
@@ -270,7 +270,8 @@ def fetch_all_xml_course_data():
 def main():
     start_time = time.time()
     links = get_all_class_links()
-    if not links: return
+    if not links:
+        raise RuntimeError('No course directory links were retrieved; refusing to use stale catalog data.')
     
     all_data = []
     total = len(links)
