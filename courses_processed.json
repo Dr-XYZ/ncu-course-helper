@@ -1,5 +1,5 @@
 {
-  "last_update": "2026-12-04 22:54:42",
+  "last_update": "2026-12-05 22:32:45",
   "courses": [
     {
       "課程編號": "05001",
@@ -2402,7 +2402,7 @@
     {
       "課程編號": "10001",
       "課程代碼": "TC1002",
-      "課程名稱": "機率與統計 [已停開]",
+      "課程名稱": "機率與統計",
       "授課教師": "",
       "學分": "3",
       "必選修": "選修",
@@ -2411,7 +2411,7 @@
       "url": "https://cis.ncu.edu.tw/Course/main/support/courseDetail.html?crs=10001",
       "dept_name": "臺灣大專院校人工智慧學程聯盟",
       "class_name": "不分類",
-      "limit_cnt": 0,
+      "limit_cnt": 35,
       "admit_cnt": 0,
       "wait_cnt": 0,
       "password_card": "NONE",
@@ -2451,16 +2451,16 @@
     {
       "課程編號": "10002",
       "課程代碼": "TC1003",
-      "課程名稱": "人工智慧倫理 [已停開]",
-      "授課教師": "陳宜欣",
+      "課程名稱": "人工智慧倫理",
+      "授課教師": "鄭揚宜",
       "學分": "3",
       "必選修": "選修",
-      "上課時間/教室": "二789/TR-A204",
+      "上課時間/教室": "三678/*-***",
       "分發條件": "(1) 學制:限學士班。 |",
       "url": "https://cis.ncu.edu.tw/Course/main/support/courseDetail.html?crs=10002",
       "dept_name": "臺灣大專院校人工智慧學程聯盟",
       "class_name": "不分類",
-      "limit_cnt": 0,
+      "limit_cnt": 50,
       "admit_cnt": 0,
       "wait_cnt": 0,
       "password_card": "NONE",
@@ -2472,9 +2472,9 @@
       ],
       "time_parsed": [
         {
-          "day": 1,
-          "start": 7,
-          "end": 9
+          "day": 2,
+          "start": 6,
+          "end": 8
         }
       ],
       "rules_parsed": [
@@ -2495,7 +2495,7 @@
     {
       "課程編號": "10003",
       "課程代碼": "TC5007",
-      "課程名稱": "深度學習 [已停開]",
+      "課程名稱": "深度學習",
       "授課教師": "",
       "學分": "3",
       "必選修": "選修",
@@ -2504,7 +2504,7 @@
       "url": "https://cis.ncu.edu.tw/Course/main/support/courseDetail.html?crs=10003",
       "dept_name": "臺灣大專院校人工智慧學程聯盟",
       "class_name": "不分類",
-      "limit_cnt": 0,
+      "limit_cnt": 15,
       "admit_cnt": 0,
       "wait_cnt": 0,
       "password_card": "NONE",
@@ -2556,16 +2556,16 @@
     {
       "課程編號": "10004",
       "課程代碼": "TC5008",
-      "課程名稱": "機器導航與探索 [已停開]",
+      "課程名稱": "機器導航與探索",
       "授課教師": "",
       "學分": "3",
       "必選修": "選修",
-      "上課時間/教室": "一ABCD/*-***",
+      "上課時間/教室": "一ABC/*-***",
       "分發條件": "(1) 學制:限碩士班。 | (2) 學制:限學士班。 |",
       "url": "https://cis.ncu.edu.tw/Course/main/support/courseDetail.html?crs=10004",
       "dept_name": "臺灣大專院校人工智慧學程聯盟",
       "class_name": "不分類",
-      "limit_cnt": 0,
+      "limit_cnt": 35,
       "admit_cnt": 0,
       "wait_cnt": 0,
       "password_card": "NONE",
@@ -2579,7 +2579,7 @@
         {
           "day": 0,
           "start": 10,
-          "end": 13
+          "end": 12
         }
       ],
       "rules_parsed": [
@@ -2611,16 +2611,16 @@
     {
       "課程編號": "10005",
       "課程代碼": "TC5011",
-      "課程名稱": "智慧製造執行系統 [已停開]",
+      "課程名稱": "智慧製造執行系統",
       "授課教師": "",
       "學分": "3",
       "必選修": "選修",
-      "上課時間/教室": "一678/*-***",
+      "上課時間/教室": "四ABC/*-***",
       "分發條件": "(1) 學制:限碩士班。 | (2) 學制:限學士班。年級:限三年級、四年級。 |",
       "url": "https://cis.ncu.edu.tw/Course/main/support/courseDetail.html?crs=10005",
       "dept_name": "臺灣大專院校人工智慧學程聯盟",
       "class_name": "不分類",
-      "limit_cnt": 0,
+      "limit_cnt": 35,
       "admit_cnt": 0,
       "wait_cnt": 0,
       "password_card": "NONE",
@@ -2632,9 +2632,9 @@
       ],
       "time_parsed": [
         {
-          "day": 0,
-          "start": 6,
-          "end": 8
+          "day": 3,
+          "start": 10,
+          "end": 12
         }
       ],
       "rules_parsed": [
@@ -2673,7 +2673,7 @@
     {
       "課程編號": "10006",
       "課程代碼": "TC5012",
-      "課程名稱": "大型語言模型與資訊安全系統 [已停開]",
+      "課程名稱": "大型語言模型與資訊安全系統",
       "授課教師": "",
       "學分": "3",
       "必選修": "選修",
@@ -2682,7 +2682,7 @@
       "url": "https://cis.ncu.edu.tw/Course/main/support/courseDetail.html?crs=10006",
       "dept_name": "臺灣大專院校人工智慧學程聯盟",
       "class_name": "不分類",
-      "limit_cnt": 0,
+      "limit_cnt": 35,
       "admit_cnt": 0,
       "wait_cnt": 0,
       "password_card": "NONE",
@@ -2728,7 +2728,7 @@
     {
       "課程編號": "10007",
       "課程代碼": "TC5013",
-      "課程名稱": "生成式AI應用系統與工程 [已停開]",
+      "課程名稱": "生成式AI應用系統與工程",
       "授課教師": "",
       "學分": "3",
       "必選修": "選修",
@@ -2737,7 +2737,7 @@
       "url": "https://cis.ncu.edu.tw/Course/main/support/courseDetail.html?crs=10007",
       "dept_name": "臺灣大專院校人工智慧學程聯盟",
       "class_name": "不分類",
-      "limit_cnt": 0,
+      "limit_cnt": 35,
       "admit_cnt": 0,
       "wait_cnt": 0,
       "password_card": "NONE",
@@ -13439,7 +13439,7 @@
       "授課教師": "孫致文",
       "學分": "3",
       "必選修": "必修",
-      "上課時間/教室": "一789/C2-113",
+      "上課時間/教室": "一678/C2-113",
       "分發條件": "(1) 系所:限中國文學系。年級:限三年級。身份:限非交換生。 | (2) 系所:限中國文學系。身份:限交換生。 | (3) 系所:限輔系-中國文學系、雙主修-中國文學系、教育學程-中等教師、第二專長-中文。身份:限非交換生。 |",
       "url": "https://cis.ncu.edu.tw/Course/main/support/courseDetail.html?crs=11063",
       "dept_name": "中國文學系",
@@ -13465,8 +13465,8 @@
       "time_parsed": [
         {
           "day": 0,
-          "start": 7,
-          "end": 9
+          "start": 6,
+          "end": 8
         }
       ],
       "rules_parsed": [
@@ -138034,7 +138034,7 @@
       "授課教師": "",
       "學分": "0",
       "必選修": "必修",
-      "上課時間/教室": "四9A/YH-YH-3",
+      "上課時間/教室": "四78/YH-YH-3",
       "分發條件": "",
       "url": "https://cis.ncu.edu.tw/Course/main/support/courseDetail.html?crs=01073",
       "dept_name": "體育室",
@@ -138052,8 +138052,8 @@
       "time_parsed": [
         {
           "day": 3,
-          "start": 9,
-          "end": 10
+          "start": 7,
+          "end": 8
         }
       ],
       "rules_parsed": [],
@@ -138066,7 +138066,7 @@
       "授課教師": "",
       "學分": "1",
       "必選修": "選修",
-      "上課時間/教室": "四9A/YH-YH-3",
+      "上課時間/教室": "四78/YH-YH-3",
       "分發條件": "",
       "url": "https://cis.ncu.edu.tw/Course/main/support/courseDetail.html?crs=01174",
       "dept_name": "體育室",
@@ -138084,8 +138084,8 @@
       "time_parsed": [
         {
           "day": 3,
-          "start": 9,
-          "end": 10
+          "start": 7,
+          "end": 8
         }
       ],
       "rules_parsed": [],
@@ -140279,6 +140279,70 @@
           }
         }
       ],
+      "is_required": false
+    },
+    {
+      "課程編號": "01213",
+      "課程代碼": "PE2322",
+      "課程名稱": "適應體育",
+      "授課教師": "",
+      "學分": "0",
+      "必選修": "必修",
+      "上課時間/教室": "四9A/YH-YH-3",
+      "分發條件": "",
+      "url": "https://cis.ncu.edu.tw/Course/main/support/courseDetail.html?crs=01213",
+      "dept_name": "體育室",
+      "class_name": "興趣選項課程",
+      "limit_cnt": 0,
+      "admit_cnt": 0,
+      "wait_cnt": 0,
+      "password_card": "NONE",
+      "sources": [
+        {
+          "dept": "體育室",
+          "class": "興趣選項課程"
+        }
+      ],
+      "time_parsed": [
+        {
+          "day": 3,
+          "start": 9,
+          "end": 10
+        }
+      ],
+      "rules_parsed": [],
+      "is_required": true
+    },
+    {
+      "課程編號": "01214",
+      "課程代碼": "PE4322",
+      "課程名稱": "適應體育",
+      "授課教師": "",
+      "學分": "1",
+      "必選修": "選修",
+      "上課時間/教室": "四9A/YH-YH-3",
+      "分發條件": "",
+      "url": "https://cis.ncu.edu.tw/Course/main/support/courseDetail.html?crs=01214",
+      "dept_name": "體育室",
+      "class_name": "興趣選項課程",
+      "limit_cnt": 0,
+      "admit_cnt": 0,
+      "wait_cnt": 0,
+      "password_card": "NONE",
+      "sources": [
+        {
+          "dept": "體育室",
+          "class": "興趣選項課程"
+        }
+      ],
+      "time_parsed": [
+        {
+          "day": 3,
+          "start": 9,
+          "end": 10
+        }
+      ],
+      "rules_parsed": [],
       "is_required": false
     },
     {
