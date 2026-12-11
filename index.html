@@ -2032,6 +2032,7 @@
                     <tr><td class="label">授課教師</td><td>${course['授課教師'] || ''}</td></tr>
                     <tr><td class="label">學分</td><td>${course['學分']}</td></tr>
                     <tr><td class="label">選/必修</td><td>${course.is_required ? '必修' : '選修'}</td></tr>
+                    <tr><td class="label">課表來源</td><td>${escapeSourceText([...new Set(getCourseSources(course).map(src => formatCourseSource(src)))].join('、') || '未知')}</td></tr>
                     <tr><td class="label">時間/地點</td><td>${course['上課時間/教室'] || ''}</td></tr>
                     <tr><td class="label">人數限制</td><td>${limitText}</td></tr>
                     <tr><td class="label">已選人數</td><td>${admit} 人 &nbsp;|&nbsp; 狀態：${remainText}</td></tr>
@@ -2382,6 +2383,100 @@
             document.getElementById('totalCredits').innerHTML = `${total} <span style="font-size:12px; color:#666;">(必:${reqCredits} / 選:${elecCredits})</span>`;
         }
 
+        // A course may appear on several departmental timetables. The retained
+        // dept_name/class_name pair is only a representative, not the teaching unit.
+        function getCourseSources(course) {
+            const sources = Array.isArray(course.sources)
+                ? course.sources.filter(src => src && src.dept) : [];
+            return sources.length ? sources :
+                (course.dept_name ? [{ dept: course.dept_name, class: course.class_name }] : []);
+        }
+
+        function hasCourseSource(course, dept, gradeName) {
+            return getCourseSources(course).some(src => src.dept === dept &&
+                (gradeName === undefined || src.class === gradeName || src.class === '不分類'));
+        }
+
+        function hasSourceUnit(course, predicate) {
+            return getCourseSources(course).some(src => predicate(src.dept));
+        }
+
+        function matchesCoursePool(course, user) {
+            return hasCourseSource(course, user.dept, GRADE_MAP_REV[user.grade]) ||
+                hasSourceUnit(course, dept => GENERAL_UNITS.includes(dept)) ||
+                Boolean(user.program?.some(up => (course['分發條件'] || '').includes(up)));
+        }
+
+        function isGeneralCourse(course) {
+            return hasSourceUnit(course, dept => dept.includes('通識')) ||
+                (course['課程名稱'] || '').includes('通識');
+        }
+
+        function isPeCourse(course) {
+            return hasSourceUnit(course, dept => dept.includes('體育')) ||
+                (course['課程名稱'] || '').includes('體育');
+        }
+
+        function isPeOrOthers(course) {
+            const name = course['課程名稱'] || '';
+            if (isPeCourse(course)) return name !== '大一體育';
+            return hasSourceUnit(course, dept => ['軍訓', '服務學習', '語言'].some(key => dept.includes(key))) ||
+                ['軍訓', '服務學習', '英文'].some(key => name.includes(key));
+        }
+
+        function isSharedFirstYearRequired(course) {
+            const sources = getCourseSources(course);
+            return course.is_required && sources.some(src => src.class === '一年級') &&
+                new Set(sources.map(src => src.dept)).size > 1;
+        }
+
+        function matchesCourseType(course, user, type) {
+            const isOwnDept = hasCourseSource(course, user.dept);
+            const isGen = isGeneralCourse(course);
+            switch (type) {
+                case 'dept_required':
+                    return course.is_required && isOwnDept;
+                case 'common_required':
+                    if (isPeCourse(course)) return course['課程名稱'] === '大一體育';
+                    // A shared required course can be both a departmental
+                    // requirement and a first-year common requirement.
+                    return course.is_required && !isGen &&
+                        (!isOwnDept || isSharedFirstYearRequired(course));
+                case 'dept_elective':
+                    return !course.is_required && isOwnDept;
+                case 'other_elective':
+                    return !course.is_required && !isOwnDept && !isGen && !isPeOrOthers(course);
+                case 'general':
+                    return isGen;
+                case 'others':
+                    return isPeOrOthers(course);
+                default:
+                    return true;
+            }
+        }
+
+        function formatCourseSource(src, shortName = false) {
+            const dept = shortName ? src.dept.replace('學系', '系').replace('研究所', '所') : src.dept;
+            return dept + (src.class && src.class !== '不分類' ? '（' + src.class + '）' : '');
+        }
+
+        function getCourseSourceLabel(course, user) {
+            const sources = getCourseSources(course);
+            const gradeName = GRADE_MAP_REV[user.grade];
+            const preferred = sources.find(src => src.dept === user.dept && src.class === gradeName) ||
+                sources.find(src => src.dept === user.dept && src.class === '不分類') ||
+                sources.find(src => src.dept === user.dept) || sources[0];
+            if (!preferred) return '未知';
+            const deptCount = new Set(sources.map(src => src.dept)).size;
+            return formatCourseSource(preferred, true) + (deptCount > 1 ? ' 等 ' + deptCount + ' 個系所' : '');
+        }
+
+        function escapeSourceText(value) {
+            return String(value).replace(/[&<>"']/g, ch => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            })[ch]);
+        }
+
         function renderCourseList() {
             const ul = document.getElementById('courseList');
             const key = document.getElementById('searchInput').value.toLowerCase();
@@ -2394,8 +2489,6 @@
                 clearBtn.style.display = key ? 'inline' : 'none';
             }
 
-            const targetGradeName = GRADE_MAP_REV[user.grade];
-
             // 1. Determine Search Pool (Ignoring or applying department restrictions)
             const searchAllCheckbox = document.getElementById('searchAllSchool');
             const isSearchAll = (searchAllCheckbox && searchAllCheckbox.checked) || key.startsWith('#');
@@ -2405,13 +2498,7 @@
             if (isSearchAll) {
                 pool = allCourses;
             } else {
-                pool = allCourses.filter(c => {
-                    const isOwnDept = (c.dept_name === user.dept);
-                    const isTargetClass = (c.class_name === '不分類' || c.class_name === targetGradeName);
-                    const isGeneralUnit = GENERAL_UNITS.includes(c.dept_name);
-                    const isProgramCourse = (user.program && user.program.length > 0) && (c['分發條件'] && user.program.some(up => c['分發條件'].includes(up)));
-                    return (isOwnDept && isTargetClass) || isGeneralUnit || isProgramCourse;
-                });
+                pool = allCourses.filter(c => matchesCoursePool(c, user));
             }
 
             // 2. Filter by Keyword
@@ -2439,55 +2526,9 @@
                 sourceFiltered = sourceFiltered.filter(c => !c.password_card || c.password_card === 'NONE');
             }
 
-            // Helpers to categorize courses dynamically for NCU curriculum structure
-            const isGeneralCourse = (c) => {
-                const dept = c.dept_name || "";
-                return dept.includes("通識") || c['課程名稱'].includes("通識");
-            };
-            
-            const isPeOrOthers = (c) => {
-                const dept = c.dept_name || "";
-                const isPe = dept.includes("體育") || c['課程名稱'].includes("體育");
-                if (isPe) {
-                    return c['課程名稱'] !== "大一體育";
-                }
-                return dept.includes("軍訓") || c['課程名稱'].includes("軍訓") ||
-                       dept.includes("服務學習") || c['課程名稱'].includes("服務學習") ||
-                       dept.includes("語言") || c['課程名稱'].includes("英文");
-            };
-
             // 3. Filter by Type Chip
             if (currentFilterType !== 'all') {
-                sourceFiltered = sourceFiltered.filter(c => {
-                    const isOwnDept = (c.dept_name === user.dept);
-                    const isGen = isGeneralCourse(c);
-                    const isOthers = isPeOrOthers(c);
-                    
-                    if (currentFilterType === 'dept_required') {
-                        return c.is_required && isOwnDept;
-                    }
-                    if (currentFilterType === 'common_required') {
-                        const dept = c.dept_name || "";
-                        const isPe = dept.includes("體育") || c['課程名稱'].includes("體育");
-                        if (isPe) {
-                            return c['課程名稱'] === "大一體育";
-                        }
-                        return c.is_required && !isOwnDept && !isGen;
-                    }
-                    if (currentFilterType === 'dept_elective') {
-                        return !c.is_required && isOwnDept;
-                    }
-                    if (currentFilterType === 'other_elective') {
-                        return !c.is_required && !isOwnDept && !isGen && !isOthers;
-                    }
-                    if (currentFilterType === 'general') {
-                        return isGen;
-                    }
-                    if (currentFilterType === 'others') {
-                        return isOthers;
-                    }
-                    return true;
-                });
+                sourceFiltered = sourceFiltered.filter(c => matchesCourseType(c, user, currentFilterType));
             }
 
             // 4. Compute eligibility
@@ -2563,18 +2604,14 @@
                     waitTag = `<span class="tag" style="background:#8b5cf6; color:white;">候補${wait}人</span>`;
                 }
 
-                let sourceLabel = c['dept_name'] || "";
-                if (sourceLabel.includes('通識') || sourceLabel.includes('體育') || sourceLabel.includes('語言')) {
-                    sourceLabel = c['class_name'] || sourceLabel;
-                }
-                sourceLabel = sourceLabel.replace('學系', '系').replace('研究所', '所');
+                const sourceLabel = escapeSourceText(getCourseSourceLabel(c, user));
                 const cUrl = c.url || `https://cis.ncu.edu.tw/Course/main/support/courseDetail.html?crs=${c['課程編號']}`;
                 
                 li.innerHTML = `
                     <span class="c-name"><span class="c-name-text">${c['課程名稱']}</span>${tag}${gen}${quotaTag}${pwTag}${waitTag}${wishTag}${pri}</span>
                     <div class="c-info">時間：${c['上課時間/教室'] || '時間未定'} &nbsp;|&nbsp; 教師：${c['授課教師'] || '—'}</div>
                     <div class="c-info" style="color: var(--accent); font-weight: 600; margin-top: 2px; display: flex; justify-content: space-between; align-items: center;">
-                        <span>開課系所：${sourceLabel}</span>
+                        <span>課表來源：${sourceLabel}</span>
                         <a href="${cUrl}" target="_blank" rel="noopener noreferrer" title="前往中央大學課務系統原始頁面" onclick="event.stopPropagation();" style="color: var(--accent); font-size: 11px; font-weight: 600; text-decoration: none; background: var(--accent-light); padding: 2px 8px; border-radius: 4px; border: 1px solid rgba(59, 130, 246, 0.2); transition: var(--transition-fast);">學校網頁 ↗</a>
                     </div>
 `;
