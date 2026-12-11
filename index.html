@@ -1755,129 +1755,71 @@
             updateProfileSummary(); 
             renderCourseList(); }
 
-        function checkEligibility(course, user) {
-            const rules = course.rules_parsed;
-            if (!rules || rules.length === 0) return { pass: true, priority: 99 };
-            let passedGrp = null;
-            const pass = rules.some(grp => {
-                const r = grp.rules;
-                const ok = Object.keys(r).every(k => {
-                    if (k === 'other') {
-                        const isCollegeRule = r[k].values.some(v => v.includes('學院'));
-                        if (isCollegeRule) {
-                            const userDept = user.dept;
-                            const collegeMatch = r[k].values.some(v => {
-                                const deptsInCollege = NCU_STRUCTURE[v];
-                                return deptsInCollege && deptsInCollege.includes(userDept);
-                            });
-                            return r[k].mode === 'include' ? collegeMatch : !collegeMatch;
-                        }
-                        return true;
-                    }
-                    if (['prerequisite', 'limit'].includes(k)) return true;
-                    const rule = r[k];
-                    if (k === 'program') return true; 
-                    let uVal = user[k] || "";
-                    if (k !== 'identity' && uVal === "") return false;
-                    if (k === 'parity') return rule.value === 'all' || rule.value === uVal;
-                    if (k === 'dept') {
-                        const userDept = user.dept;
-                        const userProgs = user.program || []; 
-                        const strictMatch = rule.values.some(v => userDept === v || userDept.includes(v));
-                        const programMatch = userProgs.some(up => rule.values.includes(up));
-                        const collegeMatch = rule.values.some(v => {
-                            const deptsInCollege = NCU_STRUCTURE[v];
-                            return deptsInCollege && deptsInCollege.includes(userDept);
-                        });
-                        const isMatch = strictMatch || programMatch || collegeMatch;
-                        return rule.mode === 'include' ? isMatch : !isMatch;
-                    }
-                    const match = rule.values.some(v => v && (uVal.includes(v) || v.includes(uVal)));
-                    return rule.mode === 'include' ? match : !match;
-                });
-                if (ok) passedGrp = grp;
-                return ok;
+        // Rules in one group are ANDed; separate groups, even at the same
+        // distribution priority, are alternatives (OR).
+        function matchesRuleGroup(group, user, onlyKeys = null) {
+            const rules = group.rules || {};
+            return Object.keys(rules).every(k => {
+                if (onlyKeys && !onlyKeys.includes(k)) return true;
+                const rule = rules[k];
+                if (k === 'other') {
+                    const isCollegeRule = rule.values.some(v => v.includes('學院'));
+                    if (!isCollegeRule) return true;
+                    const collegeMatch = rule.values.some(v =>
+                        NCU_STRUCTURE[v] && NCU_STRUCTURE[v].includes(user.dept));
+                    return rule.mode === 'include' ? collegeMatch : !collegeMatch;
+                }
+                if (['prerequisite', 'limit', 'program'].includes(k)) return true;
+                const uVal = user[k] || "";
+                if (k !== 'identity' && uVal === "") return false;
+                if (k === 'parity') return rule.value === 'all' || rule.value === uVal;
+                if (k === 'dept') {
+                    const userDept = user.dept;
+                    const strictMatch = rule.values.some(v => userDept === v || userDept.includes(v));
+                    const programMatch = (user.program || []).some(up => rule.values.includes(up));
+                    const collegeMatch = rule.values.some(v =>
+                        NCU_STRUCTURE[v] && NCU_STRUCTURE[v].includes(userDept));
+                    const isMatch = strictMatch || programMatch || collegeMatch;
+                    return rule.mode === 'include' ? isMatch : !isMatch;
+                }
+                const match = rule.values.some(v => v && (uVal.includes(v) || v.includes(uVal)));
+                return rule.mode === 'include' ? match : !match;
             });
-            return pass ? { pass: true, priority: passedGrp.priority } : { pass: false, priority: -1 };
+        }
+
+        function checkEligibility(course, user) {
+            const rules = course.rules_parsed || [];
+            if (!rules.length) return { pass: true, priority: 99 };
+            const matched = rules.filter(group => matchesRuleGroup(group, user));
+            return matched.length
+                ? { pass: true, priority: Math.min(...matched.map(group => Number(group.priority))) }
+                : { pass: false, priority: -1 };
         }
 
         function isTargetRequired(course, user) {
             if (!course.is_required) return false;
-            const deptName = course.dept_name || "";
-            if (deptName.includes("體育") || deptName.includes("通識") || deptName.includes("軍訓") || deptName.includes("語言中心") || deptName.includes("服務學習")) { }
-            let isSourceMatch = false;
-            if (course.sources && course.sources.length > 0) {
-                const targetGradeName = GRADE_MAP_REV[user.grade];
-                isSourceMatch = course.sources.some(src => (src.dept === user.dept) && (src.class === targetGradeName));
-            } else { isSourceMatch = (course.dept_name === user.dept); }
+            const targetGradeName = GRADE_MAP_REV[user.grade];
+            const isSourceMatch = course.sources && course.sources.length > 0
+                ? course.sources.some(src => src.dept === user.dept && src.class === targetGradeName)
+                : course.dept_name === user.dept;
             if (!isSourceMatch) return false;
-            const rules = course.rules_parsed;
-            if (!rules || rules.length === 0) return true;
-            const p1 = rules.find(r => r.priority === 1);
-            if (p1) {
-                const r = p1.rules;
-                let p1DeptMatch = true;
-                if (r.dept) {
-                    const isListed = r.dept.values.some(v => v === user.dept || (NCU_STRUCTURE[v] && NCU_STRUCTURE[v].includes(user.dept)));
-                    if (r.dept.mode === 'include' && !isListed) p1DeptMatch = false;
-                    if (r.dept.mode === 'exclude' && isListed) p1DeptMatch = false;
-                }
-                let p1GradeMatch = true;
-                if (r.grade && r.grade.mode === 'include' && !r.grade.values.includes(user.grade)) p1GradeMatch = false;
-                if (p1DeptMatch && p1GradeMatch) {
-                    if (r.class) {
-                        if (r.class.mode === 'include' && !r.class.values.includes(user.class)) return false;
-                        if (r.class.mode === 'exclude' && r.class.values.includes(user.class)) return false;
-                    }
-                    if (r.parity) {
-                        if (r.parity.value === 'odd' && user.parity !== 'odd') return false;
-                        if (r.parity.value === 'even' && user.parity !== 'even') return false;
-                    }
-                }
+            const rules = course.rules_parsed || [];
+            if (!rules.length) return true;
+
+            // A class/parity-specific first-priority assignment must not be
+            // bypassed by a lower-priority open seat. Check ALL applicable
+            // first-priority groups (e.g. Mechanical 1A OR 1D).
+            const applicableP1 = rules.filter(group => Number(group.priority) === 1 &&
+                matchesRuleGroup(group, user, ['dept', 'grade', 'system']));
+            if (applicableP1.some(group => group.rules.class || group.rules.parity)) {
+                return applicableP1.some(group => matchesRuleGroup(group, user));
             }
-            const matchAny = rules.some(grp => {
-                const r = grp.rules;
-                if (r.dept) {
-                    const isListed = r.dept.values.some(v => v === user.dept || (NCU_STRUCTURE[v] && NCU_STRUCTURE[v].includes(user.dept)));
-                    if (r.dept.mode === 'include' && !isListed) return false;
-                    if (r.dept.mode === 'exclude' && isListed) return false;
-                }
-                if (r.grade && r.grade.mode === 'include' && !r.grade.values.includes(user.grade)) return false;
-                if (r.class) {
-                    if (r.class.mode === 'include' && !r.class.values.includes(user.class)) return false;
-                }
-                if (r.parity && r.parity.value !== 'all' && r.parity.value !== user.parity) return false;
-                if (r.identity) {
-                    const isExchange = user.identity === '交換生';
-                    if (r.identity.mode === 'exclude' && r.identity.values.includes('交換生') && isExchange) return false;
-                    if (r.identity.mode === 'include' && r.identity.values.includes('交換生') && !isExchange) return false;
-                }
-                return true;
-            });
-            return matchAny;
+            return checkEligibility(course, user).pass;
         }
 
         function isMatchP1(course, user) {
-            const rules = course.rules_parsed;
-            if (!rules || rules.length === 0) return false;
-            const p1 = rules.find(r => r.priority === 1);
-            if (!p1) return false;
-            const r = p1.rules;
-            if (r.dept) {
-                const isListed = r.dept.values.some(v => v === user.dept || (NCU_STRUCTURE[v] && NCU_STRUCTURE[v].includes(user.dept)));
-                if (r.dept.mode === 'include' && !isListed) return false;
-                if (r.dept.mode === 'exclude' && isListed) return false;
-            }
-            if (r.grade && r.grade.mode === 'include' && !r.grade.values.includes(user.grade)) return false;
-            if (r.class) {
-                if (r.class.mode === 'include' && !r.class.values.includes(user.class)) return false;
-                if (r.class.mode === 'exclude' && r.class.values.includes(user.class)) return false;
-            }
-            if (r.parity) {
-                if (r.parity.value === 'odd' && user.parity !== 'odd') return false;
-                if (r.parity.value === 'even' && user.parity !== 'even') return false;
-            }
-            return true;
+            return (course.rules_parsed || []).some(group =>
+                Number(group.priority) === 1 && matchesRuleGroup(group, user));
         }
 
         function getTimeSignature(course) {
@@ -1928,28 +1870,7 @@
                 let maxScore = 0;
                 rules.forEach(grp => {
                     const r = grp.rules;
-                    const ok = Object.keys(r).every(k => {
-                        if (k === 'other') return true;
-                        if (['prerequisite', 'limit', 'program'].includes(k)) return true;
-                        const rule = r[k];
-                        let uVal = user[k] || "";
-                        if (k !== 'identity' && uVal === "") return false;
-                        if (k === 'parity') return rule.value === 'all' || rule.value === uVal;
-                        if (k === 'dept') {
-                            const userDept = user.dept;
-                            const userProgs = user.program || [];
-                            const strictMatch = rule.values.some(v => userDept === v || userDept.includes(v));
-                            const programMatch = userProgs.some(up => rule.values.includes(up));
-                            const collegeMatch = rule.values.some(v => {
-                                const deptsInCollege = NCU_STRUCTURE[v];
-                                return deptsInCollege && deptsInCollege.includes(userDept);
-                            });
-                            const isMatch = strictMatch || programMatch || collegeMatch;
-                            return rule.mode === 'include' ? isMatch : !isMatch;
-                        }
-                        const match = rule.values.some(v => v && (uVal.includes(v) || v.includes(uVal)));
-                        return rule.mode === 'include' ? match : !match;
-                    });
+                    const ok = matchesRuleGroup(grp, user);
                     if (ok) {
                         let score = (10 - grp.priority) * 10; // priority 1 -> 90, priority 2 -> 80
                         if (r.class) score += 50;
