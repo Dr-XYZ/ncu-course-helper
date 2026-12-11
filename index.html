@@ -1918,6 +1918,48 @@
             showNotify(msg, 'success');
         }
 
+        function estimateSelection(course, eligibility) {
+            if (eligibility && !eligibility.pass) return { status: 'ineligible' };
+            if (course.password_card === 'ALL') return { status: 'password' };
+            const fields = [course.limit_cnt, course.admit_cnt, course.wait_cnt];
+            if (course.enrollment_data_available === false ||
+                fields.some(v => v === null || v === undefined || v === '' ||
+                    !Number.isSafeInteger(Number(v)) || Number(v) < 0)) {
+                return { status: 'unknown' };
+            }
+            const [limit, admit, wait] = fields.map(Number);
+            // 舊版爬蟲以三個 0 代表 XML 缺失；無法與真正不限額的空課區分。
+            if (!limit && !admit && !wait && course.enrollment_data_available !== true) {
+                return { status: 'unknown' };
+            }
+            if (limit === 0) return { status: 'unlimited' };
+            const remaining = Math.max(0, limit - admit);
+            // 假設使用者尚未登記，且所有參與者處於相同分發順位與志願序。
+            return {
+                status: 'estimate',
+                remaining,
+                wait,
+                percent: Math.min(100, 100 * remaining / (wait + 1)),
+                registeredPercent: wait > 0 ? Math.min(100, 100 * remaining / wait) : null
+            };
+        }
+
+        function formatSelectionPercent(percent) {
+            if (percent > 0 && percent < 0.1) return '低於 0.1%';
+            if (percent > 99.9 && percent < 100) return '高於 99.9%';
+            return Number(percent.toFixed(1)) + '%';
+        }
+
+        function selectionEstimateLabel(result) {
+            switch (result.status) {
+                case 'estimate': return '估計中選率 ' + formatSelectionPercent(result.percent);
+                case 'ineligible': return '目前身分不符';
+                case 'password': return '需密碼卡，無法估計';
+                case 'unlimited': return '不限額';
+                default: return '人數資料不足';
+            }
+        }
+
         function openDetailModal(course) {
             if(course.is_placeholder) { openSelectionModal(course); return; } 
             currentDetailCourse = course;
@@ -1945,6 +1987,11 @@
                 ? (remainNum > 0 ? `<span style="color:var(--success); font-weight:700;">剩 ${remainNum} 人</span>` : '<span style="color:var(--danger); font-weight:700;">已滿額 (0)</span>')
                 : '<span style="color:var(--text-muted);">不限額</span>';
 
+            const selection = estimateSelection(course, checkEligibility(course, getUserProfile()));
+            const selectionNote = selection.status === 'estimate'
+                ? `以現有剩餘 ${selection.remaining} 名、候補 ${selection.wait} 人估算，假設你尚未登記且所有競爭者順位與志願相同。${selection.registeredPercent !== null ? ' 若已登記且計入候補，估計為 ' + formatSelectionPercent(selection.registeredPercent) + '。' : ''} 實際分發依身分、志願序及亂數，且人數可能變動；非個人實際機率。`
+                : '不適用一般名額抽籤估算；請依校方分發條件與課程資料為準。';
+
             const courseUrl = course.url || `https://cis.ncu.edu.tw/Course/main/support/courseDetail.html?crs=${course['課程編號']}`;
 
             body.innerHTML = `
@@ -1958,6 +2005,7 @@
                     <tr><td class="label">人數限制</td><td>${limitText}</td></tr>
                     <tr><td class="label">已選人數</td><td>${admit} 人 &nbsp;|&nbsp; 狀態：${remainText}</td></tr>
                     <tr><td class="label">候補人數</td><td>${wait} 人</td></tr>
+                    <tr><td class="label">中選機率</td><td><strong>${selectionEstimateLabel(selection)}</strong><div style="font-size:12px;color:var(--text-muted);margin-top:4px;line-height:1.5;">${selectionNote}</div></td></tr>
                     <tr><td class="label">密碼卡需求</td><td>${pwText}</td></tr>
                     <tr><td class="label">分發條件</td><td>${course['分發條件'] || '無'}</td></tr>
                     <tr><td class="label">學校網頁</td><td><a href="${courseUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:600; text-decoration:none; display:inline-flex; align-items:center; gap:4px;">前往學校課務系統原始頁面 ↗</a></td></tr>
@@ -2525,11 +2573,16 @@
                     waitTag = `<span class="tag" style="background:#8b5cf6; color:white;">候補${wait}人</span>`;
                 }
 
+                const selection = estimateSelection(c, checkEligibility(c, user));
+                const selectionTag = selection.status === 'estimate'
+                    ? `<span class="tag pri" title="以目前人數、尚未登記且同順位同志願估算；非實際個人機率">${selectionEstimateLabel(selection)}</span>`
+                    : '';
+
                 const sourceLabel = escapeSourceText(getCourseSourceLabel(c, user));
                 const cUrl = c.url || `https://cis.ncu.edu.tw/Course/main/support/courseDetail.html?crs=${c['課程編號']}`;
                 
                 li.innerHTML = `
-                    <span class="c-name"><span class="c-name-text">${c['課程名稱']}</span>${tag}${gen}${quotaTag}${pwTag}${waitTag}${wishTag}${pri}</span>
+                    <span class="c-name"><span class="c-name-text">${c['課程名稱']}</span>${tag}${gen}${quotaTag}${pwTag}${waitTag}${selectionTag}${wishTag}${pri}</span>
                     <div class="c-info">時間：${c['上課時間/教室'] || '時間未定'} &nbsp;|&nbsp; 教師：${c['授課教師'] || '—'}</div>
                     <div class="c-info" style="color: var(--accent); font-weight: 600; margin-top: 2px; display: flex; justify-content: space-between; align-items: center;">
                         <span>課表來源：${sourceLabel}</span>

@@ -217,7 +217,10 @@ def fetch_single_xml(dept_id):
                         "limit_cnt": int(c.attrib.get('limitCnt', 0)),
                         "admit_cnt": int(c.attrib.get('admitCnt', 0)),
                         "wait_cnt": int(c.attrib.get('waitCnt', 0)),
-                        "password_card": c.attrib.get('passwordCard', 'NONE')
+                        "password_card": c.attrib.get('passwordCard', 'NONE'),
+                        "enrollment_data_available": all(
+                            name in c.attrib for name in ('limitCnt', 'admitCnt', 'waitCnt')
+                        )
                     }
     except Exception:
         pass
@@ -304,6 +307,7 @@ def main():
         r['admit_cnt'] = xml_info['admit_cnt']
         r['wait_cnt'] = xml_info['wait_cnt']
         r['password_card'] = xml_info['password_card']
+        r['enrollment_data_available'] = xml_info.get('enrollment_data_available', False)
 
         if key not in unique_map:
             r['sources'] = [source_info]
