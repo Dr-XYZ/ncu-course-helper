@@ -1,5 +1,5 @@
 {
-  "last_update": "2026-12-12 06:01:02",
+  "last_update": "2026-12-12 09:01:55",
   "courses": [
     {
       "課程編號": "05001",
@@ -6600,7 +6600,7 @@
       "class_name": "不分類",
       "limit_cnt": 58,
       "admit_cnt": 0,
-      "wait_cnt": 94,
+      "wait_cnt": 95,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -13788,7 +13788,7 @@
       "授課教師": "陳若盈",
       "學分": "3",
       "必選修": "必修",
-      "上課時間/教室": "二78/E1-136 四5/O-212",
+      "上課時間/教室": "二78/O-212 四5/O-212",
       "分發條件": "(1) 系所:限中國文學系、法國語文學系、文學院學士班、客家語文暨社會科學學系、法律與政府學系。年級:限一年級。 |",
       "url": "https://cis.ncu.edu.tw/Course/main/support/courseDetail.html?crs=00083",
       "dept_name": "中國文學系",
@@ -14132,8 +14132,8 @@
       "dept_name": "中國文學系",
       "class_name": "一年級",
       "limit_cnt": 51,
-      "admit_cnt": 0,
-      "wait_cnt": 52,
+      "admit_cnt": 1,
+      "wait_cnt": 51,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -16881,7 +16881,7 @@
       "dept_name": "法國語文學系",
       "class_name": "一年級",
       "limit_cnt": 50,
-      "admit_cnt": 0,
+      "admit_cnt": 1,
       "wait_cnt": 19,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
@@ -17023,7 +17023,7 @@
       "dept_name": "法國語文學系",
       "class_name": "一年級",
       "limit_cnt": 50,
-      "admit_cnt": 0,
+      "admit_cnt": 1,
       "wait_cnt": 20,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
@@ -17287,8 +17287,8 @@
       "dept_name": "法國語文學系",
       "class_name": "二年級",
       "limit_cnt": 50,
-      "admit_cnt": 0,
-      "wait_cnt": 7,
+      "admit_cnt": 14,
+      "wait_cnt": 2,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -17356,8 +17356,8 @@
       "dept_name": "法國語文學系",
       "class_name": "二年級",
       "limit_cnt": 50,
-      "admit_cnt": 0,
-      "wait_cnt": 6,
+      "admit_cnt": 13,
+      "wait_cnt": 0,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -17425,8 +17425,8 @@
       "dept_name": "法國語文學系",
       "class_name": "二年級",
       "limit_cnt": 50,
-      "admit_cnt": 0,
-      "wait_cnt": 8,
+      "admit_cnt": 13,
+      "wait_cnt": 0,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -17575,8 +17575,8 @@
       "dept_name": "法國語文學系",
       "class_name": "二年級",
       "limit_cnt": 50,
-      "admit_cnt": 0,
-      "wait_cnt": 20,
+      "admit_cnt": 1,
+      "wait_cnt": 19,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -17656,8 +17656,8 @@
       "dept_name": "法國語文學系",
       "class_name": "二年級",
       "limit_cnt": 50,
-      "admit_cnt": 0,
-      "wait_cnt": 20,
+      "admit_cnt": 2,
+      "wait_cnt": 19,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -17918,8 +17918,8 @@
       "dept_name": "法國語文學系",
       "class_name": "二年級",
       "limit_cnt": 50,
-      "admit_cnt": 0,
-      "wait_cnt": 22,
+      "admit_cnt": 1,
+      "wait_cnt": 21,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -18053,8 +18053,8 @@
       "dept_name": "法國語文學系",
       "class_name": "二年級",
       "limit_cnt": 50,
-      "admit_cnt": 0,
-      "wait_cnt": 21,
+      "admit_cnt": 1,
+      "wait_cnt": 20,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -18982,7 +18982,7 @@
       "dept_name": "法國語文學系",
       "class_name": "三年級",
       "limit_cnt": 50,
-      "admit_cnt": 0,
+      "admit_cnt": 1,
       "wait_cnt": 22,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
@@ -44662,7 +44662,7 @@
       "學分": "3",
       "必選修": "選修",
       "上課時間/教室": "四678/E-360",
-      "分發條件": "(1) 系所:限土木工程學系、機械工程學系、工學院學士班。年級:限三年級、四年級。 | (1) 系所:限土木工程學系碩士班、機械工程學系碩士班、環境工程研究所碩士班、機械工程學系光機電工程碩士班、能源工程研究所碩士班、材料科學與工程研究所碩士班、土木工程學系營建管理碩士班、土木工程學系博士班、機械工程學系博士班、環境工程研究所博士班。 | (1) 學制:限博士班。學院:限工學院。系所:限非化學工程與材料工程學系博士班、非化學工程與材料工程學系工學博士班。 |",
+      "分發條件": "(1) 系所:限土木工程學系、機械工程學系、工學院學士班。年級:限三年級、四年級。 | (1) 系所:限土木工程學系碩士班、機械工程學系碩士班、環境工程研究所碩士班、機械工程學系光機電工程碩士班、能源工程研究所碩士班、材料科學與工程研究所碩士班。 | (1) 學制:限博士班。學院:限工學院。系所:限非化學工程與材料工程學系博士班、非化學工程與材料工程學系工學博士班。 |",
       "url": "https://cis.ncu.edu.tw/Course/main/support/courseDetail.html?crs=93010",
       "dept_name": "工學院",
       "class_name": "不分類",
@@ -44760,11 +44760,7 @@
                 "環境工程研究所碩士班",
                 "機械工程學系光機電工程碩士班",
                 "能源工程研究所碩士班",
-                "材料科學與工程研究所碩士班",
-                "土木工程學系營建管理碩士班",
-                "土木工程學系博士班",
-                "機械工程學系博士班",
-                "環境工程研究所博士班"
+                "材料科學與工程研究所碩士班"
               ]
             }
           }
@@ -55702,7 +55698,7 @@
       "class_name": "三年級",
       "limit_cnt": 50,
       "admit_cnt": 0,
-      "wait_cnt": 22,
+      "wait_cnt": 23,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -56165,7 +56161,7 @@
       "class_name": "三年級",
       "limit_cnt": 50,
       "admit_cnt": 0,
-      "wait_cnt": 13,
+      "wait_cnt": 14,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -60730,7 +60726,7 @@
       "class_name": "不分類",
       "limit_cnt": 0,
       "admit_cnt": 0,
-      "wait_cnt": 1,
+      "wait_cnt": 2,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -78964,8 +78960,8 @@
       "dept_name": "資訊管理學系碩士班",
       "class_name": "不分類",
       "limit_cnt": 50,
-      "admit_cnt": 1,
-      "wait_cnt": 47,
+      "admit_cnt": 3,
+      "wait_cnt": 45,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -79442,7 +79438,7 @@
       "dept_name": "資訊管理學系碩士班",
       "class_name": "一年級",
       "limit_cnt": 70,
-      "admit_cnt": 1,
+      "admit_cnt": 0,
       "wait_cnt": 27,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
@@ -80967,7 +80963,7 @@
       "class_name": "不分類",
       "limit_cnt": 0,
       "admit_cnt": 0,
-      "wait_cnt": 2,
+      "wait_cnt": 7,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -84898,7 +84894,7 @@
       "class_name": "不分類",
       "limit_cnt": 20,
       "admit_cnt": 0,
-      "wait_cnt": 28,
+      "wait_cnt": 29,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -85021,8 +85017,8 @@
       "dept_name": "人力資源管理研究所碩士在職專班",
       "class_name": "不分類",
       "limit_cnt": 0,
-      "admit_cnt": 0,
-      "wait_cnt": 13,
+      "admit_cnt": 24,
+      "wait_cnt": 0,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -96870,7 +96866,7 @@
       "class_name": "不分類",
       "limit_cnt": 0,
       "admit_cnt": 0,
-      "wait_cnt": 24,
+      "wait_cnt": 25,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -101908,7 +101904,7 @@
       "授課教師": "鍾于喬",
       "學分": "3",
       "必選修": "必修",
-      "上課時間/教室": "一5A/E-134 三34/TR-A205",
+      "上課時間/教室": "一5A/E-134 三34/E1-135",
       "分發條件": "(1) 系所:限大氣科學學系、地球科學學系、地球科學學院學士班、太空科學與工程學系。年級:限一年級。 |",
       "url": "https://cis.ncu.edu.tw/Course/main/support/courseDetail.html?crs=00065",
       "dept_name": "大氣科學學系",
@@ -102062,7 +102058,7 @@
       "授課教師": "陳雯玲",
       "學分": "3",
       "必選修": "必修",
-      "上課時間/教室": "一5A/E1-136 三34/TR-A203",
+      "上課時間/教室": "一5A/E1-136 三34/O-211",
       "分發條件": "(1) 系所:限大氣科學學系、地球科學學系、地球科學學院學士班、太空科學與工程學系。年級:限一年級。 |",
       "url": "https://cis.ncu.edu.tw/Course/main/support/courseDetail.html?crs=00071",
       "dept_name": "大氣科學學系",
@@ -122626,7 +122622,7 @@
     {
       "課程編號": "27005",
       "課程代碼": "NS5025",
-      "課程名稱": "獨立研究：事件相關腦電位",
+      "課程名稱": "獨立研究：事件相關腦電位 [已停開]",
       "授課教師": "鄭仕坤",
       "學分": "3",
       "必選修": "選修",
@@ -122639,7 +122635,7 @@
       "admit_cnt": 0,
       "wait_cnt": 0,
       "password_card": "NONE",
-      "enrollment_data_available": true,
+      "enrollment_data_available": false,
       "sources": [
         {
           "dept": "認知神經科學研究所碩士班",
@@ -143999,75 +143995,6 @@
       "is_required": false
     },
     {
-      "課程編號": "09057",
-      "課程代碼": "GS4519",
-      "課程名稱": "機器學習概論",
-      "授課教師": "黃鈺晴",
-      "學分": "2",
-      "必選修": "選修",
-      "上課時間/教室": "五56/I-002",
-      "分發條件": "(1) 學制:限學士班。學院:限文學院、客家學院。 | (1) 學制:限學士班。學院:限管理學院。系所:限非資訊管理學系。 |",
-      "url": "https://cis.ncu.edu.tw/Course/main/support/courseDetail.html?crs=09057",
-      "dept_name": "通識教育中心",
-      "class_name": "通識選修-應用科學",
-      "limit_cnt": 0,
-      "admit_cnt": 0,
-      "wait_cnt": 0,
-      "password_card": "NONE",
-      "enrollment_data_available": false,
-      "sources": [
-        {
-          "dept": "通識教育中心",
-          "class": "通識選修-應用科學"
-        }
-      ],
-      "time_parsed": [
-        {
-          "day": 4,
-          "start": 5,
-          "end": 6
-        }
-      ],
-      "rules_parsed": [
-        {
-          "priority": 1,
-          "rules": {
-            "system": {
-              "mode": "include",
-              "values": [
-                "學士班"
-              ]
-            },
-            "dept": {
-              "mode": "include",
-              "values": [
-                "文學院",
-                "客家學院"
-              ]
-            }
-          }
-        },
-        {
-          "priority": 1,
-          "rules": {
-            "system": {
-              "mode": "include",
-              "values": [
-                "學士班"
-              ]
-            },
-            "dept": {
-              "mode": "exclude",
-              "values": [
-                "資訊管理學系"
-              ]
-            }
-          }
-        }
-      ],
-      "is_required": false
-    },
-    {
       "課程編號": "09058",
       "課程代碼": "GS4521",
       "課程名稱": "人工智慧與商業運用",
@@ -144203,12 +144130,12 @@
     },
     {
       "課程編號": "09061",
-      "課程代碼": "GS4538",
-      "課程名稱": "Linux與邊緣運算",
+      "課程代碼": "GS4519",
+      "課程名稱": "機器學習概論",
       "授課教師": "張家凱",
-      "學分": "3",
+      "學分": "2",
       "必選修": "選修",
-      "上課時間/教室": "三567/I-002",
+      "上課時間/教室": "三567567/I-002",
       "分發條件": "(1) 學制:限學士班。 |",
       "url": "https://cis.ncu.edu.tw/Course/main/support/courseDetail.html?crs=09061",
       "dept_name": "通識教育中心",
@@ -144219,6 +144146,10 @@
       "password_card": "NONE",
       "enrollment_data_available": false,
       "sources": [
+        {
+          "dept": "通識教育中心",
+          "class": "通識選修-應用科學"
+        },
         {
           "dept": "通識教育中心",
           "class": "通識選修-應用科學"
@@ -144341,7 +144272,7 @@
       "學分": "3",
       "必選修": "選修",
       "上課時間/教室": "二567/I-202",
-      "分發條件": "(1) 學制:限學士班。系所:限學分學程-人工智慧跨域應用(理)、學分學程-人工智慧跨域應用(文)。 | (2) 學制:限學士班。 |",
+      "分發條件": "(1) 學制:限學士班。系所:限學分學程-人工智慧跨域應用(文)。 | (1) 系所:限微學程-智慧永續生活、微學程-智慧數據分析與應用。 | (2) 學制:限學士班。 |",
       "url": "https://cis.ncu.edu.tw/Course/main/support/courseDetail.html?crs=09063",
       "dept_name": "通識教育中心",
       "class_name": "通識選修-應用科學",
@@ -144376,8 +144307,19 @@
             "dept": {
               "mode": "include",
               "values": [
-                "學分學程-人工智慧跨域應用(理)",
                 "學分學程-人工智慧跨域應用(文)"
+              ]
+            }
+          }
+        },
+        {
+          "priority": 1,
+          "rules": {
+            "dept": {
+              "mode": "include",
+              "values": [
+                "微學程-智慧永續生活",
+                "微學程-智慧數據分析與應用"
               ]
             }
           }
@@ -144404,7 +144346,7 @@
       "學分": "3",
       "必選修": "選修",
       "上課時間/教室": "三234/I-002",
-      "分發條件": "(1) 學制:限學士班。學院:限文學院、客家學院。系所:限學分學程-人工智慧跨域應用(理)、學分學程-人工智慧跨域應用(文)。 | (2) 學制:限學士班。學院:限管理學院。系所:限非資訊管理學系。 |",
+      "分發條件": "(1) 學制:限學士班。學院:限文學院、客家學院。系所:限學分學程-人工智慧跨域應用(理)、學分學程-人工智慧跨域應用(文)。 | (1) 系所:限微學程-智慧永續生活、微學程-智慧數據分析與應用。 | (2) 學制:限學士班。學院:限管理學院。系所:限非資訊管理學系。 |",
       "url": "https://cis.ncu.edu.tw/Course/main/support/courseDetail.html?crs=09064",
       "dept_name": "通識教育中心",
       "class_name": "通識選修-應用科學",
@@ -144441,6 +144383,18 @@
               "values": [
                 "學分學程-人工智慧跨域應用(理)",
                 "學分學程-人工智慧跨域應用(文)"
+              ]
+            }
+          }
+        },
+        {
+          "priority": 1,
+          "rules": {
+            "dept": {
+              "mode": "include",
+              "values": [
+                "微學程-智慧永續生活",
+                "微學程-智慧數據分析與應用"
               ]
             }
           }
@@ -147879,7 +147833,7 @@
       "授課教師": "余秋菊",
       "學分": "3",
       "必選修": "選修",
-      "上課時間/教室": "五234/O-122",
+      "上課時間/教室": "五234/O-214",
       "分發條件": "(1) 學制:限學士班。 |",
       "url": "https://cis.ncu.edu.tw/Course/main/support/courseDetail.html?crs=00005",
       "dept_name": "語言中心",
@@ -148241,7 +148195,7 @@
       "授課教師": "楊漫恩",
       "學分": "3",
       "必選修": "選修",
-      "上課時間/教室": "二567/TR-A205",
+      "上課時間/教室": "二567/TR-A201",
       "分發條件": "(1) 學制:限學士班。指定課程:必須擋修LN0025。 | (1) 學制:限學士班。指定課程:必須擋修CI0102。 |",
       "url": "https://cis.ncu.edu.tw/Course/main/support/courseDetail.html?crs=00011",
       "dept_name": "語言中心",
@@ -149053,7 +149007,7 @@
       "授課教師": "陳瑞珠",
       "學分": "3",
       "必選修": "選修",
-      "上課時間/教室": "四234/TR-A002",
+      "上課時間/教室": "四234/C2-109",
       "分發條件": "(1) 學制:限學士班。 |",
       "url": "https://cis.ncu.edu.tw/Course/main/support/courseDetail.html?crs=00025",
       "dept_name": "語言中心",
@@ -149329,7 +149283,7 @@
       "授課教師": "巫冠蓉",
       "學分": "3",
       "必選修": "選修",
-      "上課時間/教室": "三234/E1-135",
+      "上課時間/教室": "三234/C2-201",
       "分發條件": "(1) 學制:限學士班。指定課程:必須擋修LN0065。 |",
       "url": "https://cis.ncu.edu.tw/Course/main/support/courseDetail.html?crs=00031",
       "dept_name": "語言中心",
@@ -149380,7 +149334,7 @@
       "授課教師": "巫冠蓉",
       "學分": "3",
       "必選修": "選修",
-      "上課時間/教室": "四234/TR-A205",
+      "上課時間/教室": "四234/C2-201",
       "分發條件": "(1) 學制:限學士班。指定課程:必須擋修LN0066。 |",
       "url": "https://cis.ncu.edu.tw/Course/main/support/courseDetail.html?crs=00032",
       "dept_name": "語言中心",
@@ -149847,7 +149801,7 @@
       "授課教師": "姚蘭",
       "學分": "2",
       "必選修": "選修",
-      "上課時間/教室": "二78/TR-A201",
+      "上課時間/教室": "二78/E1-136",
       "分發條件": "",
       "url": "https://cis.ncu.edu.tw/Course/main/support/courseDetail.html?crs=00041",
       "dept_name": "語言中心",
@@ -150856,7 +150810,7 @@
       "授課教師": "",
       "學分": "2",
       "必選修": "選修",
-      "上課時間/教室": "四34/TR-A206",
+      "上課時間/教室": "四34/O-211",
       "分發條件": "(1) 學制:限學士班。學院:限資訊電機學院。年級:限二年級、三年級、四年級。 | (2) 學制:限學士班。年級:限二年級、三年級、四年級。 | (3) 學制:限學士班。學院:限資訊電機學院。年級:限一年級。 | (4) 學制:限學士班。年級:限一年級。 |",
       "url": "https://cis.ncu.edu.tw/Course/main/support/courseDetail.html?crs=00094",
       "dept_name": "語言中心",
@@ -151280,7 +151234,7 @@
       "授課教師": "胡佳毓",
       "學分": "2",
       "必選修": "選修",
-      "上課時間/教室": "四78/TR-A204",
+      "上課時間/教室": "四78/A-110",
       "分發條件": "(1) 學制:限學士班。年級:限二年級、三年級、四年級。 |",
       "url": "https://cis.ncu.edu.tw/Course/main/support/courseDetail.html?crs=00100",
       "dept_name": "語言中心",
