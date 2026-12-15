@@ -8,7 +8,7 @@
   const index = new Map();
   let rooms = [], dialog = null, restoreFocus = null;
   let selectedRoom = '', selectedDay = 1;
-  let historicalSemester = null;
+  let courseSemester = null;
   const norm = value => String(value || '').trim().toUpperCase();
 
   function expand(raw) {
@@ -42,7 +42,7 @@
   }
 
   function setCourses(courses, options = {}) {
-    historicalSemester = options.historicalSemester || null;
+    courseSemester = options.semester || null;
     index.clear();
     (Array.isArray(courses)?courses:[]).forEach((course,n)=>{
       const id=String(course['課程編號'] || 'item-'+n);
@@ -76,13 +76,14 @@
     return node;
   }
 
-  function courseURL(course) {
-    // The school endpoint reuses serials in each semester.
-    if (historicalSemester) return './index.html?course='+encodeURIComponent(String(course['課程編號'] || ''));
-    const url=String(course.url||'');
-    if(/^https:\/\/cis\.ncu\.edu\.tw\/Course\//.test(url)) return url;
-    return 'https://cis.ncu.edu.tw/Course/main/support/courseDetail.html?crs='+
-      encodeURIComponent(String(course['課程編號']||''));
+  // Course serial numbers are reused each semester; never link to the crs-only API.
+  function courseURL(course, semester = courseSemester) {
+    const serial = String(course['課程編號'] ?? '').trim();
+    const term = String(semester ?? '');
+    if (!/^\d+$/.test(serial) || !/^\d{3}[12]$/.test(term)) return null;
+    const id = encodeURIComponent(serial);
+    return 'https://cis.ncu.edu.tw/Course/main/query/byKeywords?serialNo='+id+
+      '&outline='+id+'&semester='+encodeURIComponent(term);
   }
 
   function drawMobileDay(room) {
@@ -125,8 +126,9 @@
       if(empty)column.appendChild(el('span','ncu-room-empty','無排課'));
       else item.courses.forEach(course=>{
         const link=el('a','ncu-room-mobile-course');
-        link.href=courseURL(course);
-        link.title=historicalSemester ? '查看 '+historicalSemester+' 歷史課程資訊' : '查看學校課程資訊';
+        const url=courseURL(course);
+        if(url) link.href=url;
+        link.title='查看 '+courseSemester+' 學期校方課程資訊';
         link.target='_blank';
         link.rel='noopener noreferrer';
         link.appendChild(el('strong','',course['課程名稱']||'未命名課程'));
@@ -223,10 +225,11 @@
           lessons.forEach((course,id)=>{
             unique.add(id);
             const a=el('a','ncu-rc-course');
-            a.href=courseURL(course);
+            const url=courseURL(course);
+            if(url) a.href=url;
             a.rel='noopener noreferrer';
             a.target='_blank';
-            a.title=historicalSemester ? '查看 '+historicalSemester+' 歷史課程資訊' : '查看學校課程資訊';
+            a.title='查看 '+courseSemester+' 學期校方課程資訊';
             a.appendChild(el('strong','',course['課程名稱']||'未命名課程'));
             a.appendChild(el('span','',course['授課教師']||'教師未定'));
             cell.appendChild(a);
@@ -435,7 +438,7 @@
       window.visualViewport.addEventListener('scroll',adaptVisibleViewport);
     }
   }
-  window.NCURoomTimetable={open,close,setCourses,parseMeetings,getRooms:()=>rooms.slice(),getRoomSlots:room=>index.get(norm(room))};
+  window.NCURoomTimetable={open,close,setCourses,courseURL,parseMeetings,getRooms:()=>rooms.slice(),getRoomSlots:room=>index.get(norm(room))};
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install);
   else install();
 })();
