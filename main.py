@@ -201,6 +201,29 @@ def parse_criteria_text(text):
         rules.append({'priority': pri, 'rules': r_obj})
     return rules
 
+def normalize_serial(serial):
+    """Match HTML serials with leading zeroes to XML numeric serials."""
+    if serial is None:
+        return None
+    serial = str(serial).strip()
+    if re.fullmatch(r"[0-9]+", serial):
+        return serial.lstrip("0") or "0"
+    return serial
+
+
+def parse_xml_enrollment(course):
+    counts = {}
+    for name, attr in (("limit_cnt", "limitCnt"), ("admit_cnt", "admitCnt"), ("wait_cnt", "waitCnt")):
+        value = course.attrib.get(attr, "")
+        counts[name] = int(value) if re.fullmatch(r"[0-9]+", value) else None
+    password = course.attrib.get("passwordCard")
+    return {
+        **counts,
+        "password_card": password if password in ("NONE", "OPTIONAL", "ALL") else None,
+        "enrollment_data_available": all(value is not None for value in counts.values()),
+    }
+
+
 def fetch_single_xml(dept_id):
     xml_url = f"{BASE_URL}/Course/main/support/course.xml?id={dept_id}"
     res = {}
@@ -211,17 +234,9 @@ def fetch_single_xml(dept_id):
             root = ET.fromstring(rx.content)
             for c in root:
                 raw_nodes.append(c)
-                s_no = c.attrib.get('SerialNo')
+                s_no = normalize_serial(c.attrib.get('SerialNo'))
                 if s_no:
-                    res[s_no] = {
-                        "limit_cnt": int(c.attrib.get('limitCnt', 0)),
-                        "admit_cnt": int(c.attrib.get('admitCnt', 0)),
-                        "wait_cnt": int(c.attrib.get('waitCnt', 0)),
-                        "password_card": c.attrib.get('passwordCard', 'NONE'),
-                        "enrollment_data_available": all(
-                            name in c.attrib for name in ('limitCnt', 'admitCnt', 'waitCnt')
-                        )
-                    }
+                    res[s_no] = parse_xml_enrollment(c)
     except Exception:
         pass
     return res, raw_nodes
@@ -254,7 +269,7 @@ def fetch_all_xml_course_data():
         root_backup = ET.Element("Courses", attrib={"last_update": time.strftime("%Y-%m-%d %H:%M:%S")})
         seen_serials = set()
         for node in all_raw_nodes:
-            s_no = node.attrib.get('SerialNo')
+            s_no = normalize_serial(node.attrib.get('SerialNo'))
             if s_no and s_no not in seen_serials:
                 seen_serials.add(s_no)
                 root_backup.append(node)
@@ -302,7 +317,10 @@ def main():
             "class": r['class_name']
         }
 
-        xml_info = xml_map.get(key, {"limit_cnt": 0, "admit_cnt": 0, "wait_cnt": 0, "password_card": "NONE"})
+        xml_info = xml_map.get(normalize_serial(key), {
+            "limit_cnt": None, "admit_cnt": None, "wait_cnt": None, "password_card": None,
+            "enrollment_data_available": False,
+        })
         r['limit_cnt'] = xml_info['limit_cnt']
         r['admit_cnt'] = xml_info['admit_cnt']
         r['wait_cnt'] = xml_info['wait_cnt']

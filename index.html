@@ -1027,6 +1027,41 @@
             letter-spacing: 0.5px;
         }
 
+        .enrollment-meters {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+            gap: 8px 14px;
+            margin: 8px 0 4px;
+        }
+        .enrollment-meter { min-width: 0; }
+        .enrollment-meter-label {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 2px 6px;
+            font-size: 11px;
+            line-height: 1.5;
+            color: var(--text-secondary);
+        }
+        .enrollment-meter-value {
+            font-weight: 700;
+            color: var(--text-main);
+            font-variant-numeric: tabular-nums;
+        }
+        .enrollment-meter-track {
+            height: 7px;
+            background: var(--border-medium);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-top: 4px;
+        }
+        .enrollment-meter-fill { display: block; height: 100%; border-radius: inherit; }
+        .enrollment-meter-fill.quota { background: var(--success); }
+        .enrollment-meter-fill.chance { background: var(--accent); }
+        .detail-table .enrollment-meter-label { font-size: 13px; }
+        .detail-table .enrollment-meter-track { height: 9px; }
+
         .enrollment-history {
             margin: 8px 0 20px;
             border-top: 1px solid var(--border-medium);
@@ -1563,6 +1598,35 @@
             return (yiq >= 140) ? '#333333' : '#ffffff';
         }
 
+        async function recoverLegacyEnrollment(data) {
+            if (!data.courses.some(c => c.enrollment_data_available === false)) return;
+            try {
+                const response = await fetch('./courses_backup.xml');
+                if (!response.ok) return;
+                const xml = new DOMParser().parseFromString(await response.text(), 'application/xml');
+                if (xml.querySelector('parsererror') || xml.documentElement.getAttribute('last_update') !== data.last_update) return;
+                const normalize = serial => String(serial).replace(/^0+(?=\d)/, '');
+                const records = new Map();
+                for (const node of xml.querySelectorAll('Course[SerialNo]')) {
+                    const values = ['limitCnt', 'admitCnt', 'waitCnt'].map(key => node.getAttribute(key));
+                    const password = node.getAttribute('passwordCard');
+                    if (!values.every(value => value !== null && /^\d+$/.test(value) && Number.isSafeInteger(Number(value))) ||
+                        !['NONE', 'OPTIONAL', 'ALL'].includes(password)) continue;
+                    records.set(normalize(node.getAttribute('SerialNo')), {
+                        limit_cnt: Number(values[0]), admit_cnt: Number(values[1]), wait_cnt: Number(values[2]),
+                        password_card: password, enrollment_data_available: true
+                    });
+                }
+                for (const course of data.courses) {
+                    if (course.enrollment_data_available !== false) continue;
+                    const record = records.get(normalize(course['課程編號']));
+                    if (record) Object.assign(course, record);
+                }
+            } catch (error) {
+                console.warn('Enrollment XML recovery unavailable:', error);
+            }
+        }
+
         window.onload = async () => {
             initGridHTML();
             initDepartmentSelect();
@@ -1572,6 +1636,7 @@
                 const res = await fetch('./courses_processed.json');
                 if (!res.ok) throw new Error("Load failed");
                 const jsonData = await res.json();
+                await recoverLegacyEnrollment(jsonData);
                 
                 // [MODIFIED] Handle new JSON structure
                 allCourses = jsonData.courses;
@@ -1918,27 +1983,33 @@
             showNotify(msg, 'success');
         }
 
-        function estimateSelection(course, eligibility) {
-            if (eligibility && !eligibility.pass) return { status: 'ineligible' };
-            if (course.password_card === 'ALL') return { status: 'password' };
+        function getEnrollmentCounts(course) {
             const fields = [course.limit_cnt, course.admit_cnt, course.wait_cnt];
             if (course.enrollment_data_available === false ||
                 fields.some(v => v === null || v === undefined || v === '' ||
-                    !Number.isSafeInteger(Number(v)) || Number(v) < 0)) {
-                return { status: 'unknown' };
-            }
+                    !Number.isSafeInteger(Number(v)) || Number(v) < 0)) return null;
             const [limit, admit, wait] = fields.map(Number);
-            // 舊版爬蟲以三個 0 代表 XML 缺失；無法與真正不限額的空課區分。
-            if (!limit && !admit && !wait && course.enrollment_data_available !== true) {
-                return { status: 'unknown' };
-            }
+            if (!limit && !admit && !wait && course.enrollment_data_available !== true) return null;
+            return { limit, admit, wait, remaining: Math.max(0, limit - admit) };
+        }
+
+        function getPasswordCard(course) {
+            const value = course.password_card;
+            if (value === 'ALL' || value === 'OPTIONAL') return value;
+            return value === 'NONE' && (course.enrollment_data_available === true ||
+                (course.enrollment_data_available !== false && getEnrollmentCounts(course))) ? 'NONE' : null;
+        }
+
+        function estimateSelection(course, eligibility) {
+            if (eligibility && !eligibility.pass) return { status: 'ineligible' };
+            const password = getPasswordCard(course);
+            if (password === 'ALL') return { status: 'password' };
+            const counts = getEnrollmentCounts(course);
+            if (!counts || password === null) return { status: 'unknown' };
+            const { limit, remaining, wait } = counts;
             if (limit === 0) return { status: 'unlimited' };
-            const remaining = Math.max(0, limit - admit);
-            // 假設使用者尚未登記，且所有參與者處於相同分發順位與志願序。
             return {
-                status: 'estimate',
-                remaining,
-                wait,
+                status: 'estimate', remaining, wait,
                 percent: Math.min(100, 100 * remaining / (wait + 1)),
                 registeredPercent: wait > 0 ? Math.min(100, 100 * remaining / wait) : null
             };
@@ -1960,6 +2031,32 @@
             }
         }
 
+        function renderEnrollmentMeter(kind, label, percent, value) {
+            const hasPercent = Number.isFinite(percent);
+            const width = hasPercent ? Math.max(0, Math.min(100, percent)) : null;
+            return `<div class="enrollment-meter">
+                <div class="enrollment-meter-label">${label ? '<span>' + label + '</span>' : ''}<span class="enrollment-meter-value">${value}</span></div>
+                ${hasPercent ? `<div class="enrollment-meter-track" role="progressbar" aria-label="${kind === 'quota' ? '剩餘名額比例' : '估計中選機率'}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${width}" aria-valuetext="${value}"><span class="enrollment-meter-fill ${kind}" style="width:${width}%"></span></div>` : ''}
+            </div>`;
+        }
+
+        function renderQuotaMeter(counts, showLabel = true) {
+            const label = showLabel ? '剩餘數量' : '';
+            if (!counts) return renderEnrollmentMeter('quota', label, null, '人數資料不足');
+            if (counts.limit === 0) return renderEnrollmentMeter('quota', label, null, '不限額');
+            const percent = 100 * counts.remaining / counts.limit;
+            return renderEnrollmentMeter('quota', label, percent,
+                `${counts.remaining}/${counts.limit} 人（${formatSelectionPercent(percent)}）`);
+        }
+
+        function renderChanceMeter(selection, showLabel = true) {
+            const label = showLabel ? '估計中選機率' : '';
+            if (selection.status !== 'estimate') {
+                return renderEnrollmentMeter('chance', label, null, selectionEstimateLabel(selection));
+            }
+            return renderEnrollmentMeter('chance', label, selection.percent, formatSelectionPercent(selection.percent));
+        }
+
         function openDetailModal(course) {
             if(course.is_placeholder) { openSelectionModal(course); return; } 
             currentDetailCourse = course;
@@ -1969,27 +2066,23 @@
             const actions = document.getElementById('detailActions');
             title.innerText = course['課程名稱'];
             
-            const limit = Number(course.limit_cnt || 0);
-            const admit = Number(course.admit_cnt || 0);
-            const wait = Number(course.wait_cnt || 0);
-            const pwCard = course.password_card || 'NONE';
-
-            let pwText = '<span style="color:var(--text-secondary);">不需密碼卡</span>';
-            if (pwCard === 'ALL') {
+            const counts = getEnrollmentCounts(course);
+            const pwCard = getPasswordCard(course);
+            let pwText = '<span style="color:var(--text-muted);">資料不足</span>';
+            if (pwCard === 'NONE') {
+                pwText = '<span style="color:var(--text-secondary);">不需密碼卡</span>';
+            } else if (pwCard === 'ALL') {
                 pwText = '<span style="color:var(--danger); font-weight:700;">🔒 全需密碼卡 (授權碼)</span>';
             } else if (pwCard === 'OPTIONAL') {
                 pwText = '<span style="color:var(--warning-hover); font-weight:700;">🔑 部分/選用密碼卡</span>';
             }
-
-            let limitText = limit > 0 ? `${limit} 人` : '無限制';
-            let remainNum = limit > 0 ? limit - admit : 999;
-            let remainText = limit > 0 
-                ? (remainNum > 0 ? `<span style="color:var(--success); font-weight:700;">剩 ${remainNum} 人</span>` : '<span style="color:var(--danger); font-weight:700;">已滿額 (0)</span>')
-                : '<span style="color:var(--text-muted);">不限額</span>';
+            const limitText = !counts ? '資料不足' : counts.limit > 0 ? counts.limit + ' 人' : '無限制';
+            const admitText = counts ? counts.admit + ' 人' : '資料不足';
+            const waitText = counts ? counts.wait + ' 人' : '資料不足';
 
             const selection = estimateSelection(course, checkEligibility(course, getUserProfile()));
             const selectionNote = selection.status === 'estimate'
-                ? `以現有剩餘 ${selection.remaining} 名、候補 ${selection.wait} 人估算，假設你尚未登記且所有競爭者順位與志願相同。${selection.registeredPercent !== null ? ' 若已登記且計入候補，估計為 ' + formatSelectionPercent(selection.registeredPercent) + '。' : ''} 實際分發依身分、志願序及亂數，且人數可能變動；非個人實際機率。`
+                ? `以現有剩餘 ${selection.remaining} 名、待分發 ${selection.wait} 人估算，假設你尚未登記且所有競爭者順位與志願相同。${selection.registeredPercent !== null ? ' 若已登記且計入待分發人數，估計為 ' + formatSelectionPercent(selection.registeredPercent) + '。' : ''} 實際分發依身分、志願序及亂數，且人數可能變動；非個人實際機率。`
                 : '不適用一般名額抽籤估算；請依校方分發條件與課程資料為準。';
 
             const courseUrl = course.url || `https://cis.ncu.edu.tw/Course/main/support/courseDetail.html?crs=${course['課程編號']}`;
@@ -2003,9 +2096,10 @@
                     <tr><td class="label">課表來源</td><td>${escapeSourceText([...new Set(getCourseSources(course).map(src => formatCourseSource(src)))].join('、') || '未知')}</td></tr>
                     <tr><td class="label">時間/地點</td><td>${course['上課時間/教室'] || ''}</td></tr>
                     <tr><td class="label">人數限制</td><td>${limitText}</td></tr>
-                    <tr><td class="label">已選人數</td><td>${admit} 人 &nbsp;|&nbsp; 狀態：${remainText}</td></tr>
-                    <tr><td class="label">候補人數</td><td>${wait} 人</td></tr>
-                    <tr><td class="label">中選機率</td><td><strong>${selectionEstimateLabel(selection)}</strong><div style="font-size:12px;color:var(--text-muted);margin-top:4px;line-height:1.5;">${selectionNote}</div></td></tr>
+                    <tr><td class="label">中選人數</td><td>${admitText}</td></tr>
+                    <tr><td class="label">待分發人數</td><td>${waitText}</td></tr>
+                    <tr><td class="label">剩餘數量</td><td>${renderQuotaMeter(counts, false)}</td></tr>
+                    <tr><td class="label">中選機率</td><td>${renderChanceMeter(selection, false)}<div style="font-size:12px;color:var(--text-muted);margin-top:6px;line-height:1.5;">${selectionNote}</div></td></tr>
                     <tr><td class="label">密碼卡需求</td><td>${pwText}</td></tr>
                     <tr><td class="label">分發條件</td><td>${course['分發條件'] || '無'}</td></tr>
                     <tr><td class="label">學校網頁</td><td><a href="${courseUrl}" target="_blank" rel="noopener noreferrer" style="color:var(--accent); font-weight:600; text-decoration:none; display:inline-flex; align-items:center; gap:4px;">前往學校課務系統原始頁面 ↗</a></td></tr>
@@ -2486,13 +2580,12 @@
             const filterNoPwCard = document.getElementById('filterNoPwCard')?.checked;
             if (filterHasQuota) {
                 sourceFiltered = sourceFiltered.filter(c => {
-                    const limit = Number(c.limit_cnt || 0);
-                    const admit = Number(c.admit_cnt || 0);
-                    return limit === 0 || (limit - admit > 0);
+                    const counts = getEnrollmentCounts(c);
+                    return counts !== null && (counts.limit === 0 || counts.remaining > 0);
                 });
             }
             if (filterNoPwCard) {
-                sourceFiltered = sourceFiltered.filter(c => !c.password_card || c.password_card === 'NONE');
+                sourceFiltered = sourceFiltered.filter(c => getPasswordCard(c) === 'NONE');
             }
 
             // 3. Filter by Type Chip
@@ -2542,22 +2635,9 @@
                 const wishTag = c._wished ? '<span class="tag" style="background:var(--wish);">待選</span>' : '';
                 const pri = (c._p !== 99) ? `<span class="tag pri">順位${c._p}</span>` : '';
 
-                // 容量標籤 (Capacity / Quota badge)
-                const limit = Number(c.limit_cnt || 0);
-                const admit = Number(c.admit_cnt || 0);
-                const wait = Number(c.wait_cnt || 0);
-                const pwCard = c.password_card || 'NONE';
-
-                let quotaTag = '';
-                if (limit > 0) {
-                    if (admit >= limit) {
-                        quotaTag = `<span class="tag" style="background:var(--danger); color:white;">滿額 ${admit}/${limit}</span>`;
-                    } else {
-                        quotaTag = `<span class="tag" style="background:#10b981; color:white;">餘${limit - admit}人</span>`;
-                    }
-                } else if (c.admit_cnt !== undefined) {
-                    quotaTag = `<span class="tag" style="background:#64748b; color:white;">${admit}人已選</span>`;
-                }
+                const counts = getEnrollmentCounts(c);
+                const wait = counts?.wait;
+                const pwCard = getPasswordCard(c);
 
                 // 密碼卡標籤 (Password Card badge)
                 let pwTag = '';
@@ -2570,20 +2650,19 @@
                 // 候補標籤 (Waiting List badge)
                 let waitTag = '';
                 if (wait > 0) {
-                    waitTag = `<span class="tag" style="background:#8b5cf6; color:white;">候補${wait}人</span>`;
+                    waitTag = `<span class="tag" style="background:#8b5cf6; color:white;">待分發${wait}人</span>`;
                 }
 
                 const selection = estimateSelection(c, checkEligibility(c, user));
-                const selectionTag = selection.status === 'estimate'
-                    ? `<span class="tag pri" title="以目前人數、尚未登記且同順位同志願估算；非實際個人機率">${selectionEstimateLabel(selection)}</span>`
-                    : '';
+                const enrollmentMeters = `<div class="enrollment-meters">${renderQuotaMeter(counts)}${renderChanceMeter(selection)}</div>`;
 
                 const sourceLabel = escapeSourceText(getCourseSourceLabel(c, user));
                 const cUrl = c.url || `https://cis.ncu.edu.tw/Course/main/support/courseDetail.html?crs=${c['課程編號']}`;
                 
                 li.innerHTML = `
-                    <span class="c-name"><span class="c-name-text">${c['課程名稱']}</span>${tag}${gen}${quotaTag}${pwTag}${waitTag}${selectionTag}${wishTag}${pri}</span>
+                    <span class="c-name"><span class="c-name-text">${c['課程名稱']}</span>${tag}${gen}${pwTag}${waitTag}${wishTag}${pri}</span>
                     <div class="c-info">時間：${c['上課時間/教室'] || '時間未定'} &nbsp;|&nbsp; 教師：${c['授課教師'] || '—'}</div>
+                    ${enrollmentMeters}
                     <div class="c-info" style="color: var(--accent); font-weight: 600; margin-top: 2px; display: flex; justify-content: space-between; align-items: center;">
                         <span>課表來源：${sourceLabel}</span>
                         <a href="${cUrl}" target="_blank" rel="noopener noreferrer" title="前往中央大學課務系統原始頁面" onclick="event.stopPropagation();" style="color: var(--accent); font-size: 11px; font-weight: 600; text-decoration: none; background: var(--accent-light); padding: 2px 8px; border-radius: 4px; border: 1px solid rgba(59, 130, 246, 0.2); transition: var(--transition-fast);">學校網頁 ↗</a>

@@ -140,6 +140,14 @@ def main():
             if serial not in target_serials:
                 continue
 
+            # Older crawler versions wrote zeroes for missing XML records.
+            if course.get("enrollment_data_available") is False:
+                continue
+            if (
+                course.get("enrollment_data_available") is not True
+                and all(parse_count(course.get(key)) == 0 for key in ("limit_cnt", "admit_cnt", "wait_cnt"))
+            ):
+                continue
             admit_count = parse_count(course.get("admit_cnt"))
             wait_count = parse_count(course.get("wait_cnt"))
             if admit_count is None or wait_count is None:
