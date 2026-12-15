@@ -3,7 +3,7 @@ import json
 import re
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
-import pandas as pd
+from pathlib import Path
 import requests
 from bs4 import BeautifulSoup
 import xml.etree.ElementTree as ET
@@ -338,20 +338,28 @@ def main():
                 unique_map[key] = r
                 unique_map[key]['sources'] = existing_sources
 
-    df = pd.DataFrame(list(unique_map.values()))
-    df["time_parsed"] = df["上課時間/教室"].apply(parse_time_string)
-    df["rules_parsed"] = df["分發條件"].apply(parse_criteria_text)
-    df["is_required"] = df["必選修"].apply(lambda x: "必" in str(x))
-    
-    data = df.to_dict(orient="records")
+    # Keep missing enrollment counts as None (JSON null), not pandas NaN.
+    data = list(unique_map.values())
+    for course in data:
+        course["time_parsed"] = parse_time_string(course["上課時間/教室"])
+        course["rules_parsed"] = parse_criteria_text(course["分發條件"])
+        course["is_required"] = "必" in str(course["必選修"])
     
     output_data = {
         "last_update": time.strftime("%Y-%m-%d %H:%M:%S"),
         "courses": data
     }
     
-    with open(OUT_JSON, "w", encoding="utf-8") as f:
-        json.dump(output_data, f, ensure_ascii=False, indent=2)
+    # Serialize strictly before touching the previous valid catalog.
+    payload = json.dumps(output_data, ensure_ascii=False, indent=2, allow_nan=False)
+    output_path = Path(OUT_JSON)
+    temporary_path = output_path.with_suffix(output_path.suffix + ".tmp")
+    try:
+        temporary_path.write_text(payload, encoding="utf-8")
+        temporary_path.replace(output_path)
+    finally:
+        if temporary_path.exists():
+            temporary_path.unlink()
     
     elapsed = time.time() - start_time
     print(f"完成！總耗時: {elapsed:.2f} 秒，共處理 {len(data)} 門獨立課程。")
