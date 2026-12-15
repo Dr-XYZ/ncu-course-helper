@@ -1595,12 +1595,6 @@
                 loadScheduleFromLocal();
                 renderTimetable();
                 renderCourseList();
-                const requestedCourse = new URLSearchParams(window.location.search).get('course');
-                if (requestedCourse !== null) {
-                    const course = allCourses.find(c => String(c['課程編號']) === requestedCourse);
-                    if (course) openDetailModal(course);
-                    else showNotify('本學期找不到此課程。', 'error');
-                }
             } catch (e) {
                 console.error(e);
                 updateStatus("讀取失敗", 'error');
@@ -2025,7 +2019,6 @@
                     <tr><td class="label">學分</td><td>${course['學分']}</td></tr>
                     <tr><td class="label">選/必修</td><td>${course.is_required ? '必修' : '選修'}</td></tr>
                     <tr><td class="label">時間/地點</td><td>${course['上課時間/教室'] || ''}</td></tr>
-                    <tr><td class="label">永久連結</td><td><a href="${window.NCURoomTimetable.courseURL(course, '1151') || '#'}" target="_blank" rel="noopener noreferrer">1151 校方課程資訊 ↗</a></td></tr>
                     <tr><td class="label">人數限制</td><td>${limitText}</td></tr>
                     <tr><td class="label">已選人數</td><td>${admit} 人 &nbsp;|&nbsp; 狀態：${remainText}</td></tr>
                     <tr><td class="label">候補人數</td><td>${wait} 人</td></tr>

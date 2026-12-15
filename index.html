@@ -2085,7 +2085,7 @@
                 ? `以現有剩餘 ${selection.remaining} 名、待分發 ${selection.wait} 人估算，假設你尚未登記且所有競爭者順位與志願相同。${selection.registeredPercent !== null ? ' 若已登記且計入待分發人數，估計為 ' + formatSelectionPercent(selection.registeredPercent) + '。' : ''} 實際分發依身分、志願序及亂數，且人數可能變動；非個人實際機率。`
                 : '不適用一般名額抽籤估算；請依校方分發條件與課程資料為準。';
 
-            const courseUrl = window.NCURoomTimetable.courseURL(course, '1152') || '#';
+            const courseUrl = course.url || `https://cis.ncu.edu.tw/Course/main/support/courseDetail.html?crs=${course['課程編號']}`;
 
             body.innerHTML = `
                 <table class="detail-table">
@@ -2657,7 +2657,7 @@
                 const enrollmentMeters = `<div class="enrollment-meters">${renderQuotaMeter(counts)}${renderChanceMeter(selection)}</div>`;
 
                 const sourceLabel = escapeSourceText(getCourseSourceLabel(c, user));
-                const cUrl = window.NCURoomTimetable.courseURL(c, '1152') || '#';
+                const cUrl = c.url || `https://cis.ncu.edu.tw/Course/main/support/courseDetail.html?crs=${c['課程編號']}`;
                 
                 li.innerHTML = `
                     <span class="c-name"><span class="c-name-text">${c['課程名稱']}</span>${tag}${gen}${pwTag}${waitTag}${wishTag}${pri}</span>
