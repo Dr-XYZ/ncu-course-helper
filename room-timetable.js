@@ -8,6 +8,7 @@
   const index = new Map();
   let rooms = [], dialog = null, restoreFocus = null;
   let selectedRoom = '', selectedDay = 1;
+  let historicalSemester = null;
   const norm = value => String(value || '').trim().toUpperCase();
 
   function expand(raw) {
@@ -40,7 +41,8 @@
     return result;
   }
 
-  function setCourses(courses) {
+  function setCourses(courses, options = {}) {
+    historicalSemester = options.historicalSemester || null;
     index.clear();
     (Array.isArray(courses)?courses:[]).forEach((course,n)=>{
       const id=String(course['課程編號'] || 'item-'+n);
@@ -75,6 +77,8 @@
   }
 
   function courseURL(course) {
+    // The school endpoint reuses serials in each semester.
+    if (historicalSemester) return './index.html?course='+encodeURIComponent(String(course['課程編號'] || ''));
     const url=String(course.url||'');
     if(/^https:\/\/cis\.ncu\.edu\.tw\/Course\//.test(url)) return url;
     return 'https://cis.ncu.edu.tw/Course/main/support/courseDetail.html?crs='+
@@ -122,6 +126,7 @@
       else item.courses.forEach(course=>{
         const link=el('a','ncu-room-mobile-course');
         link.href=courseURL(course);
+        link.title=historicalSemester ? '查看 '+historicalSemester+' 歷史課程資訊' : '查看學校課程資訊';
         link.target='_blank';
         link.rel='noopener noreferrer';
         link.appendChild(el('strong','',course['課程名稱']||'未命名課程'));
@@ -221,7 +226,7 @@
             a.href=courseURL(course);
             a.rel='noopener noreferrer';
             a.target='_blank';
-            a.title='查看學校課程資訊';
+            a.title=historicalSemester ? '查看 '+historicalSemester+' 歷史課程資訊' : '查看學校課程資訊';
             a.appendChild(el('strong','',course['課程名稱']||'未命名課程'));
             a.appendChild(el('span','',course['授課教師']||'教師未定'));
             cell.appendChild(a);
@@ -407,7 +412,7 @@
       '<div class="ncu-room-results" id="ncu-room-results" aria-label="教室搜尋結果"></div>',
       '<div class="ncu-room-mobile" id="ncu-room-mobile" hidden><div id="ncu-room-days" class="ncu-room-days" role="tablist" aria-label="選擇星期"></div><div id="ncu-room-day-view" class="ncu-room-day-view"></div></div>',
       '<div class="ncu-room-scroll" id="ncu-room-scroll" hidden><div class="ncu-room-grid" id="ncu-room-grid"></div></div>',
-      '<div class="ncu-room-note">依該學期公布的課程資料整理，並非教室借用紀錄或空堂保證。點選課程可查看學校資訊。</div>',
+      '<div class="ncu-room-note">依該學期公布的課程資料整理，並非教室借用紀錄或空堂保證。點選課程可查看該學期課程資訊。</div>',
       '<div class="ncu-room-bottom-actions"><button type="button" class="ncu-room-bottom-close" aria-label="關閉教室課表並返回選課">返回選課頁面</button></div>',
       '</section>'
     ].join('');

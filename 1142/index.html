@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="../schedule-image-export.js" defer></script>
-    <script src="../room-timetable.js" defer></script>
+    <script src="../room-timetable.js?v=historical-course-links" defer></script>
     <title>NCU 智慧選課模擬</title>
     
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -382,7 +382,7 @@
                 
                 // [MODIFIED] Handle new JSON structure
                 allCourses = jsonData.courses;
-                if (window.NCURoomTimetable) window.NCURoomTimetable.setCourses(allCourses); 
+                if (window.NCURoomTimetable) window.NCURoomTimetable.setCourses(allCourses, { historicalSemester: '1142' }); 
                 if (jsonData.last_update) {
                     // [FIX] 將 UTC 時間轉換為 UTC+8 (台灣時間) 顯示
                     const utcDate = new Date(jsonData.last_update);
@@ -402,6 +402,12 @@
                 loadScheduleFromLocal();
                 renderTimetable();
                 renderCourseList();
+                const requestedCourse = new URLSearchParams(window.location.search).get('course');
+                if (requestedCourse !== null) {
+                    const course = allCourses.find(c => String(c['課程編號']) === requestedCourse);
+                    if (course) openDetailModal(course);
+                    else showNotify('本學期找不到此課程。', 'error');
+                }
             } catch (e) {
                 console.error(e);
                 updateStatus("讀取失敗", '#e74c3c');
@@ -717,6 +723,7 @@
                     <tr><td class="label">學分</td><td>${course['學分']}</td></tr>
                     <tr><td class="label">選/必修</td><td>${course.is_required ? '必修' : '選修'}</td></tr>
                     <tr><td class="label">時間/地點</td><td>${course['上課時間/教室'] || ''}</td></tr>
+                    <tr><td class="label">永久連結</td><td><a href="./index.html?course=${encodeURIComponent(String(course['課程編號'] || ''))}" target="_blank" rel="noopener noreferrer">1142 歷史課程資訊 ↗</a></td></tr>
                     <tr><td class="label">限修條件</td><td>${course['限修條件'] || '無'}</td></tr>
                     <tr><td class="label">備註</td><td>${course['備註'] || '無'}</td></tr>
                 </table>
