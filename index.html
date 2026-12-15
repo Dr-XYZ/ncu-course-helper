@@ -1742,15 +1742,29 @@
             }
         }
 
+        function parseCourseCatalog(rawText) {
+            try {
+                return JSON.parse(rawText);
+            } catch (error) {
+                // Older crawler snapshots could serialize missing counts as Python NaN.
+                // Match entire quoted JSON strings first so course names/text are never changed.
+                const repaired = rawText.replace(/"(?:\\[\s\S]|[^"\\])*"|-?Infinity(?=\s*[,}\]])|NaN(?=\s*[,}\]])/g,
+                    token => token.startsWith('"') ? token : 'null');
+                if (repaired === rawText) throw error;
+                return JSON.parse(repaired);
+            }
+        }
+
         window.onload = async () => {
             initGridHTML();
             initDepartmentSelect();
             loadProfileFromLocal(); 
             loadWishlistFromLocal();
             try {
-                const res = await fetch('./courses_processed.json');
-                if (!res.ok) throw new Error("Load failed");
-                const jsonData = await res.json();
+                const res = await fetch('./courses_processed.json', { cache: 'no-cache' });
+                if (!res.ok) throw new Error("Load failed: HTTP " + res.status);
+                const jsonData = parseCourseCatalog(await res.text());
+                if (!Array.isArray(jsonData.courses)) throw new Error("Invalid catalog: courses must be an array");
                 await recoverLegacyEnrollment(jsonData);
                 
                 // [MODIFIED] Handle new JSON structure
