@@ -443,85 +443,78 @@
             box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12), var(--shadow-sm);
         }
         
-        .filter-chips { 
-            display: flex; 
-            gap: 8px; 
-            padding: 8px 16px 14px 16px; 
-            border-bottom: 1px solid var(--border-light); 
-            background: var(--bg-surface); 
-            overflow-x: auto; 
-            white-space: nowrap; 
+        /* Multi-select course category filter */
+        .course-category-filter {
+            padding: 8px 16px 12px;
+            border-bottom: 1px solid var(--border-light);
+            background: var(--bg-surface);
         }
-        
-        .chip { 
-            padding: 6px 14px; 
-            border-radius: 9999px; 
-            font-size: 12px; 
-            font-weight: 600;
-            background: var(--bg-base); 
-            color: var(--text-secondary); 
-            cursor: pointer; 
-            border: 1px solid var(--border-medium); 
-            transition: var(--transition-fast); 
-            user-select: none; 
-            display: inline-flex;
+        .course-category-filter details {
+            border: 1px solid var(--border-medium);
+            border-radius: 10px;
+        }
+        .course-category-filter summary {
+            display: flex;
             align-items: center;
-        }
-        .chip:hover { 
-            background: #e2e8f0; 
+            justify-content: space-between;
+            padding: 9px 12px;
             color: var(--text-main);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            list-style: none;
         }
-        .chip.active { 
-            background: var(--accent); 
-            color: white; 
-            border-color: var(--accent);
-            font-weight: 700; 
-            box-shadow: 0 4px 10px rgba(59, 130, 246, 0.2); 
+        .course-category-filter summary::-webkit-details-marker { display: none; }
+        .course-category-filter summary::after { content: '▾'; margin-left: 8px; }
+        .course-category-filter details[open] summary::after { content: '▴'; }
+        .category-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(132px, 100%), 1fr));
+            gap: 4px 8px;
+            max-height: 220px;
+            overflow-y: auto;
+            padding: 6px 12px;
         }
-        .chip[data-type="dept_required"].active { 
-            background: var(--danger); 
-            border-color: var(--danger);
-            box-shadow: 0 4px 10px rgba(239, 68, 68, 0.2); 
+        .category-option {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            min-height: 32px;
+            font-size: 13px;
+            cursor: pointer;
         }
-        .chip[data-type="common_required"].active { 
-            background: var(--wish); 
-            border-color: var(--wish);
-            box-shadow: 0 4px 10px rgba(139, 92, 246, 0.2); 
+        .category-option input { width: 16px; height: 16px; accent-color: var(--accent); }
+        .category-actions {
+            display: flex;
+            gap: 8px;
+            padding: 8px 12px;
+            border-top: 1px solid var(--border-light);
         }
-        .chip[data-type="dept_elective"].active { 
-            background: var(--warning); 
-            border-color: var(--warning);
+        .category-actions button, .category-selected button {
+            border: 1px solid var(--border-medium);
+            border-radius: 7px;
+            padding: 6px 9px;
+            background: var(--bg-surface);
+            color: var(--text-main);
+            font: inherit;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        .category-actions .category-apply {
+            margin-left: auto;
+            background: var(--accent);
             color: white;
-            box-shadow: 0 4px 10px rgba(245, 158, 11, 0.25); 
-        }
-        .chip[data-type="other_elective"].active { 
-            background: var(--accent); 
             border-color: var(--accent);
-            box-shadow: 0 4px 10px rgba(59, 130, 246, 0.2); 
+            font-weight: 600;
         }
-        .chip[data-type="general"].active { 
-            background: var(--success); 
-            border-color: var(--success);
-            box-shadow: 0 4px 10px rgba(16, 185, 129, 0.2); 
+        .category-selected {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
         }
-        .chip[data-type="others"].active { 
-            background: var(--text-secondary); 
-            border-color: var(--text-secondary);
-            box-shadow: 0 4px 10px rgba(71, 85, 105, 0.2); 
-        }
-
-        .chip-dot {
-            display: inline-block;
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            margin-right: 6px;
-            vertical-align: middle;
-            transition: var(--transition-fast);
-        }
-        .chip.active .chip-dot {
-            background: white !important;
-        }
+        .category-selected:not(:empty) { margin-top: 8px; }
+        .category-selected button { background: var(--bg-base); }
+        .category-selected button:hover { border-color: var(--accent); }
 
         /* Course List Card Design */
         .course-list { 
@@ -1444,14 +1437,28 @@
                     <span>免密碼卡</span>
                 </label>
             </div>
-            <div class="filter-chips">
-                <div class="chip active" onclick="setFilter('all', this)"><span class="chip-dot" style="background: var(--text-secondary);"></span>全部</div>
-                <div class="chip" data-type="dept_required" onclick="setFilter('dept_required', this)"><span class="chip-dot" style="background: var(--danger);"></span>本系必修</div>
-                <div class="chip" data-type="common_required" onclick="setFilter('common_required', this)"><span class="chip-dot" style="background: var(--wish);"></span>大一共同必修</div>
-                <div class="chip" data-type="dept_elective" onclick="setFilter('dept_elective', this)"><span class="chip-dot" style="background: var(--warning);"></span>本系選修</div>
-                <div class="chip" data-type="other_elective" onclick="setFilter('other_elective', this)"><span class="chip-dot" style="background: var(--accent);"></span>外系選修</div>
-                <div class="chip" data-type="general" onclick="setFilter('general', this)"><span class="chip-dot" style="background: var(--success);"></span>通識</div>
-                <div class="chip" data-type="others" onclick="setFilter('others', this)"><span class="chip-dot" style="background: var(--text-secondary);"></span>體育/其他</div>
+            <div class="course-category-filter">
+                <details id="courseCategoryDropdown" ontoggle="if (this.open) syncCategoryDraft()">
+                    <summary id="courseCategorySummary">課程分類：全部</summary>
+                    <div class="category-options" id="courseCategoryOptions">
+                        <label class="category-option"><input type="checkbox" value="dept_required" checked><span>本系必修</span></label>
+                        <label class="category-option"><input type="checkbox" value="dept_elective" checked><span>本系選修</span></label>
+                        <label class="category-option"><input type="checkbox" value="common_required" checked><span>大一共同必修</span></label>
+                        <label class="category-option"><input type="checkbox" value="general" checked><span>通識課程</span></label>
+                        <label class="category-option"><input type="checkbox" value="pe" checked><span>體育課程</span></label>
+                        <label class="category-option"><input type="checkbox" value="english" checked><span>英文課程</span></label>
+                        <label class="category-option"><input type="checkbox" value="language" checked><span>其他語言課程</span></label>
+                        <label class="category-option"><input type="checkbox" value="defense" checked><span>全民國防教育</span></label>
+                        <label class="category-option"><input type="checkbox" value="service" checked><span>服務學習</span></label>
+                        <label class="category-option"><input type="checkbox" value="other_courses" checked><span>外系課程</span></label>
+                    </div>
+                    <div class="category-actions">
+                        <button type="button" onclick="setCategoryDraft(true)">全選</button>
+                        <button type="button" onclick="setCategoryDraft(false)">清除</button>
+                        <button type="button" class="category-apply" onclick="applyCategoryFilter()">套用篩選</button>
+                    </div>
+                </details>
+                <div class="category-selected" id="selectedCourseCategories"></div>
             </div>
             <ul class="course-list" id="courseList"></ul>
         </div>
@@ -1562,7 +1569,8 @@
         let myWishlist = [];
         let currentTab = 'available';
         let currentPlaceholder = null; 
-        let currentFilterType = 'all'; 
+        const COURSE_CATEGORIES = {"dept_required":"本系必修","dept_elective":"本系選修","common_required":"大一共同必修","general":"通識課程","pe":"體育課程","english":"英文課程","language":"其他語言課程","defense":"全民國防教育","service":"服務學習","other_courses":"外系課程"};
+        let selectedCourseTypes = new Set(Object.keys(COURSE_CATEGORIES));
         let currentDetailCourse = null;
         let courseEnrollmentHistory = {};
         let enrollmentHistoryLoadPromise = null;
@@ -1579,11 +1587,43 @@
             const isCollapsed = document.getElementById('profileSection').classList.contains('collapsed');
             summary.innerText = isCollapsed ? `(${dept} / ${grade}年級)` : "";
         }
-        function setFilter(type, element) {
-            currentFilterType = type;
-            document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
-            element.classList.add('active');
-            renderCourseList(); 
+        function categoryCheckboxes() {
+            return Array.from(document.querySelectorAll('#courseCategoryOptions input[type="checkbox"]'));
+        }
+        function syncCategoryDraft() {
+            categoryCheckboxes().forEach(input => { input.checked = selectedCourseTypes.has(input.value); });
+        }
+        function setCategoryDraft(checked) {
+            categoryCheckboxes().forEach(input => { input.checked = checked; });
+        }
+        function updateCategorySummary() {
+            const count = selectedCourseTypes.size;
+            const all = Object.keys(COURSE_CATEGORIES).length;
+            document.getElementById('courseCategorySummary').textContent =
+                count === all ? '課程分類：全部' : '課程分類（已選 ' + count + ' 項）';
+            const tags = document.getElementById('selectedCourseCategories');
+            tags.replaceChildren();
+            if (count === all) return;
+            for (const [type, label] of Object.entries(COURSE_CATEGORIES)) {
+                if (!selectedCourseTypes.has(type)) continue;
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.textContent = label + ' ×';
+                button.setAttribute('aria-label', '移除' + label);
+                button.onclick = () => {
+                    selectedCourseTypes.delete(type);
+                    syncCategoryDraft();
+                    updateCategorySummary();
+                    renderCourseList();
+                };
+                tags.appendChild(button);
+            }
+        }
+        function applyCategoryFilter() {
+            selectedCourseTypes = new Set(categoryCheckboxes().filter(input => input.checked).map(input => input.value));
+            document.getElementById('courseCategoryDropdown').open = false;
+            updateCategorySummary();
+            renderCourseList();
         }
 
         // [FIX 1] Helper to determine if text should be white or black based on bg color
@@ -2471,51 +2511,50 @@
         }
 
         function isGeneralCourse(course) {
-            return hasSourceUnit(course, dept => dept.includes('通識')) ||
-                (course['課程名稱'] || '').includes('通識');
+            return hasSourceUnit(course, dept => dept.includes('通識教育中心'));
         }
 
         function isPeCourse(course) {
-            return hasSourceUnit(course, dept => dept.includes('體育')) ||
-                (course['課程名稱'] || '').includes('體育');
+            return hasSourceUnit(course, dept => dept === '體育室') ||
+                (course['課程名稱'] || '') === '大一體育';
         }
 
-        function isPeOrOthers(course) {
+        function getSpecialCourseType(course) {
             const name = course['課程名稱'] || '';
-            if (isPeCourse(course)) return name !== '大一體育';
-            return hasSourceUnit(course, dept => ['軍訓', '服務學習', '語言'].some(key => dept.includes(key))) ||
-                ['軍訓', '服務學習', '英文'].some(key => name.includes(key));
+            if (hasSourceUnit(course, dept => dept.includes('服務學習')) || /^服務學習課程/.test(name)) return 'service';
+            if (hasSourceUnit(course, dept => dept.includes('軍訓')) || /^全民國防教育/.test(name)) return 'defense';
+            if (isPeCourse(course)) return 'pe';
+            if (isGeneralCourse(course)) return 'general';
+            if (hasSourceUnit(course, dept => dept === '語言中心') || /^大一英文/.test(name)) {
+                return /英文|英語/.test(name) ? 'english' : 'language';
+            }
+            return null;
         }
 
         function isSharedFirstYearRequired(course) {
-            const sources = getCourseSources(course);
-            return course.is_required && sources.some(src => src.class === '一年級') &&
-                new Set(sources.map(src => src.dept)).size > 1;
+            if (!course.is_required) return false;
+            const name = course['課程名稱'] || '';
+            const firstYear = getCourseSources(course).some(src => src.class === '一年級');
+            const special = getSpecialCourseType(course);
+            // School-wide requirements are not the same as shared departmental prerequisites.
+            if (/^(?:國文[（(]|大一國文|僑生國文|大一英文|大一體育)/.test(name)) return true;
+            return firstYear && (special === 'service' || special === 'english' || special === 'language');
         }
 
-        function matchesCourseType(course, user, type) {
-            const isOwnDept = hasCourseSource(course, user.dept);
-            const isGen = isGeneralCourse(course);
-            switch (type) {
-                case 'dept_required':
-                    return course.is_required && isOwnDept;
-                case 'common_required':
-                    if (isPeCourse(course)) return course['課程名稱'] === '大一體育';
-                    // A shared required course can be both a departmental
-                    // requirement and a first-year common requirement.
-                    return course.is_required && !isGen &&
-                        (!isOwnDept || isSharedFirstYearRequired(course));
-                case 'dept_elective':
-                    return !course.is_required && isOwnDept;
-                case 'other_elective':
-                    return !course.is_required && !isOwnDept && !isGen && !isPeOrOthers(course);
-                case 'general':
-                    return isGen;
-                case 'others':
-                    return isPeOrOthers(course);
-                default:
-                    return true;
+        function getCourseTypes(course, user) {
+            const types = [];
+            const special = getSpecialCourseType(course);
+            const common = isSharedFirstYearRequired(course);
+            if (special) types.push(special);
+            if (common) types.push('common_required');
+            if (!special && !common) {
+                if (hasCourseSource(course, user.dept)) {
+                    types.push(course.is_required ? 'dept_required' : 'dept_elective');
+                } else {
+                    types.push('other_courses');
+                }
             }
+            return types;
         }
 
         function formatCourseSource(src, shortName = false) {
@@ -2588,9 +2627,10 @@
                 sourceFiltered = sourceFiltered.filter(c => getPasswordCard(c) === 'NONE');
             }
 
-            // 3. Filter by Type Chip
-            if (currentFilterType !== 'all') {
-                sourceFiltered = sourceFiltered.filter(c => matchesCourseType(c, user, currentFilterType));
+            // 3. Multi-select course categories (OR); all checked means no category restriction.
+            if (selectedCourseTypes.size !== Object.keys(COURSE_CATEGORIES).length) {
+                sourceFiltered = sourceFiltered.filter(c =>
+                    getCourseTypes(c, user).some(type => selectedCourseTypes.has(type)));
             }
 
             // 4. Compute eligibility
