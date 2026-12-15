@@ -41,7 +41,7 @@
 		<td class="subTitle">開課單位</td>
 		<td>
 			
-				
+				統計研究所碩士班
 			
 			
 			
@@ -53,7 +53,7 @@
 		<td class="subTitle">課程學制</td>
 		<td>
 			
-				
+				博士班
 			
 			
 			
@@ -140,7 +140,21 @@
 		<td class="subTitle">課程目標</td>
 		<td><span class="courseObject">
 			
-				
+				本課程旨在使學生系統性地理解廣義線性模式（GLM）的理論基礎與實務應用。修畢本課程後，學生應能：
+
+1. 說明指數家族分布的結構，並推導其均值與變異數函數，理解隨機成分、系統成分與連結函數如何組成 GLM。
+
+2.推導 GLM 的概似方程式與 Fisher information，並說明 IRLS 演算法的原理與實作。
+
+3. 運用 deviance、Pearson 卡方與概似比檢定進行模型配適評估與模型選擇，並正確解讀 Wald 與 score 檢定的結果。
+
+4. 針對二元、計數、多類別、順序及連續正值等不同型態的反應變數，選擇適當的 GLM（logistic、Poisson、負二項、multinomial、累積 logit、Gamma 等），並正確解釋參數（如勝算比、率比）。
+
+5. 診斷模型問題，包括過度離散、完全分離、影響點與配適不良，並提出適當的修正方法。
+
+6. 使用統計軟體（如 R 或 Python）完成完整的資料分析流程：模型配適、診斷、預測與結果呈現。
+
+7. 理解準概似、GEE 與正則化等延伸方法的概念，並能判斷其適用時機。
 			
 			
 		</span></td>
@@ -149,7 +163,7 @@
 		<td class="subTitle">授課內容</td>
 		<td><span class="courseContent">
 			
-				
+				第 1 週：導論與指數家族<br />GLM 的動機與三個組成要素（隨機成分、系統成分、連結函數）；指數家族分布的統一形式、均值與變異數的推導。<br /><br />第 2 週：最大概似估計與 IRLS<br />概似方程式、score function、Fisher information；Newton–Raphson 與 Fisher scoring，推導 IRLS 演算法。<br /><br />第 3 週：模型配適與推論<br />Deviance、Pearson 卡方、概似比檢定、Wald 檢定、score 檢定；AIC/BIC 與模型選擇。<br /><br />第 4 週：二元資料與 Logistic 迴歸（I）<br />Bernoulli/Binomial 模型、logit 連結、勝算比的解釋、參數估計與信賴區間。<br /><br />第 5 週：Logistic 迴歸（II）<br />其他連結函數（probit、cloglog）；配適診斷、殘差、影響點；完全分離問題與 Firth 修正。<br /><br />第 6 週：分類與預測<br />ROC 曲線與 AUC、校準（calibration）、交叉驗證；案例分析（醫學診斷或信用評分資料）。<br /><br />第 7 週：列聯表與 Log-linear 模型<br />Poisson 抽樣下的列聯表、獨立性模型、飽和模型、階層模型與模型選擇。<br /><br />第 8 週：期中考<br />範圍：第 1–7 週。<br /><br />第 9 週：計數資料與 Poisson 迴歸（I）<br />Poisson 模型、log 連結、offset 項（曝光量）、率比（rate ratio）的解釋。<br /><br />第 10 週：Poisson 迴歸（II）與過度離散<br />過度離散的檢測與成因；quasi-Poisson、負二項迴歸；零膨脹模型（ZIP/ZINB）簡介。<br /><br />第 11 週：多類別反應模型<br />Multinomial logistic 迴歸（baseline-category logit）、參數解釋與預測機率。<br /><br />第 12 週：順序反應模型<br />累積 logit 模型、比例勝算假設及其檢定；相鄰類別與 continuation-ratio 模型。<br /><br />第 13 週：Gamma 迴歸與連續正值資料<br />Gamma 分布與 log/inverse 連結；應用於保險理賠、住院天數等右偏資料；inverse Gaussian 簡介。<br /><br />第 14 週：準概似與穩健推論<br />Quasi-likelihood、變異函數的指定、sandwich 變異數估計；GEE 入門（相關資料的邊際模型）。<br /><br />第 15 週：現代發展與專題<br />正則化 GLM（lasso/ridge 的概念）、貝氏 GLM 簡介、GAM（廣義加成模型）概覽；期末專題報告。<br /><br />第 16 週：期末考與課程總結<br />範圍以第 9–15 週為主，涵蓋全學期核心概念。
 			
 			
 		</span></td>
@@ -158,7 +172,7 @@
 		<td class="subTitle">教科書/參考書</td>
 		<td><span class="books">
 			
-				
+				McCullagh & Nelder, Generalized Linear Models（經典）；Agresti, Foundations of Linear and Generalized Linear Models（較易讀）；Dobson & Barnett, An Introduction to Generalized Linear Models（適合入門）。
 			
 				
 		</span></td>
@@ -166,12 +180,12 @@
 	<tr>
 		<!-- 自編教材比例 -->
 		<td class="subTitle">自編教材比例	</td>
-		<td>0</td>
+		<td>100</td>
 	</tr>
 	<tr>
 		<td class="subTitle">授課方式</td>
 		<td><span class="teachType">
-			
+			講授
 			
 			
 			
@@ -182,7 +196,7 @@
 		<td class="subTitle">評量配分比重</td>
 		<td><span class="courseWeight">
 			
-				
+				作業 30%（每 2 週一次，含 R/Python 實作）、期中考 25%、期末專題 20%、期末考 25%。
 			
 			
 		</span></td>
@@ -191,7 +205,7 @@
 		<td class="subTitle">辦公時間</td>
 		<td><span class="officeHour">
 			
-				
+				Appointment by email
 			
 			
 		</span></td>
@@ -208,7 +222,7 @@
 		<td class="subTitle">彈性教學說明</td>
 		<td>
 			
-					
+				若課程進度無法於原定上課時間內完成，將安排補課，或另約時間進行討論。	
 			
 			
 		</td>
@@ -217,6 +231,16 @@
 	<tr>
 		<td class="subTitle">課程領域</td>
 		<td><span class="courseArea">
+			
+				生物統計
+				
+				
+					、
+				
+			
+				統計推論
+				
+				
 			
 		</span></td>
 	</tr>
@@ -236,6 +260,264 @@
 					<td colspan="2">
 						
 						
+						
+						<table width="100%">
+						<tr>
+							<th>系所核心能力</th><th>強度指數</th>
+							<th>評量方式</th>
+						</tr>
+						
+						
+						
+						<tr>
+							<td>
+								
+									專業知識
+										
+										
+							</td>
+							<td>
+							
+								
+								
+									(5) 
+									
+										非常高
+											
+									
+								
+							
+							</td>
+							<td>
+							
+							
+							
+							
+								
+								
+									
+										紙筆測驗/會考
+											
+											
+								
+							
+							，
+							
+							
+							
+								
+								
+									
+										作業練習
+											
+											
+								
+							
+							，
+							
+							
+							
+								
+								
+									
+										專題研究報告(書面)
+											
+											
+								
+							
+							
+							
+							
+							</td>
+						</tr>
+						
+						
+						
+						<tr>
+							<td>
+								
+									獨立思考
+										
+										
+							</td>
+							<td>
+							
+								
+								
+									(5) 
+									
+										非常高
+											
+									
+								
+							
+							</td>
+							<td>
+							
+							
+							
+							
+								
+								
+									
+										紙筆測驗/會考
+											
+											
+								
+							
+							，
+							
+							
+							
+								
+								
+									
+										作業練習
+											
+											
+								
+							
+							，
+							
+							
+							
+								
+								
+									
+										專題研究報告(書面)
+											
+											
+								
+							
+							
+							
+							
+							</td>
+						</tr>
+						
+						
+						
+						<tr>
+							<td>
+								
+									創新能力
+										
+										
+							</td>
+							<td>
+							
+								
+								
+									(4) 
+									
+										高
+											
+									
+								
+							
+							</td>
+							<td>
+							
+							
+							
+							
+								
+								
+									
+										專題研究報告(書面)
+											
+											
+								
+							
+							
+							
+							
+							</td>
+						</tr>
+						
+						
+						
+						<tr>
+							<td>
+								
+									跨領域合作
+										
+										
+							</td>
+							<td>
+							
+								
+								
+									(3) 
+									
+										普通
+											
+									
+								
+							
+							</td>
+							<td>
+							
+							
+							
+							
+								
+								
+									
+										口頭報告/口試
+											
+											
+								
+							
+							
+							
+							
+							</td>
+						</tr>
+						
+						
+						
+						<tr>
+							<td>
+								
+									終身學習
+										
+										
+							</td>
+							<td>
+							
+								
+								
+									(5) 
+									
+										非常高
+											
+									
+								
+							
+							</td>
+							<td>
+							
+							
+							
+							
+								
+								
+									
+										口頭報告/口試
+											
+											
+								
+							
+							
+							
+							
+							</td>
+						</tr>
+						
+						
+						</table>
+						
 
 					</td>
 				</tr>
@@ -249,7 +531,14 @@
   	<td colspan="2">
 		
 			
-				
+				          <table border='1' cellpadding='0' cellspacing='0' style='border-collapse: collapse' bordercolor='#111111' bgcolor='#FFFFFF' width='100%' id='AutoNumber1'>
+             <tr>                <td width='10%' bgcolor='#CCCCFF' align='center'><font size='2'>優先順序</font></td>
+                <td width='90%' bgcolor='#CCCCFF' align='center'><font size='2'>相關條件限制說明</font></td>
+             </tr>
+       <tr>           <td width='10%' bgcolor='#FFFFFF' align='center'><font size='2'>1           </font></td>
+           <td width='90%' bgcolor='#FFFFFF' align='left'><font size='2'>學制:限碩士班、博士班。           </font></td>
+       </tr>          </table>
+
 			
 		
 		

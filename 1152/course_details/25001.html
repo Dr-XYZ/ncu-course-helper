@@ -140,27 +140,15 @@
 		<td class="subTitle">課程目標</td>
 		<td><span class="courseObject">
 			
-				The primary objective of this course is to provide a rigorous and comprehensive understanding of simulation and Monte Carlo methods for statistical computing and modern data analysis. The course emphasizes both theoretical foundations and practical implementation.
-
-By the end of the course, students will be able to:
-
-(1) Understand the theoretical principles underlying random number generation and simulation techniques, including pseudo-random number generators and methods for generating non-uniform distributions.
-
-(2) Implement classical Monte Carlo methods such as inverse transform sampling, rejection sampling, importance sampling, and bootstrap procedures.
-
-(3) Analyze Monte Carlo estimators in terms of bias, variance, consistency, and convergence properties, including the Law of Large Numbers and the Central Limit Theorem.
-
-(4) Apply variance reduction techniques, such as antithetic variables, control variates, and stratified sampling, to improve simulation efficiency.
-
-(5) Understand the theory and practice of Markov Chain Monte Carlo (MCMC) methods, including the Metropolis–Hastings algorithm and Gibbs sampling.
-
-(6) Evaluate convergence diagnostics and mixing behavior of Markov chains in practical statistical applications.
-
-(7) Use simulation-based approaches for statistical inference, including Bayesian computation and complex likelihood-based problems.
-
-(8) Develop efficient and reproducible simulation algorithms using R, and assess computational accuracy, stability, and performance.
-
-(9) Critically assess the strengths and limitations of simulation-based methods in modern statistical research.
+				本課程旨在使學生掌握現代統計推論所需的計算方法與實作能力。修畢本課程後，學生應能：
+1.	說明浮點數運算與數值誤差的來源，並撰寫數值穩定、向量化的程式。
+2.	運用逆變換法、接受-拒絕法等方法，從常見及複雜分布生成隨機樣本。
+3.	使用 Monte Carlo 方法估計積分與期望值，並運用變異數縮減技巧提升效率。
+4.	運用 bootstrap 與 jackknife 進行標準誤、偏差與信賴區間的估計，並執行排列檢定。
+5.	實作 Newton–Raphson、BFGS 與 EM 等最佳化演算法，解決最大概似估計問題。
+6.	設計並實作 Metropolis–Hastings 與 Gibbs 等 MCMC 演算法，並進行收斂診斷。
+7.	理解 Hamiltonian Monte Carlo、變分推論與 Laplace 近似等現代貝氏計算方法的概念與適用時機。
+8.	使用 R 或 Python 完成完整的模擬研究與計算實驗，並正確呈現結果。
 			
 			
 		</span></td>
@@ -169,7 +157,7 @@ By the end of the course, students will be able to:
 		<td class="subTitle">授課內容</td>
 		<td><span class="courseContent">
 			
-				Random Numbers (Chapter 3).<br />Pseudo-Random Number Generations (Chapters 4–6).<br />Statistical Analysis of Simulated Data (Chapter 8).<br />Variance Reduction Techniques (Chapters 9).<br />Statistical Validation Techniques (Chapter 11).<br />Markov Chain Monte Carlo Methods (Chapter 12)<br />Variance Inference (VI)
+				第 1 週：導論與數值基礎<br />統計計算的範疇；浮點數運算、數值誤差與穩定性；R/Python 環境與向量化程式設計、效能分析（profiling）。<br /><br />第 2 週：隨機數生成（I）<br />均勻隨機數、偽隨機數產生器（Mersenne Twister）；逆變換法、接受-拒絕法。<br /><br />第 3 週：隨機數生成（II）<br />Box–Muller 與極座標法生成常態隨機數；多變量常態（Cholesky 分解）；混合分布與複合分布的生成。<br /><br />第 4 週：Monte Carlo 積分<br />Monte Carlo 估計與標準誤；變異數縮減技巧：對偶變量、控制變量、重要性抽樣。<br /><br />第 5 週：Bootstrap（I）<br />非參數 bootstrap 的原理；標準誤與偏差估計；percentile、basic 與 BCa 信賴區間。<br /><br />第 6 週：Bootstrap（II）與 Jackknife<br />參數 bootstrap；jackknife 估計；bootstrap 假設檢定與迴歸模型中的 bootstrap（殘差/配對重抽）。<br /><br />第 7 週：排列檢定與 Monte Carlo 檢定<br />Permutation test 的原理與實作；Monte Carlo p 值；隨機化推論與精確檢定的比較。<br /><br />第 8 週：期中考<br />範圍：第 1–7 週。<br /><br />第 9 週：最佳化方法（I）<br />梯度下降、Newton–Raphson、Fisher scoring；一維最佳化（黃金分割、Brent 法）與收斂判準。<br /><br />第 10 週：最佳化方法（II）與 EM 演算法<br />擬 Newton 法（BFGS）、約束最佳化簡介；EM 演算法的原理、收斂性與混合模型應用。<br /><br />第 11 週：MCMC（I）：Metropolis–Hastings<br />馬可夫鏈基礎、細緻平衡；Metropolis–Hastings 演算法、提案分布的選擇與接受率調校。<br /><br />第 12 週：MCMC（II）：Gibbs 抽樣<br />Gibbs sampler 的原理與實作；與 MH 的比較；階層模型範例；收斂診斷（trace plot、<br />𝑅<br />^<br />R<br />^<br />、有效樣本數）。<br /><br />第 13 週：現代 MCMC 與貝氏計算<br />Hamiltonian Monte Carlo 與 NUTS 的概念；Stan/PyMC 實作簡介；變分推論（variational inference）概覽。<br /><br />第 14 週：數值積分與近似<br />數值積分（Gauss–Hermite 求積）；Laplace 近似；INLA 概念簡介。<br /><br />第 15 週：大規模與現代統計計算<br />隨機梯度下降（SGD）與 mini-batch；正則化路徑與交叉驗證的計算；平行與 GPU 計算概念；期末專題報告。<br /><br />第 16 週：期末考與課程總結<br />範圍以第 9–15 週為主，涵蓋全學期核心概念。
 			
 			
 		</span></td>
@@ -178,10 +166,10 @@ By the end of the course, students will be able to:
 		<td class="subTitle">教科書/參考書</td>
 		<td><span class="books">
 			
-				1. Ross, S. M. (2013), Simulation (5th Edition) (Wiley).
-References:
-2. Rizzo, M. (2019), Statistical Computing with R (2nd Ed.) (Chapman & Hall).
-3. Robert, C. and Casella, G. (2004), Monte Carlo Statistical Methods (Springer).
+				•	Givens, G. H. & Hoeting, J. A. (2013). Computational Statistics, 2nd ed. Wiley.（主要教材）
+•	Robert, C. P. & Casella, G. (2004). Monte Carlo Statistical Methods, 2nd ed. Springer.（Monte Carlo 與 MCMC 經典）
+•	Efron, B. & Tibshirani, R. J. (1993). An Introduction to the Bootstrap. Chapman & Hall.
+
 			
 				
 		</span></td>
@@ -205,9 +193,10 @@ References:
 		<td class="subTitle">評量配分比重</td>
 		<td><span class="courseWeight">
 			
-				Grades: Homework 30% 
-Midterm 30%
-Final 40% 
+				作業 Assignments	30%
+期中考 Midterm Examination	25%
+期末專題 Final Project	20%
+期末考 Final Examination	25%
 			
 			
 		</span></td>
@@ -216,7 +205,7 @@ Final 40%
 		<td class="subTitle">辦公時間</td>
 		<td><span class="officeHour">
 			
-				Monday, 13:00– 13:50
+				Appointment by email
 			
 			
 		</span></td>
@@ -233,7 +222,7 @@ Final 40%
 		<td class="subTitle">彈性教學說明</td>
 		<td>
 			
-				According to the explanation provided by the instructor during class.	
+				若課程進度無法於原定上課時間內完成，將安排補課，或另約時間進行討論。	
 			
 			
 		</td>
