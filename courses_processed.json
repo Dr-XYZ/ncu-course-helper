@@ -1,5 +1,5 @@
 {
-  "last_update": "2026-12-17 04:06:18",
+  "last_update": "2026-12-17 05:01:47",
   "courses": [
     {
       "課程編號": "05001",
@@ -4937,7 +4937,7 @@
       "class_name": "不分類",
       "limit_cnt": 58,
       "admit_cnt": 0,
-      "wait_cnt": 172,
+      "wait_cnt": 171,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -55847,7 +55847,7 @@
       "class_name": "三年級",
       "limit_cnt": 0,
       "admit_cnt": 0,
-      "wait_cnt": 42,
+      "wait_cnt": 43,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -55953,7 +55953,7 @@
       "class_name": "三年級",
       "limit_cnt": 220,
       "admit_cnt": 0,
-      "wait_cnt": 159,
+      "wait_cnt": 160,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -56998,7 +56998,7 @@
       "class_name": "四年級",
       "limit_cnt": 50,
       "admit_cnt": 0,
-      "wait_cnt": 25,
+      "wait_cnt": 26,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -62016,7 +62016,7 @@
       "class_name": "不分類",
       "limit_cnt": 40,
       "admit_cnt": 0,
-      "wait_cnt": 43,
+      "wait_cnt": 44,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -66081,6 +66081,10 @@
         {
           "dept": "財務金融學系博士班",
           "class": "不分類"
+        },
+        {
+          "dept": "經濟學系博士班",
+          "class": "不分類"
         }
       ],
       "time_parsed": [
@@ -66220,6 +66224,10 @@
         },
         {
           "dept": "財務金融學系博士班",
+          "class": "不分類"
+        },
+        {
+          "dept": "經濟學系博士班",
           "class": "不分類"
         }
       ],
@@ -77802,6 +77810,10 @@
         {
           "dept": "經濟學系碩士班",
           "class": "不分類"
+        },
+        {
+          "dept": "經濟學系博士班",
+          "class": "不分類"
         }
       ],
       "time_parsed": [
@@ -79815,7 +79827,7 @@
       "class_name": "不分類",
       "limit_cnt": 0,
       "admit_cnt": 0,
-      "wait_cnt": 11,
+      "wait_cnt": 12,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -81871,6 +81883,10 @@
       "sources": [
         {
           "dept": "經濟學系碩士班",
+          "class": "不分類"
+        },
+        {
+          "dept": "經濟學系博士班",
           "class": "不分類"
         }
       ],
@@ -86725,6 +86741,108 @@
       "is_required": true
     },
     {
+      "課程編號": "48036",
+      "課程代碼": "FM8017",
+      "課程名稱": "財務理論與實務專題Ⅵ",
+      "授課教師": "賴弘能",
+      "學分": "1",
+      "必選修": "必修",
+      "上課時間/教室": "五3/I1-408",
+      "分發條件": "(1) 系所:限財務金融學系博士班。年級:限三年級。 |",
+      "url": "https://cis.ncu.edu.tw/Course/main/support/courseDetail.html?crs=48036",
+      "dept_name": "財務金融學系博士班",
+      "class_name": "三年級",
+      "limit_cnt": 10,
+      "admit_cnt": 0,
+      "wait_cnt": 4,
+      "password_card": "OPTIONAL",
+      "enrollment_data_available": true,
+      "sources": [
+        {
+          "dept": "財務金融學系博士班",
+          "class": "三年級"
+        }
+      ],
+      "time_parsed": [
+        {
+          "day": 4,
+          "start": 2,
+          "end": 2
+        }
+      ],
+      "rules_parsed": [
+        {
+          "priority": 1,
+          "rules": {
+            "dept": {
+              "mode": "include",
+              "values": [
+                "財務金融學系博士班"
+              ]
+            },
+            "grade": {
+              "mode": "include",
+              "values": [
+                "3"
+              ]
+            }
+          }
+        }
+      ],
+      "is_required": true
+    },
+    {
+      "課程編號": "48037",
+      "課程代碼": "FM8021",
+      "課程名稱": "論文研究Ⅱ",
+      "授課教師": "林基財",
+      "學分": "1",
+      "必選修": "必修",
+      "上課時間/教室": "五9/I1-408",
+      "分發條件": "(1) 系所:限財務金融學系博士班。年級:限四年級。 |",
+      "url": "https://cis.ncu.edu.tw/Course/main/support/courseDetail.html?crs=48037",
+      "dept_name": "財務金融學系博士班",
+      "class_name": "四年級",
+      "limit_cnt": 10,
+      "admit_cnt": 0,
+      "wait_cnt": 4,
+      "password_card": "OPTIONAL",
+      "enrollment_data_available": true,
+      "sources": [
+        {
+          "dept": "財務金融學系博士班",
+          "class": "四年級"
+        }
+      ],
+      "time_parsed": [
+        {
+          "day": 4,
+          "start": 9,
+          "end": 9
+        }
+      ],
+      "rules_parsed": [
+        {
+          "priority": 1,
+          "rules": {
+            "dept": {
+              "mode": "include",
+              "values": [
+                "財務金融學系博士班"
+              ]
+            },
+            "grade": {
+              "mode": "include",
+              "values": [
+                "4"
+              ]
+            }
+          }
+        }
+      ],
+      "is_required": true
+    },
+    {
       "課程編號": "52019",
       "課程代碼": "CE3060",
       "課程名稱": "電腦視覺原理及應用簡介",
@@ -86738,7 +86856,7 @@
       "class_name": "三年級",
       "limit_cnt": 50,
       "admit_cnt": 0,
-      "wait_cnt": 99,
+      "wait_cnt": 100,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -92207,7 +92325,7 @@
       "class_name": "三年級",
       "limit_cnt": 60,
       "admit_cnt": 0,
-      "wait_cnt": 105,
+      "wait_cnt": 106,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -92661,7 +92779,7 @@
       "class_name": "三年級",
       "limit_cnt": 60,
       "admit_cnt": 0,
-      "wait_cnt": 102,
+      "wait_cnt": 103,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -92747,7 +92865,7 @@
       "class_name": "三年級",
       "limit_cnt": 40,
       "admit_cnt": 0,
-      "wait_cnt": 121,
+      "wait_cnt": 122,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -92833,7 +92951,7 @@
       "class_name": "三年級",
       "limit_cnt": 40,
       "admit_cnt": 0,
-      "wait_cnt": 121,
+      "wait_cnt": 122,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -93485,7 +93603,7 @@
       "class_name": "三年級",
       "limit_cnt": 40,
       "admit_cnt": 0,
-      "wait_cnt": 136,
+      "wait_cnt": 137,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -93698,7 +93816,7 @@
       "class_name": "三年級",
       "limit_cnt": 40,
       "admit_cnt": 0,
-      "wait_cnt": 104,
+      "wait_cnt": 105,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -94023,7 +94141,7 @@
       "class_name": "四年級",
       "limit_cnt": 40,
       "admit_cnt": 0,
-      "wait_cnt": 102,
+      "wait_cnt": 103,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -94502,7 +94620,7 @@
       "class_name": "一年級",
       "limit_cnt": 70,
       "admit_cnt": 0,
-      "wait_cnt": 79,
+      "wait_cnt": 78,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -94577,7 +94695,7 @@
       "class_name": "一年級",
       "limit_cnt": 80,
       "admit_cnt": 0,
-      "wait_cnt": 83,
+      "wait_cnt": 82,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -94658,7 +94776,7 @@
       "class_name": "一年級",
       "limit_cnt": 60,
       "admit_cnt": 0,
-      "wait_cnt": 65,
+      "wait_cnt": 64,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -137196,7 +137314,7 @@
       "class_name": "興趣選項課程",
       "limit_cnt": 42,
       "admit_cnt": 0,
-      "wait_cnt": 493,
+      "wait_cnt": 494,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -137344,7 +137462,7 @@
       "class_name": "興趣選項課程",
       "limit_cnt": 42,
       "admit_cnt": 0,
-      "wait_cnt": 426,
+      "wait_cnt": 427,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -141110,7 +141228,7 @@
       "class_name": "興趣選項課程",
       "limit_cnt": 42,
       "admit_cnt": 0,
-      "wait_cnt": 240,
+      "wait_cnt": 241,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -143469,7 +143587,7 @@
       "class_name": "通識選修-自然科學",
       "limit_cnt": 100,
       "admit_cnt": 0,
-      "wait_cnt": 416,
+      "wait_cnt": 417,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -143917,7 +144035,7 @@
       "class_name": "通識選修-應用科學",
       "limit_cnt": 50,
       "admit_cnt": 0,
-      "wait_cnt": 80,
+      "wait_cnt": 82,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -145618,7 +145736,7 @@
       "class_name": "通識選修-社會思潮與現象",
       "limit_cnt": 120,
       "admit_cnt": 0,
-      "wait_cnt": 961,
+      "wait_cnt": 962,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -148808,7 +148926,7 @@
       "class_name": "不分類",
       "limit_cnt": 48,
       "admit_cnt": 0,
-      "wait_cnt": 308,
+      "wait_cnt": 309,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
