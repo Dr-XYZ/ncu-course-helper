@@ -1,5 +1,5 @@
 {
-  "last_update": "2026-12-17 14:04:15",
+  "last_update": "2026-12-17 15:01:52",
   "courses": [
     {
       "課程編號": "05001",
@@ -15,7 +15,7 @@
       "class_name": "不分類",
       "limit_cnt": 60,
       "admit_cnt": 0,
-      "wait_cnt": 976,
+      "wait_cnt": 986,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -66,7 +66,7 @@
       "class_name": "不分類",
       "limit_cnt": 100,
       "admit_cnt": 0,
-      "wait_cnt": 958,
+      "wait_cnt": 969,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -117,7 +117,7 @@
       "class_name": "不分類",
       "limit_cnt": 60,
       "admit_cnt": 0,
-      "wait_cnt": 930,
+      "wait_cnt": 939,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -168,7 +168,7 @@
       "class_name": "不分類",
       "limit_cnt": 60,
       "admit_cnt": 0,
-      "wait_cnt": 912,
+      "wait_cnt": 922,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -578,10 +578,6 @@
         {
           "dept": "學務處-服務學習發展中心",
           "class": "不分類"
-        },
-        {
-          "dept": "大氣科學學系",
-          "class": "一年級"
         }
       ],
       "time_parsed": [
@@ -2696,7 +2692,7 @@
       "class_name": "不分類",
       "limit_cnt": 35,
       "admit_cnt": 0,
-      "wait_cnt": 42,
+      "wait_cnt": 41,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -2826,7 +2822,7 @@
       "class_name": "不分類",
       "limit_cnt": 35,
       "admit_cnt": 0,
-      "wait_cnt": 85,
+      "wait_cnt": 84,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -3843,7 +3839,7 @@
       "class_name": "不分類",
       "limit_cnt": 50,
       "admit_cnt": 0,
-      "wait_cnt": 22,
+      "wait_cnt": 21,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -4677,7 +4673,7 @@
       "class_name": "不分類",
       "limit_cnt": 58,
       "admit_cnt": 0,
-      "wait_cnt": 198,
+      "wait_cnt": 200,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -4837,7 +4833,7 @@
       "class_name": "不分類",
       "limit_cnt": 58,
       "admit_cnt": 0,
-      "wait_cnt": 123,
+      "wait_cnt": 125,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -4992,7 +4988,7 @@
       "class_name": "不分類",
       "limit_cnt": 58,
       "admit_cnt": 0,
-      "wait_cnt": 177,
+      "wait_cnt": 179,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -5166,10 +5162,6 @@
         },
         {
           "dept": "企業管理學系",
-          "class": "一年級"
-        },
-        {
-          "dept": "大氣科學學系",
           "class": "一年級"
         },
         {
@@ -5347,7 +5339,7 @@
       "class_name": "不分類",
       "limit_cnt": 58,
       "admit_cnt": 0,
-      "wait_cnt": 86,
+      "wait_cnt": 87,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -5697,7 +5689,7 @@
       "class_name": "不分類",
       "limit_cnt": 58,
       "admit_cnt": 0,
-      "wait_cnt": 191,
+      "wait_cnt": 193,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -5857,7 +5849,7 @@
       "class_name": "不分類",
       "limit_cnt": 58,
       "admit_cnt": 0,
-      "wait_cnt": 89,
+      "wait_cnt": 90,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -6012,7 +6004,7 @@
       "class_name": "不分類",
       "limit_cnt": 58,
       "admit_cnt": 0,
-      "wait_cnt": 125,
+      "wait_cnt": 126,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -6167,7 +6159,7 @@
       "class_name": "不分類",
       "limit_cnt": 58,
       "admit_cnt": 0,
-      "wait_cnt": 137,
+      "wait_cnt": 138,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -6322,7 +6314,7 @@
       "class_name": "不分類",
       "limit_cnt": 58,
       "admit_cnt": 0,
-      "wait_cnt": 203,
+      "wait_cnt": 205,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -6496,10 +6488,6 @@
         },
         {
           "dept": "企業管理學系",
-          "class": "一年級"
-        },
-        {
-          "dept": "大氣科學學系",
           "class": "一年級"
         },
         {
@@ -6677,7 +6665,7 @@
       "class_name": "不分類",
       "limit_cnt": 58,
       "admit_cnt": 0,
-      "wait_cnt": 223,
+      "wait_cnt": 225,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -7025,10 +7013,6 @@
           "class": "一年級"
         },
         {
-          "dept": "大氣科學學系",
-          "class": "一年級"
-        },
-        {
           "dept": "太空科學與工程學系",
           "class": "一年級"
         }
@@ -7203,7 +7187,7 @@
       "class_name": "不分類",
       "limit_cnt": 58,
       "admit_cnt": 0,
-      "wait_cnt": 116,
+      "wait_cnt": 118,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -13265,7 +13249,7 @@
       "class_name": "不分類",
       "limit_cnt": 30,
       "admit_cnt": 0,
-      "wait_cnt": 76,
+      "wait_cnt": 77,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -13354,7 +13338,7 @@
       "class_name": "不分類",
       "limit_cnt": 30,
       "admit_cnt": 0,
-      "wait_cnt": 67,
+      "wait_cnt": 68,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -13679,7 +13663,7 @@
       "class_name": "不分類",
       "limit_cnt": 55,
       "admit_cnt": 0,
-      "wait_cnt": 44,
+      "wait_cnt": 45,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -14243,7 +14227,7 @@
       "class_name": "一年級",
       "limit_cnt": 51,
       "admit_cnt": 1,
-      "wait_cnt": 52,
+      "wait_cnt": 51,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -14339,7 +14323,7 @@
       "class_name": "一年級",
       "limit_cnt": 51,
       "admit_cnt": 0,
-      "wait_cnt": 57,
+      "wait_cnt": 56,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -15084,7 +15068,7 @@
       "class_name": "一年級",
       "limit_cnt": 50,
       "admit_cnt": 0,
-      "wait_cnt": 89,
+      "wait_cnt": 90,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -15382,7 +15366,7 @@
       "class_name": "一年級",
       "limit_cnt": 50,
       "admit_cnt": 0,
-      "wait_cnt": 56,
+      "wait_cnt": 57,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -15456,7 +15440,7 @@
       "class_name": "一年級",
       "limit_cnt": 20,
       "admit_cnt": 0,
-      "wait_cnt": 43,
+      "wait_cnt": 44,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -15518,7 +15502,7 @@
       "class_name": "一年級",
       "limit_cnt": 20,
       "admit_cnt": 0,
-      "wait_cnt": 33,
+      "wait_cnt": 34,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -15580,7 +15564,7 @@
       "class_name": "一年級",
       "limit_cnt": 20,
       "admit_cnt": 0,
-      "wait_cnt": 38,
+      "wait_cnt": 39,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -15693,7 +15677,7 @@
       "class_name": "二年級",
       "limit_cnt": 25,
       "admit_cnt": 0,
-      "wait_cnt": 31,
+      "wait_cnt": 32,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -15767,7 +15751,7 @@
       "class_name": "二年級",
       "limit_cnt": 50,
       "admit_cnt": 0,
-      "wait_cnt": 74,
+      "wait_cnt": 75,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -15992,7 +15976,7 @@
       "class_name": "三年級",
       "limit_cnt": 20,
       "admit_cnt": 0,
-      "wait_cnt": 53,
+      "wait_cnt": 54,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -16070,7 +16054,7 @@
       "class_name": "三年級",
       "limit_cnt": 50,
       "admit_cnt": 0,
-      "wait_cnt": 41,
+      "wait_cnt": 42,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -20479,7 +20463,7 @@
       "class_name": "不分類",
       "limit_cnt": 50,
       "admit_cnt": 0,
-      "wait_cnt": 29,
+      "wait_cnt": 30,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -20563,7 +20547,7 @@
       "class_name": "不分類",
       "limit_cnt": 50,
       "admit_cnt": 0,
-      "wait_cnt": 29,
+      "wait_cnt": 30,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -20647,7 +20631,7 @@
       "class_name": "不分類",
       "limit_cnt": 50,
       "admit_cnt": 0,
-      "wait_cnt": 12,
+      "wait_cnt": 13,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -20754,7 +20738,7 @@
       "class_name": "不分類",
       "limit_cnt": 50,
       "admit_cnt": 0,
-      "wait_cnt": 47,
+      "wait_cnt": 48,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -25191,20 +25175,12 @@
           "class": "不分類"
         },
         {
-          "dept": "大氣科學學系",
-          "class": "一年級"
-        },
-        {
           "dept": "地球科學學系",
           "class": "不分類"
         },
         {
           "dept": "地球科學學系",
           "class": "一年級"
-        },
-        {
-          "dept": "地球科學學院學士班",
-          "class": "不分類"
         },
         {
           "dept": "地球科學學院學士班",
@@ -25543,20 +25519,12 @@
           "class": "不分類"
         },
         {
-          "dept": "大氣科學學系",
-          "class": "一年級"
-        },
-        {
           "dept": "地球科學學系",
           "class": "不分類"
         },
         {
           "dept": "地球科學學系",
           "class": "一年級"
-        },
-        {
-          "dept": "地球科學學院學士班",
-          "class": "不分類"
         },
         {
           "dept": "地球科學學院學士班",
@@ -25674,20 +25642,12 @@
           "class": "不分類"
         },
         {
-          "dept": "大氣科學學系",
-          "class": "一年級"
-        },
-        {
           "dept": "地球科學學系",
           "class": "不分類"
         },
         {
           "dept": "地球科學學系",
           "class": "一年級"
-        },
-        {
-          "dept": "地球科學學院學士班",
-          "class": "不分類"
         },
         {
           "dept": "地球科學學院學士班",
@@ -27556,7 +27516,7 @@
       "class_name": "不分類",
       "limit_cnt": 55,
       "admit_cnt": 0,
-      "wait_cnt": 58,
+      "wait_cnt": 59,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -28440,7 +28400,7 @@
       "class_name": "不分類",
       "limit_cnt": 50,
       "admit_cnt": 0,
-      "wait_cnt": 65,
+      "wait_cnt": 66,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -28838,7 +28798,7 @@
       "class_name": "不分類",
       "limit_cnt": 70,
       "admit_cnt": 0,
-      "wait_cnt": 64,
+      "wait_cnt": 65,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -29273,7 +29233,7 @@
       "class_name": "不分類",
       "limit_cnt": 63,
       "admit_cnt": 0,
-      "wait_cnt": 65,
+      "wait_cnt": 67,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -29908,7 +29868,7 @@
       "class_name": "不分類",
       "limit_cnt": 50,
       "admit_cnt": 0,
-      "wait_cnt": 24,
+      "wait_cnt": 25,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -30343,7 +30303,7 @@
       "class_name": "不分類",
       "limit_cnt": 50,
       "admit_cnt": 0,
-      "wait_cnt": 22,
+      "wait_cnt": 23,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -31166,7 +31126,7 @@
       "class_name": "不分類",
       "limit_cnt": 110,
       "admit_cnt": 0,
-      "wait_cnt": 24,
+      "wait_cnt": 25,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -31880,7 +31840,7 @@
       "class_name": "一年級",
       "limit_cnt": 60,
       "admit_cnt": 0,
-      "wait_cnt": 62,
+      "wait_cnt": 61,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -32049,10 +32009,6 @@
           "class": "一年級"
         },
         {
-          "dept": "地球科學學院學士班",
-          "class": "不分類"
-        },
-        {
           "dept": "生命科學系",
           "class": "一年級"
         },
@@ -32184,7 +32140,7 @@
       "class_name": "一年級",
       "limit_cnt": 80,
       "admit_cnt": 0,
-      "wait_cnt": 26,
+      "wait_cnt": 27,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -32209,16 +32165,8 @@
           "class": "一年級"
         },
         {
-          "dept": "大氣科學學系",
-          "class": "一年級"
-        },
-        {
           "dept": "地球科學學系",
           "class": "一年級"
-        },
-        {
-          "dept": "地球科學學院學士班",
-          "class": "不分類"
         },
         {
           "dept": "生命科學系",
@@ -32796,14 +32744,6 @@
           "class": "一年級"
         },
         {
-          "dept": "大氣科學學系",
-          "class": "一年級"
-        },
-        {
-          "dept": "地球科學學院學士班",
-          "class": "不分類"
-        },
-        {
           "dept": "生命科學系",
           "class": "一年級"
         },
@@ -32873,14 +32813,6 @@
         {
           "dept": "理學院學士班",
           "class": "一年級"
-        },
-        {
-          "dept": "大氣科學學系",
-          "class": "一年級"
-        },
-        {
-          "dept": "地球科學學院學士班",
-          "class": "不分類"
         },
         {
           "dept": "生命科學系",
@@ -33476,7 +33408,7 @@
       "class_name": "三年級",
       "limit_cnt": 0,
       "admit_cnt": 0,
-      "wait_cnt": 21,
+      "wait_cnt": 22,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -35260,7 +35192,7 @@
       "class_name": "三年級",
       "limit_cnt": 50,
       "admit_cnt": 0,
-      "wait_cnt": 4,
+      "wait_cnt": 6,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -35613,7 +35545,7 @@
       "class_name": "不分類",
       "limit_cnt": 40,
       "admit_cnt": 0,
-      "wait_cnt": 17,
+      "wait_cnt": 18,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -35746,7 +35678,7 @@
       "class_name": "不分類",
       "limit_cnt": 0,
       "admit_cnt": 0,
-      "wait_cnt": 30,
+      "wait_cnt": 29,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -35836,7 +35768,7 @@
       "class_name": "不分類",
       "limit_cnt": 0,
       "admit_cnt": 0,
-      "wait_cnt": 79,
+      "wait_cnt": 80,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -36040,7 +35972,7 @@
       "class_name": "不分類",
       "limit_cnt": 0,
       "admit_cnt": 0,
-      "wait_cnt": 51,
+      "wait_cnt": 52,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -36139,7 +36071,7 @@
       "class_name": "不分類",
       "limit_cnt": 0,
       "admit_cnt": 0,
-      "wait_cnt": 9,
+      "wait_cnt": 10,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -36192,7 +36124,7 @@
       "class_name": "不分類",
       "limit_cnt": 0,
       "admit_cnt": 0,
-      "wait_cnt": 72,
+      "wait_cnt": 75,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -36701,7 +36633,7 @@
       "class_name": "不分類",
       "limit_cnt": 0,
       "admit_cnt": 0,
-      "wait_cnt": 16,
+      "wait_cnt": 17,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -36750,7 +36682,7 @@
       "class_name": "不分類",
       "limit_cnt": 0,
       "admit_cnt": 0,
-      "wait_cnt": 52,
+      "wait_cnt": 51,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -37276,7 +37208,7 @@
       "class_name": "二年級",
       "limit_cnt": 0,
       "admit_cnt": 0,
-      "wait_cnt": 71,
+      "wait_cnt": 72,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -38883,7 +38815,7 @@
       "class_name": "一年級",
       "limit_cnt": 60,
       "admit_cnt": 0,
-      "wait_cnt": 43,
+      "wait_cnt": 44,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -40449,7 +40381,7 @@
       "class_name": "不分類",
       "limit_cnt": 60,
       "admit_cnt": 0,
-      "wait_cnt": 22,
+      "wait_cnt": 23,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -42438,7 +42370,7 @@
       "class_name": "不分類",
       "limit_cnt": 40,
       "admit_cnt": 0,
-      "wait_cnt": 17,
+      "wait_cnt": 18,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -43097,7 +43029,7 @@
       "class_name": "不分類",
       "limit_cnt": 0,
       "admit_cnt": 0,
-      "wait_cnt": 12,
+      "wait_cnt": 13,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -43520,7 +43452,7 @@
       "class_name": "不分類",
       "limit_cnt": 90,
       "admit_cnt": 0,
-      "wait_cnt": 121,
+      "wait_cnt": 122,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -43621,7 +43553,7 @@
       "class_name": "不分類",
       "limit_cnt": 0,
       "admit_cnt": 0,
-      "wait_cnt": 8,
+      "wait_cnt": 9,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -44860,7 +44792,7 @@
       "class_name": "不分類",
       "limit_cnt": 60,
       "admit_cnt": 0,
-      "wait_cnt": 26,
+      "wait_cnt": 27,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -47882,7 +47814,7 @@
       "class_name": "三年級",
       "limit_cnt": 0,
       "admit_cnt": 0,
-      "wait_cnt": 20,
+      "wait_cnt": 21,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -49494,7 +49426,7 @@
       "class_name": "四年級",
       "limit_cnt": 0,
       "admit_cnt": 0,
-      "wait_cnt": 7,
+      "wait_cnt": 8,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -49837,7 +49769,7 @@
       "class_name": "不分類",
       "limit_cnt": 30,
       "admit_cnt": 0,
-      "wait_cnt": 13,
+      "wait_cnt": 14,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -53687,7 +53619,7 @@
       "class_name": "二年級",
       "limit_cnt": 0,
       "admit_cnt": 0,
-      "wait_cnt": 61,
+      "wait_cnt": 62,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -53774,7 +53706,7 @@
       "class_name": "二年級",
       "limit_cnt": 0,
       "admit_cnt": 0,
-      "wait_cnt": 59,
+      "wait_cnt": 60,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -54179,7 +54111,7 @@
       "class_name": "二年級",
       "limit_cnt": 10,
       "admit_cnt": 0,
-      "wait_cnt": 11,
+      "wait_cnt": 10,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -56005,7 +55937,7 @@
       "class_name": "三年級",
       "limit_cnt": 50,
       "admit_cnt": 0,
-      "wait_cnt": 65,
+      "wait_cnt": 66,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -56134,7 +56066,7 @@
       "class_name": "三年級",
       "limit_cnt": 0,
       "admit_cnt": 0,
-      "wait_cnt": 43,
+      "wait_cnt": 45,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -56240,7 +56172,7 @@
       "class_name": "三年級",
       "limit_cnt": 220,
       "admit_cnt": 0,
-      "wait_cnt": 165,
+      "wait_cnt": 167,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -56387,7 +56319,7 @@
       "class_name": "三年級",
       "limit_cnt": 20,
       "admit_cnt": 0,
-      "wait_cnt": 21,
+      "wait_cnt": 22,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -57981,7 +57913,7 @@
       "class_name": "四年級",
       "limit_cnt": 50,
       "admit_cnt": 0,
-      "wait_cnt": 88,
+      "wait_cnt": 89,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -58879,7 +58811,7 @@
       "class_name": "二年級",
       "limit_cnt": 0,
       "admit_cnt": 0,
-      "wait_cnt": 50,
+      "wait_cnt": 51,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -59267,7 +59199,7 @@
       "class_name": "三年級",
       "limit_cnt": 65,
       "admit_cnt": 0,
-      "wait_cnt": 39,
+      "wait_cnt": 40,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -59455,7 +59387,7 @@
       "class_name": "三年級",
       "limit_cnt": 0,
       "admit_cnt": 0,
-      "wait_cnt": 52,
+      "wait_cnt": 54,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -60682,7 +60614,7 @@
       "class_name": "不分類",
       "limit_cnt": 0,
       "admit_cnt": 0,
-      "wait_cnt": 6,
+      "wait_cnt": 7,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -60839,7 +60771,7 @@
       "class_name": "不分類",
       "limit_cnt": 0,
       "admit_cnt": 0,
-      "wait_cnt": 9,
+      "wait_cnt": 10,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -61265,7 +61197,7 @@
       "class_name": "不分類",
       "limit_cnt": 0,
       "admit_cnt": 0,
-      "wait_cnt": 16,
+      "wait_cnt": 17,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -62020,7 +61952,7 @@
       "class_name": "不分類",
       "limit_cnt": 14,
       "admit_cnt": 0,
-      "wait_cnt": 16,
+      "wait_cnt": 17,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -62105,7 +62037,7 @@
       "class_name": "不分類",
       "limit_cnt": 70,
       "admit_cnt": 0,
-      "wait_cnt": 13,
+      "wait_cnt": 12,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -62690,7 +62622,7 @@
       "class_name": "不分類",
       "limit_cnt": 0,
       "admit_cnt": 0,
-      "wait_cnt": 41,
+      "wait_cnt": 42,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -62827,7 +62759,7 @@
       "class_name": "不分類",
       "limit_cnt": 0,
       "admit_cnt": 0,
-      "wait_cnt": 27,
+      "wait_cnt": 28,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -62893,7 +62825,7 @@
       "class_name": "不分類",
       "limit_cnt": 65,
       "admit_cnt": 0,
-      "wait_cnt": 58,
+      "wait_cnt": 60,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -62959,7 +62891,7 @@
       "class_name": "不分類",
       "limit_cnt": 65,
       "admit_cnt": 0,
-      "wait_cnt": 40,
+      "wait_cnt": 41,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -66163,7 +66095,7 @@
       "class_name": "不分類",
       "limit_cnt": 60,
       "admit_cnt": 0,
-      "wait_cnt": 73,
+      "wait_cnt": 74,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -66232,7 +66164,7 @@
       "class_name": "不分類",
       "limit_cnt": 80,
       "admit_cnt": 0,
-      "wait_cnt": 159,
+      "wait_cnt": 161,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -66445,7 +66377,7 @@
       "class_name": "不分類",
       "limit_cnt": 30,
       "admit_cnt": 0,
-      "wait_cnt": 30,
+      "wait_cnt": 31,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -66952,7 +66884,7 @@
       "class_name": "不分類",
       "limit_cnt": 25,
       "admit_cnt": 0,
-      "wait_cnt": 20,
+      "wait_cnt": 21,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -69139,7 +69071,7 @@
       "class_name": "三年級",
       "limit_cnt": 65,
       "admit_cnt": 0,
-      "wait_cnt": 63,
+      "wait_cnt": 64,
       "password_card": "ALL",
       "enrollment_data_available": true,
       "sources": [
@@ -69468,7 +69400,7 @@
       "class_name": "三年級",
       "limit_cnt": 120,
       "admit_cnt": 0,
-      "wait_cnt": 113,
+      "wait_cnt": 114,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -69601,7 +69533,7 @@
       "class_name": "三年級",
       "limit_cnt": 80,
       "admit_cnt": 0,
-      "wait_cnt": 69,
+      "wait_cnt": 70,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -70084,7 +70016,7 @@
       "class_name": "三年級",
       "limit_cnt": 0,
       "admit_cnt": 0,
-      "wait_cnt": 30,
+      "wait_cnt": 31,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -70292,7 +70224,7 @@
       "class_name": "三年級",
       "limit_cnt": 100,
       "admit_cnt": 0,
-      "wait_cnt": 78,
+      "wait_cnt": 79,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -71915,7 +71847,7 @@
       "class_name": "二年級",
       "limit_cnt": 60,
       "admit_cnt": 0,
-      "wait_cnt": 69,
+      "wait_cnt": 70,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -72704,7 +72636,7 @@
       "class_name": "三年級",
       "limit_cnt": 0,
       "admit_cnt": 0,
-      "wait_cnt": 10,
+      "wait_cnt": 11,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -73000,7 +72932,7 @@
       "class_name": "三年級",
       "limit_cnt": 75,
       "admit_cnt": 0,
-      "wait_cnt": 91,
+      "wait_cnt": 92,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -74474,7 +74406,7 @@
       "class_name": "二年級",
       "limit_cnt": 70,
       "admit_cnt": 0,
-      "wait_cnt": 67,
+      "wait_cnt": 68,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -74769,7 +74701,7 @@
       "class_name": "三年級",
       "limit_cnt": 65,
       "admit_cnt": 0,
-      "wait_cnt": 29,
+      "wait_cnt": 30,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -74851,7 +74783,7 @@
       "class_name": "三年級",
       "limit_cnt": 60,
       "admit_cnt": 0,
-      "wait_cnt": 74,
+      "wait_cnt": 76,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -74941,7 +74873,7 @@
       "class_name": "三年級",
       "limit_cnt": 70,
       "admit_cnt": 0,
-      "wait_cnt": 79,
+      "wait_cnt": 80,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -75687,7 +75619,7 @@
       "class_name": "三年級",
       "limit_cnt": 60,
       "admit_cnt": 0,
-      "wait_cnt": 77,
+      "wait_cnt": 80,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -81680,7 +81612,7 @@
       "class_name": "不分類",
       "limit_cnt": 40,
       "admit_cnt": 0,
-      "wait_cnt": 34,
+      "wait_cnt": 35,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -81742,7 +81674,7 @@
       "class_name": "不分類",
       "limit_cnt": 40,
       "admit_cnt": 0,
-      "wait_cnt": 30,
+      "wait_cnt": 31,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -83743,7 +83675,7 @@
       "class_name": "不分類",
       "limit_cnt": 0,
       "admit_cnt": 0,
-      "wait_cnt": 28,
+      "wait_cnt": 27,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -83811,7 +83743,7 @@
       "class_name": "不分類",
       "limit_cnt": 0,
       "admit_cnt": 0,
-      "wait_cnt": 27,
+      "wait_cnt": 28,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -85301,7 +85233,7 @@
       "class_name": "不分類",
       "limit_cnt": 20,
       "admit_cnt": 0,
-      "wait_cnt": 30,
+      "wait_cnt": 31,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -87400,7 +87332,7 @@
       "class_name": "不分類",
       "limit_cnt": 50,
       "admit_cnt": 0,
-      "wait_cnt": 93,
+      "wait_cnt": 95,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -87550,7 +87482,7 @@
       "class_name": "不分類",
       "limit_cnt": 80,
       "admit_cnt": 0,
-      "wait_cnt": 64,
+      "wait_cnt": 65,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -88578,7 +88510,7 @@
       "class_name": "一年級",
       "limit_cnt": 120,
       "admit_cnt": 0,
-      "wait_cnt": 158,
+      "wait_cnt": 159,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -89512,7 +89444,7 @@
       "class_name": "三年級",
       "limit_cnt": 70,
       "admit_cnt": 0,
-      "wait_cnt": 123,
+      "wait_cnt": 124,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -90013,7 +89945,7 @@
       "class_name": "三年級",
       "limit_cnt": 120,
       "admit_cnt": 0,
-      "wait_cnt": 173,
+      "wait_cnt": 174,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -90125,7 +90057,7 @@
       "class_name": "三年級",
       "limit_cnt": 40,
       "admit_cnt": 0,
-      "wait_cnt": 94,
+      "wait_cnt": 95,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -90556,7 +90488,7 @@
       "class_name": "不分類",
       "limit_cnt": 30,
       "admit_cnt": 0,
-      "wait_cnt": 50,
+      "wait_cnt": 52,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -90971,7 +90903,7 @@
       "class_name": "一年級",
       "limit_cnt": 0,
       "admit_cnt": 0,
-      "wait_cnt": 48,
+      "wait_cnt": 50,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -91244,7 +91176,7 @@
       "class_name": "一年級",
       "limit_cnt": 90,
       "admit_cnt": 0,
-      "wait_cnt": 58,
+      "wait_cnt": 57,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -91950,7 +91882,7 @@
       "class_name": "二年級",
       "limit_cnt": 60,
       "admit_cnt": 0,
-      "wait_cnt": 64,
+      "wait_cnt": 65,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -93345,7 +93277,7 @@
       "class_name": "三年級",
       "limit_cnt": 20,
       "admit_cnt": 0,
-      "wait_cnt": 126,
+      "wait_cnt": 129,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -93550,7 +93482,7 @@
       "class_name": "三年級",
       "limit_cnt": 120,
       "admit_cnt": 0,
-      "wait_cnt": 183,
+      "wait_cnt": 184,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -93911,7 +93843,7 @@
       "class_name": "三年級",
       "limit_cnt": 40,
       "admit_cnt": 0,
-      "wait_cnt": 138,
+      "wait_cnt": 139,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -94012,7 +93944,7 @@
       "class_name": "三年級",
       "limit_cnt": 40,
       "admit_cnt": 0,
-      "wait_cnt": 150,
+      "wait_cnt": 151,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -94210,7 +94142,7 @@
       "class_name": "三年級",
       "limit_cnt": 40,
       "admit_cnt": 0,
-      "wait_cnt": 163,
+      "wait_cnt": 166,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -94333,7 +94265,7 @@
       "class_name": "三年級",
       "limit_cnt": 40,
       "admit_cnt": 0,
-      "wait_cnt": 154,
+      "wait_cnt": 156,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -95003,7 +94935,7 @@
       "class_name": "一年級",
       "limit_cnt": 80,
       "admit_cnt": 0,
-      "wait_cnt": 82,
+      "wait_cnt": 83,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -95084,7 +95016,7 @@
       "class_name": "一年級",
       "limit_cnt": 60,
       "admit_cnt": 0,
-      "wait_cnt": 64,
+      "wait_cnt": 65,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -95473,7 +95405,7 @@
       "class_name": "二年級",
       "limit_cnt": 75,
       "admit_cnt": 0,
-      "wait_cnt": 51,
+      "wait_cnt": 52,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -96225,7 +96157,7 @@
       "class_name": "三年級",
       "limit_cnt": 50,
       "admit_cnt": 0,
-      "wait_cnt": 97,
+      "wait_cnt": 98,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -96374,7 +96306,7 @@
       "class_name": "四年級",
       "limit_cnt": 70,
       "admit_cnt": 0,
-      "wait_cnt": 74,
+      "wait_cnt": 75,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -96847,7 +96779,7 @@
       "class_name": "不分類",
       "limit_cnt": 20,
       "admit_cnt": 0,
-      "wait_cnt": 40,
+      "wait_cnt": 41,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -97111,7 +97043,7 @@
       "class_name": "不分類",
       "limit_cnt": 0,
       "admit_cnt": 0,
-      "wait_cnt": 9,
+      "wait_cnt": 10,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -97645,7 +97577,7 @@
       "class_name": "不分類",
       "limit_cnt": 50,
       "admit_cnt": 0,
-      "wait_cnt": 89,
+      "wait_cnt": 90,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -97957,7 +97889,7 @@
       "class_name": "不分類",
       "limit_cnt": 120,
       "admit_cnt": 0,
-      "wait_cnt": 167,
+      "wait_cnt": 168,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -98145,7 +98077,7 @@
       "class_name": "不分類",
       "limit_cnt": 80,
       "admit_cnt": 0,
-      "wait_cnt": 47,
+      "wait_cnt": 49,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -98368,7 +98300,7 @@
       "class_name": "不分類",
       "limit_cnt": 40,
       "admit_cnt": 0,
-      "wait_cnt": 51,
+      "wait_cnt": 52,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -98747,7 +98679,7 @@
       "class_name": "不分類",
       "limit_cnt": 40,
       "admit_cnt": 0,
-      "wait_cnt": 34,
+      "wait_cnt": 37,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -99385,7 +99317,7 @@
       "class_name": "不分類",
       "limit_cnt": 50,
       "admit_cnt": 0,
-      "wait_cnt": 44,
+      "wait_cnt": 45,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -99788,7 +99720,7 @@
       "class_name": "不分類",
       "limit_cnt": 30,
       "admit_cnt": 0,
-      "wait_cnt": 24,
+      "wait_cnt": 25,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -101981,7 +101913,7 @@
       "class_name": "不分類",
       "limit_cnt": 60,
       "admit_cnt": 0,
-      "wait_cnt": 29,
+      "wait_cnt": 30,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -101996,10 +101928,6 @@
         {
           "dept": "地球科學學系",
           "class": "四年級"
-        },
-        {
-          "dept": "地球科學學院學士班",
-          "class": "不分類"
         },
         {
           "dept": "水文與海洋科學研究所碩士班",
@@ -102223,621 +102151,6 @@
         }
       ],
       "is_required": false
-    },
-    {
-      "課程編號": "00065",
-      "課程代碼": "LN1004",
-      "課程名稱": "大一英文:科學課群",
-      "授課教師": "鍾于喬",
-      "學分": "3",
-      "必選修": "必修",
-      "上課時間/教室": "一5A/E-134 三34/E1-135",
-      "分發條件": "(1) 系所:限大氣科學學系、地球科學學系、地球科學學院學士班、太空科學與工程學系。年級:限一年級。 |",
-      "url": "https://cis.ncu.edu.tw/Course/main/support/courseDetail.html?crs=00065",
-      "dept_name": "大氣科學學系",
-      "class_name": "一年級",
-      "limit_cnt": 45,
-      "admit_cnt": 41,
-      "wait_cnt": 0,
-      "password_card": "ALL",
-      "enrollment_data_available": true,
-      "sources": [
-        {
-          "dept": "大氣科學學系",
-          "class": "一年級"
-        },
-        {
-          "dept": "地球科學學系",
-          "class": "一年級"
-        },
-        {
-          "dept": "地球科學學院學士班",
-          "class": "一年級"
-        },
-        {
-          "dept": "太空科學與工程學系",
-          "class": "一年級"
-        },
-        {
-          "dept": "語言中心",
-          "class": "不分類"
-        }
-      ],
-      "time_parsed": [
-        {
-          "day": 0,
-          "start": 5,
-          "end": 5
-        },
-        {
-          "day": 0,
-          "start": 10,
-          "end": 10
-        },
-        {
-          "day": 2,
-          "start": 2,
-          "end": 3
-        }
-      ],
-      "rules_parsed": [
-        {
-          "priority": 1,
-          "rules": {
-            "dept": {
-              "mode": "include",
-              "values": [
-                "大氣科學學系",
-                "地球科學學系",
-                "地球科學學院學士班",
-                "太空科學與工程學系"
-              ]
-            },
-            "grade": {
-              "mode": "include",
-              "values": [
-                "1"
-              ]
-            }
-          }
-        }
-      ],
-      "is_required": true
-    },
-    {
-      "課程編號": "00068",
-      "課程代碼": "LN1004",
-      "課程名稱": "大一英文:科學課群",
-      "授課教師": "任秀英",
-      "學分": "3",
-      "必選修": "必修",
-      "上課時間/教室": "一5A/TR-A204 三34/E1-136",
-      "分發條件": "(1) 學制:限學士班。系所:限大氣科學學系、地球科學學系、地球科學學院學士班、太空科學與工程學系。年級:限一年級。 |",
-      "url": "https://cis.ncu.edu.tw/Course/main/support/courseDetail.html?crs=00068",
-      "dept_name": "大氣科學學系",
-      "class_name": "一年級",
-      "limit_cnt": 45,
-      "admit_cnt": 42,
-      "wait_cnt": 0,
-      "password_card": "ALL",
-      "enrollment_data_available": true,
-      "sources": [
-        {
-          "dept": "大氣科學學系",
-          "class": "一年級"
-        },
-        {
-          "dept": "語言中心",
-          "class": "不分類"
-        }
-      ],
-      "time_parsed": [
-        {
-          "day": 0,
-          "start": 5,
-          "end": 5
-        },
-        {
-          "day": 0,
-          "start": 10,
-          "end": 10
-        },
-        {
-          "day": 2,
-          "start": 2,
-          "end": 3
-        }
-      ],
-      "rules_parsed": [
-        {
-          "priority": 1,
-          "rules": {
-            "system": {
-              "mode": "include",
-              "values": [
-                "學士班"
-              ]
-            },
-            "dept": {
-              "mode": "include",
-              "values": [
-                "大氣科學學系",
-                "地球科學學系",
-                "地球科學學院學士班",
-                "太空科學與工程學系"
-              ]
-            },
-            "grade": {
-              "mode": "include",
-              "values": [
-                "1"
-              ]
-            }
-          }
-        }
-      ],
-      "is_required": true
-    },
-    {
-      "課程編號": "00071",
-      "課程代碼": "LN1004",
-      "課程名稱": "大一英文:科學課群",
-      "授課教師": "陳雯玲",
-      "學分": "3",
-      "必選修": "必修",
-      "上課時間/教室": "一5A/E1-136 三34/O-211",
-      "分發條件": "(1) 系所:限大氣科學學系、地球科學學系、地球科學學院學士班、太空科學與工程學系。年級:限一年級。 |",
-      "url": "https://cis.ncu.edu.tw/Course/main/support/courseDetail.html?crs=00071",
-      "dept_name": "大氣科學學系",
-      "class_name": "一年級",
-      "limit_cnt": 45,
-      "admit_cnt": 39,
-      "wait_cnt": 0,
-      "password_card": "ALL",
-      "enrollment_data_available": true,
-      "sources": [
-        {
-          "dept": "大氣科學學系",
-          "class": "一年級"
-        },
-        {
-          "dept": "地球科學學系",
-          "class": "一年級"
-        },
-        {
-          "dept": "地球科學學院學士班",
-          "class": "一年級"
-        },
-        {
-          "dept": "太空科學與工程學系",
-          "class": "一年級"
-        },
-        {
-          "dept": "語言中心",
-          "class": "不分類"
-        }
-      ],
-      "time_parsed": [
-        {
-          "day": 0,
-          "start": 5,
-          "end": 5
-        },
-        {
-          "day": 0,
-          "start": 10,
-          "end": 10
-        },
-        {
-          "day": 2,
-          "start": 2,
-          "end": 3
-        }
-      ],
-      "rules_parsed": [
-        {
-          "priority": 1,
-          "rules": {
-            "dept": {
-              "mode": "include",
-              "values": [
-                "大氣科學學系",
-                "地球科學學系",
-                "地球科學學院學士班",
-                "太空科學與工程學系"
-              ]
-            },
-            "grade": {
-              "mode": "include",
-              "values": [
-                "1"
-              ]
-            }
-          }
-        }
-      ],
-      "is_required": true
-    },
-    {
-      "課程編號": "01027",
-      "課程代碼": "PE1022",
-      "課程名稱": "大一體育",
-      "授課教師": "",
-      "學分": "0",
-      "必選修": "必修",
-      "上課時間/教室": "五78/YH-YH-1",
-      "分發條件": "(1) 系所:限大氣科學學系。年級:限一年級。身份:限非交換生。 | (1) 系所:限生醫科學與工程學系。年級:限一年級。身份:限非交換生。 |",
-      "url": "https://cis.ncu.edu.tw/Course/main/support/courseDetail.html?crs=01027",
-      "dept_name": "大氣科學學系",
-      "class_name": "一年級",
-      "limit_cnt": 0,
-      "admit_cnt": 0,
-      "wait_cnt": 57,
-      "password_card": "OPTIONAL",
-      "enrollment_data_available": true,
-      "sources": [
-        {
-          "dept": "大氣科學學系",
-          "class": "一年級"
-        },
-        {
-          "dept": "生醫科學與工程學系",
-          "class": "一年級"
-        },
-        {
-          "dept": "體育室",
-          "class": "一年級"
-        }
-      ],
-      "time_parsed": [
-        {
-          "day": 4,
-          "start": 7,
-          "end": 8
-        }
-      ],
-      "rules_parsed": [
-        {
-          "priority": 1,
-          "rules": {
-            "dept": {
-              "mode": "include",
-              "values": [
-                "大氣科學學系"
-              ]
-            },
-            "grade": {
-              "mode": "include",
-              "values": [
-                "1"
-              ]
-            },
-            "identity": {
-              "mode": "exclude",
-              "values": [
-                "交換生"
-              ]
-            }
-          }
-        },
-        {
-          "priority": 1,
-          "rules": {
-            "dept": {
-              "mode": "include",
-              "values": [
-                "生醫科學與工程學系"
-              ]
-            },
-            "grade": {
-              "mode": "include",
-              "values": [
-                "1"
-              ]
-            },
-            "identity": {
-              "mode": "exclude",
-              "values": [
-                "交換生"
-              ]
-            }
-          }
-        }
-      ],
-      "is_required": true
-    },
-    {
-      "課程編號": "22018",
-      "課程代碼": "PH1032",
-      "課程名稱": "普通物理A",
-      "授課教師": "朱慶琪",
-      "學分": "3",
-      "必選修": "必修",
-      "上課時間/教室": "一34/S4-202 三12/S4-202",
-      "分發條件": "(1) 系所:限大氣科學學系。年級:限一年級。 | (2) 系所:限大氣科學學系。年級:限非一年級。 |",
-      "url": "https://cis.ncu.edu.tw/Course/main/support/courseDetail.html?crs=22018",
-      "dept_name": "大氣科學學系",
-      "class_name": "一年級",
-      "limit_cnt": 50,
-      "admit_cnt": 0,
-      "wait_cnt": 36,
-      "password_card": "OPTIONAL",
-      "enrollment_data_available": true,
-      "sources": [
-        {
-          "dept": "大氣科學學系",
-          "class": "一年級"
-        }
-      ],
-      "time_parsed": [
-        {
-          "day": 0,
-          "start": 2,
-          "end": 3
-        },
-        {
-          "day": 2,
-          "start": 0,
-          "end": 1
-        }
-      ],
-      "rules_parsed": [
-        {
-          "priority": 1,
-          "rules": {
-            "dept": {
-              "mode": "include",
-              "values": [
-                "大氣科學學系"
-              ]
-            },
-            "grade": {
-              "mode": "include",
-              "values": [
-                "1"
-              ]
-            }
-          }
-        },
-        {
-          "priority": 2,
-          "rules": {
-            "dept": {
-              "mode": "include",
-              "values": [
-                "大氣科學學系"
-              ]
-            },
-            "grade": {
-              "mode": "exclude",
-              "values": [
-                "1"
-              ]
-            }
-          }
-        }
-      ],
-      "is_required": true
-    },
-    {
-      "課程編號": "61001",
-      "課程代碼": "AP1006",
-      "課程名稱": "向量分析",
-      "授課教師": "廖宇慶",
-      "學分": "2",
-      "必選修": "必修",
-      "上課時間/教室": "一67/S1-625",
-      "分發條件": "(1) 系所:限大氣科學學系。年級:限一年級。 | (2) 系所:限輔系-大氣科學系、雙主修-大氣科學系。 | (3) 系所:限大氣科學學系、地球科學學院學士班。 |",
-      "url": "https://cis.ncu.edu.tw/Course/main/support/courseDetail.html?crs=61001",
-      "dept_name": "大氣科學學系",
-      "class_name": "一年級",
-      "limit_cnt": 0,
-      "admit_cnt": 0,
-      "wait_cnt": 39,
-      "password_card": "OPTIONAL",
-      "enrollment_data_available": true,
-      "sources": [
-        {
-          "dept": "大氣科學學系",
-          "class": "一年級"
-        }
-      ],
-      "time_parsed": [
-        {
-          "day": 0,
-          "start": 6,
-          "end": 7
-        }
-      ],
-      "rules_parsed": [
-        {
-          "priority": 1,
-          "rules": {
-            "dept": {
-              "mode": "include",
-              "values": [
-                "大氣科學學系"
-              ]
-            },
-            "grade": {
-              "mode": "include",
-              "values": [
-                "1"
-              ]
-            }
-          }
-        },
-        {
-          "priority": 2,
-          "rules": {
-            "dept": {
-              "mode": "include",
-              "values": [
-                "輔系-大氣科學系",
-                "雙主修-大氣科學系"
-              ]
-            }
-          }
-        },
-        {
-          "priority": 3,
-          "rules": {
-            "dept": {
-              "mode": "include",
-              "values": [
-                "大氣科學學系",
-                "地球科學學院學士班"
-              ]
-            }
-          }
-        }
-      ],
-      "is_required": true
-    },
-    {
-      "課程編號": "61002",
-      "課程代碼": "AP1101",
-      "課程名稱": "大氣科學概論",
-      "授課教師": "鍾高陞朴春星",
-      "學分": "2",
-      "必選修": "必修",
-      "上課時間/教室": "二56/S1-713 三7/S1-713",
-      "分發條件": "(1) 系所:限大氣科學學系。年級:限一年級。 | (2) 系所:限大氣科學學系、輔系-大氣科學系、雙主修-大氣科學系、教育學程-中等教師。 | (3) 系所:限地球科學學院學士班。 |",
-      "url": "https://cis.ncu.edu.tw/Course/main/support/courseDetail.html?crs=61002",
-      "dept_name": "大氣科學學系",
-      "class_name": "一年級",
-      "limit_cnt": 90,
-      "admit_cnt": 0,
-      "wait_cnt": 51,
-      "password_card": "OPTIONAL",
-      "enrollment_data_available": true,
-      "sources": [
-        {
-          "dept": "大氣科學學系",
-          "class": "一年級"
-        }
-      ],
-      "time_parsed": [
-        {
-          "day": 1,
-          "start": 5,
-          "end": 6
-        },
-        {
-          "day": 2,
-          "start": 7,
-          "end": 7
-        }
-      ],
-      "rules_parsed": [
-        {
-          "priority": 1,
-          "rules": {
-            "dept": {
-              "mode": "include",
-              "values": [
-                "大氣科學學系"
-              ]
-            },
-            "grade": {
-              "mode": "include",
-              "values": [
-                "1"
-              ]
-            }
-          }
-        },
-        {
-          "priority": 2,
-          "rules": {
-            "dept": {
-              "mode": "include",
-              "values": [
-                "大氣科學學系",
-                "輔系-大氣科學系",
-                "雙主修-大氣科學系",
-                "教育學程-中等教師"
-              ]
-            }
-          }
-        },
-        {
-          "priority": 3,
-          "rules": {
-            "dept": {
-              "mode": "include",
-              "values": [
-                "地球科學學院學士班"
-              ]
-            }
-          }
-        }
-      ],
-      "is_required": true
-    },
-    {
-      "課程編號": "61005",
-      "課程代碼": "AP2050",
-      "課程名稱": "程式語言與繪圖Ⅱ",
-      "授課教師": "方思惟",
-      "學分": "2",
-      "必選修": "必修",
-      "上課時間/教室": "四12/S1-713",
-      "分發條件": "(1) 系所:限大氣科學學系。年級:限一年級。 | (2) 系所:限大氣科學學系、輔系-大氣科學系、雙主修-大氣科學系。 |",
-      "url": "https://cis.ncu.edu.tw/Course/main/support/courseDetail.html?crs=61005",
-      "dept_name": "大氣科學學系",
-      "class_name": "一年級",
-      "limit_cnt": 0,
-      "admit_cnt": 0,
-      "wait_cnt": 40,
-      "password_card": "OPTIONAL",
-      "enrollment_data_available": true,
-      "sources": [
-        {
-          "dept": "大氣科學學系",
-          "class": "一年級"
-        }
-      ],
-      "time_parsed": [
-        {
-          "day": 3,
-          "start": 0,
-          "end": 1
-        }
-      ],
-      "rules_parsed": [
-        {
-          "priority": 1,
-          "rules": {
-            "dept": {
-              "mode": "include",
-              "values": [
-                "大氣科學學系"
-              ]
-            },
-            "grade": {
-              "mode": "include",
-              "values": [
-                "1"
-              ]
-            }
-          }
-        },
-        {
-          "priority": 2,
-          "rules": {
-            "dept": {
-              "mode": "include",
-              "values": [
-                "大氣科學學系",
-                "輔系-大氣科學系",
-                "雙主修-大氣科學系"
-              ]
-            }
-          }
-        }
-      ],
-      "is_required": true
     },
     {
       "課程編號": "61003",
@@ -104099,6 +103412,158 @@
       "is_required": false
     },
     {
+      "課程編號": "00065",
+      "課程代碼": "LN1004",
+      "課程名稱": "大一英文:科學課群",
+      "授課教師": "鍾于喬",
+      "學分": "3",
+      "必選修": "必修",
+      "上課時間/教室": "一5A/E-134 三34/E1-135",
+      "分發條件": "(1) 系所:限大氣科學學系、地球科學學系、地球科學學院學士班、太空科學與工程學系。年級:限一年級。 |",
+      "url": "https://cis.ncu.edu.tw/Course/main/support/courseDetail.html?crs=00065",
+      "dept_name": "地球科學學系",
+      "class_name": "一年級",
+      "limit_cnt": 45,
+      "admit_cnt": 41,
+      "wait_cnt": 0,
+      "password_card": "ALL",
+      "enrollment_data_available": true,
+      "sources": [
+        {
+          "dept": "地球科學學系",
+          "class": "一年級"
+        },
+        {
+          "dept": "地球科學學院學士班",
+          "class": "一年級"
+        },
+        {
+          "dept": "太空科學與工程學系",
+          "class": "一年級"
+        },
+        {
+          "dept": "語言中心",
+          "class": "不分類"
+        }
+      ],
+      "time_parsed": [
+        {
+          "day": 0,
+          "start": 5,
+          "end": 5
+        },
+        {
+          "day": 0,
+          "start": 10,
+          "end": 10
+        },
+        {
+          "day": 2,
+          "start": 2,
+          "end": 3
+        }
+      ],
+      "rules_parsed": [
+        {
+          "priority": 1,
+          "rules": {
+            "dept": {
+              "mode": "include",
+              "values": [
+                "大氣科學學系",
+                "地球科學學系",
+                "地球科學學院學士班",
+                "太空科學與工程學系"
+              ]
+            },
+            "grade": {
+              "mode": "include",
+              "values": [
+                "1"
+              ]
+            }
+          }
+        }
+      ],
+      "is_required": true
+    },
+    {
+      "課程編號": "00071",
+      "課程代碼": "LN1004",
+      "課程名稱": "大一英文:科學課群",
+      "授課教師": "陳雯玲",
+      "學分": "3",
+      "必選修": "必修",
+      "上課時間/教室": "一5A/E1-136 三34/O-211",
+      "分發條件": "(1) 系所:限大氣科學學系、地球科學學系、地球科學學院學士班、太空科學與工程學系。年級:限一年級。 |",
+      "url": "https://cis.ncu.edu.tw/Course/main/support/courseDetail.html?crs=00071",
+      "dept_name": "地球科學學系",
+      "class_name": "一年級",
+      "limit_cnt": 45,
+      "admit_cnt": 39,
+      "wait_cnt": 0,
+      "password_card": "ALL",
+      "enrollment_data_available": true,
+      "sources": [
+        {
+          "dept": "地球科學學系",
+          "class": "一年級"
+        },
+        {
+          "dept": "地球科學學院學士班",
+          "class": "一年級"
+        },
+        {
+          "dept": "太空科學與工程學系",
+          "class": "一年級"
+        },
+        {
+          "dept": "語言中心",
+          "class": "不分類"
+        }
+      ],
+      "time_parsed": [
+        {
+          "day": 0,
+          "start": 5,
+          "end": 5
+        },
+        {
+          "day": 0,
+          "start": 10,
+          "end": 10
+        },
+        {
+          "day": 2,
+          "start": 2,
+          "end": 3
+        }
+      ],
+      "rules_parsed": [
+        {
+          "priority": 1,
+          "rules": {
+            "dept": {
+              "mode": "include",
+              "values": [
+                "大氣科學學系",
+                "地球科學學系",
+                "地球科學學院學士班",
+                "太空科學與工程學系"
+              ]
+            },
+            "grade": {
+              "mode": "include",
+              "values": [
+                "1"
+              ]
+            }
+          }
+        }
+      ],
+      "is_required": true
+    },
+    {
       "課程編號": "01019",
       "課程代碼": "PE1022",
       "課程名稱": "大一體育",
@@ -104246,7 +103711,7 @@
       "class_name": "一年級",
       "limit_cnt": 80,
       "admit_cnt": 0,
-      "wait_cnt": 95,
+      "wait_cnt": 96,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -105827,7 +105292,7 @@
       "class_name": "三年級",
       "limit_cnt": 60,
       "admit_cnt": 0,
-      "wait_cnt": 40,
+      "wait_cnt": 41,
       "password_card": "ALL",
       "enrollment_data_available": true,
       "sources": [
@@ -105894,7 +105359,7 @@
       "class_name": "三年級",
       "limit_cnt": 50,
       "admit_cnt": 0,
-      "wait_cnt": 17,
+      "wait_cnt": 18,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -105939,7 +105404,7 @@
       "class_name": "三年級",
       "limit_cnt": 0,
       "admit_cnt": 0,
-      "wait_cnt": 17,
+      "wait_cnt": 19,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -106006,7 +105471,7 @@
       "class_name": "三年級",
       "limit_cnt": 60,
       "admit_cnt": 0,
-      "wait_cnt": 34,
+      "wait_cnt": 35,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -106073,7 +105538,7 @@
       "class_name": "四年級",
       "limit_cnt": 0,
       "admit_cnt": 0,
-      "wait_cnt": 27,
+      "wait_cnt": 28,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -106118,7 +105583,7 @@
       "class_name": "四年級",
       "limit_cnt": 0,
       "admit_cnt": 0,
-      "wait_cnt": 25,
+      "wait_cnt": 26,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -107095,7 +106560,7 @@
       "class_name": "三年級",
       "limit_cnt": 0,
       "admit_cnt": 0,
-      "wait_cnt": 30,
+      "wait_cnt": 31,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -107149,7 +106614,7 @@
       "class_name": "三年級",
       "limit_cnt": 0,
       "admit_cnt": 0,
-      "wait_cnt": 29,
+      "wait_cnt": 30,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -107402,7 +106867,7 @@
       "class_name": "三年級",
       "limit_cnt": 0,
       "admit_cnt": 0,
-      "wait_cnt": 11,
+      "wait_cnt": 12,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -107609,7 +107074,7 @@
       "class_name": "一年級",
       "limit_cnt": 40,
       "admit_cnt": 0,
-      "wait_cnt": 45,
+      "wait_cnt": 46,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -108226,7 +107691,7 @@
       "class_name": "二年級",
       "limit_cnt": 0,
       "admit_cnt": 0,
-      "wait_cnt": 22,
+      "wait_cnt": 20,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -108947,7 +108412,7 @@
       "class_name": "不分類",
       "limit_cnt": 0,
       "admit_cnt": 0,
-      "wait_cnt": 3,
+      "wait_cnt": 2,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -111159,7 +110624,7 @@
       "class_name": "不分類",
       "limit_cnt": 0,
       "admit_cnt": 0,
-      "wait_cnt": 9,
+      "wait_cnt": 7,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -111221,7 +110686,7 @@
       "class_name": "不分類",
       "limit_cnt": 0,
       "admit_cnt": 0,
-      "wait_cnt": 6,
+      "wait_cnt": 7,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -111283,7 +110748,7 @@
       "class_name": "不分類",
       "limit_cnt": 0,
       "admit_cnt": 0,
-      "wait_cnt": 5,
+      "wait_cnt": 7,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -111469,7 +110934,7 @@
       "class_name": "不分類",
       "limit_cnt": 0,
       "admit_cnt": 0,
-      "wait_cnt": 6,
+      "wait_cnt": 7,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -111568,7 +111033,7 @@
       "class_name": "不分類",
       "limit_cnt": 0,
       "admit_cnt": 0,
-      "wait_cnt": 4,
+      "wait_cnt": 5,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -111667,7 +111132,7 @@
       "class_name": "不分類",
       "limit_cnt": 60,
       "admit_cnt": 0,
-      "wait_cnt": 16,
+      "wait_cnt": 17,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -112256,7 +111721,7 @@
       "class_name": "不分類",
       "limit_cnt": 0,
       "admit_cnt": 0,
-      "wait_cnt": 2,
+      "wait_cnt": 3,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -113959,7 +113424,7 @@
       "class_name": "不分類",
       "limit_cnt": 50,
       "admit_cnt": 0,
-      "wait_cnt": 62,
+      "wait_cnt": 61,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -114337,7 +113802,7 @@
       "class_name": "不分類",
       "limit_cnt": 50,
       "admit_cnt": 0,
-      "wait_cnt": 22,
+      "wait_cnt": 23,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -114912,7 +114377,7 @@
       "class_name": "一年級",
       "limit_cnt": 50,
       "admit_cnt": 0,
-      "wait_cnt": 40,
+      "wait_cnt": 41,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -116752,7 +116217,7 @@
       "class_name": "不分類",
       "limit_cnt": 0,
       "admit_cnt": 0,
-      "wait_cnt": 15,
+      "wait_cnt": 16,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -116919,7 +116384,7 @@
       "class_name": "不分類",
       "limit_cnt": 0,
       "admit_cnt": 0,
-      "wait_cnt": 8,
+      "wait_cnt": 9,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -118570,7 +118035,7 @@
       "class_name": "不分類",
       "limit_cnt": 45,
       "admit_cnt": 0,
-      "wait_cnt": 116,
+      "wait_cnt": 118,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -118972,7 +118437,7 @@
       "class_name": "二年級",
       "limit_cnt": 30,
       "admit_cnt": 0,
-      "wait_cnt": 5,
+      "wait_cnt": 6,
       "password_card": "ALL",
       "enrollment_data_available": true,
       "sources": [
@@ -119053,7 +118518,7 @@
       "class_name": "三年級",
       "limit_cnt": 60,
       "admit_cnt": 0,
-      "wait_cnt": 18,
+      "wait_cnt": 19,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -120507,7 +119972,7 @@
       "class_name": "不分類",
       "limit_cnt": 35,
       "admit_cnt": 0,
-      "wait_cnt": 13,
+      "wait_cnt": 14,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -120670,7 +120135,7 @@
       "class_name": "不分類",
       "limit_cnt": 30,
       "admit_cnt": 0,
-      "wait_cnt": 26,
+      "wait_cnt": 27,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -120752,6 +120217,90 @@
         }
       ],
       "is_required": false
+    },
+    {
+      "課程編號": "01027",
+      "課程代碼": "PE1022",
+      "課程名稱": "大一體育",
+      "授課教師": "",
+      "學分": "0",
+      "必選修": "必修",
+      "上課時間/教室": "五78/YH-YH-1",
+      "分發條件": "(1) 系所:限大氣科學學系。年級:限一年級。身份:限非交換生。 | (1) 系所:限生醫科學與工程學系。年級:限一年級。身份:限非交換生。 |",
+      "url": "https://cis.ncu.edu.tw/Course/main/support/courseDetail.html?crs=01027",
+      "dept_name": "生醫科學與工程學系",
+      "class_name": "一年級",
+      "limit_cnt": 0,
+      "admit_cnt": 0,
+      "wait_cnt": 57,
+      "password_card": "OPTIONAL",
+      "enrollment_data_available": true,
+      "sources": [
+        {
+          "dept": "生醫科學與工程學系",
+          "class": "一年級"
+        },
+        {
+          "dept": "體育室",
+          "class": "一年級"
+        }
+      ],
+      "time_parsed": [
+        {
+          "day": 4,
+          "start": 7,
+          "end": 8
+        }
+      ],
+      "rules_parsed": [
+        {
+          "priority": 1,
+          "rules": {
+            "dept": {
+              "mode": "include",
+              "values": [
+                "大氣科學學系"
+              ]
+            },
+            "grade": {
+              "mode": "include",
+              "values": [
+                "1"
+              ]
+            },
+            "identity": {
+              "mode": "exclude",
+              "values": [
+                "交換生"
+              ]
+            }
+          }
+        },
+        {
+          "priority": 1,
+          "rules": {
+            "dept": {
+              "mode": "include",
+              "values": [
+                "生醫科學與工程學系"
+              ]
+            },
+            "grade": {
+              "mode": "include",
+              "values": [
+                "1"
+              ]
+            },
+            "identity": {
+              "mode": "exclude",
+              "values": [
+                "交換生"
+              ]
+            }
+          }
+        }
+      ],
+      "is_required": true
     },
     {
       "課程編號": "85001",
@@ -120847,7 +120396,7 @@
       "class_name": "一年級",
       "limit_cnt": 0,
       "admit_cnt": 0,
-      "wait_cnt": 28,
+      "wait_cnt": 29,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -121993,7 +121542,7 @@
       "class_name": "不分類",
       "limit_cnt": 50,
       "admit_cnt": 0,
-      "wait_cnt": 43,
+      "wait_cnt": 44,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -122397,7 +121946,7 @@
       "class_name": "不分類",
       "limit_cnt": 0,
       "admit_cnt": 0,
-      "wait_cnt": 1,
+      "wait_cnt": 2,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -122719,7 +122268,7 @@
       "class_name": "不分類",
       "limit_cnt": 0,
       "admit_cnt": 0,
-      "wait_cnt": 8,
+      "wait_cnt": 9,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -122924,7 +122473,7 @@
       "class_name": "不分類",
       "limit_cnt": 0,
       "admit_cnt": 0,
-      "wait_cnt": 1,
+      "wait_cnt": 2,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -123102,7 +122651,7 @@
       "class_name": "不分類",
       "limit_cnt": 0,
       "admit_cnt": 0,
-      "wait_cnt": 8,
+      "wait_cnt": 9,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -123184,7 +122733,7 @@
       "class_name": "不分類",
       "limit_cnt": 0,
       "admit_cnt": 0,
-      "wait_cnt": 9,
+      "wait_cnt": 10,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -123819,7 +123368,7 @@
       "class_name": "不分類",
       "limit_cnt": 60,
       "admit_cnt": 0,
-      "wait_cnt": 38,
+      "wait_cnt": 39,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -124485,7 +124034,7 @@
       "class_name": "不分類",
       "limit_cnt": 30,
       "admit_cnt": 0,
-      "wait_cnt": 10,
+      "wait_cnt": 11,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -126952,7 +126501,7 @@
       "class_name": "不分類",
       "limit_cnt": 30,
       "admit_cnt": 0,
-      "wait_cnt": 10,
+      "wait_cnt": 12,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -134694,7 +134243,7 @@
       "class_name": "興趣選項課程",
       "limit_cnt": 42,
       "admit_cnt": 0,
-      "wait_cnt": 199,
+      "wait_cnt": 200,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -134916,7 +134465,7 @@
       "class_name": "興趣選項課程",
       "limit_cnt": 42,
       "admit_cnt": 0,
-      "wait_cnt": 36,
+      "wait_cnt": 35,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -134990,7 +134539,7 @@
       "class_name": "興趣選項課程",
       "limit_cnt": 42,
       "admit_cnt": 0,
-      "wait_cnt": 206,
+      "wait_cnt": 207,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -135138,7 +134687,7 @@
       "class_name": "興趣選項課程",
       "limit_cnt": 42,
       "admit_cnt": 0,
-      "wait_cnt": 174,
+      "wait_cnt": 175,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -135286,7 +134835,7 @@
       "class_name": "興趣選項課程",
       "limit_cnt": 42,
       "admit_cnt": 0,
-      "wait_cnt": 195,
+      "wait_cnt": 196,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -135582,7 +135131,7 @@
       "class_name": "興趣選項課程",
       "limit_cnt": 42,
       "admit_cnt": 0,
-      "wait_cnt": 298,
+      "wait_cnt": 299,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -135730,7 +135279,7 @@
       "class_name": "興趣選項課程",
       "limit_cnt": 42,
       "admit_cnt": 0,
-      "wait_cnt": 377,
+      "wait_cnt": 379,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -135878,7 +135427,7 @@
       "class_name": "興趣選項課程",
       "limit_cnt": 42,
       "admit_cnt": 0,
-      "wait_cnt": 263,
+      "wait_cnt": 265,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -136248,7 +135797,7 @@
       "class_name": "興趣選項課程",
       "limit_cnt": 40,
       "admit_cnt": 0,
-      "wait_cnt": 133,
+      "wait_cnt": 134,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -136322,7 +135871,7 @@
       "class_name": "興趣選項課程",
       "limit_cnt": 40,
       "admit_cnt": 0,
-      "wait_cnt": 585,
+      "wait_cnt": 588,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -136470,7 +136019,7 @@
       "class_name": "興趣選項課程",
       "limit_cnt": 40,
       "admit_cnt": 0,
-      "wait_cnt": 695,
+      "wait_cnt": 699,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -136618,7 +136167,7 @@
       "class_name": "興趣選項課程",
       "limit_cnt": 40,
       "admit_cnt": 0,
-      "wait_cnt": 657,
+      "wait_cnt": 661,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -136914,7 +136463,7 @@
       "class_name": "興趣選項課程",
       "limit_cnt": 40,
       "admit_cnt": 0,
-      "wait_cnt": 72,
+      "wait_cnt": 71,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -137062,7 +136611,7 @@
       "class_name": "興趣選項課程",
       "limit_cnt": 40,
       "admit_cnt": 0,
-      "wait_cnt": 440,
+      "wait_cnt": 441,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -137210,7 +136759,7 @@
       "class_name": "興趣選項課程",
       "limit_cnt": 40,
       "admit_cnt": 0,
-      "wait_cnt": 514,
+      "wait_cnt": 516,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -137358,7 +136907,7 @@
       "class_name": "興趣選項課程",
       "limit_cnt": 40,
       "admit_cnt": 0,
-      "wait_cnt": 455,
+      "wait_cnt": 456,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -137654,7 +137203,7 @@
       "class_name": "興趣選項課程",
       "limit_cnt": 42,
       "admit_cnt": 0,
-      "wait_cnt": 503,
+      "wait_cnt": 506,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -137728,7 +137277,7 @@
       "class_name": "興趣選項課程",
       "limit_cnt": 42,
       "admit_cnt": 0,
-      "wait_cnt": 80,
+      "wait_cnt": 81,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -137802,7 +137351,7 @@
       "class_name": "興趣選項課程",
       "limit_cnt": 42,
       "admit_cnt": 0,
-      "wait_cnt": 433,
+      "wait_cnt": 434,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -138098,7 +137647,7 @@
       "class_name": "興趣選項課程",
       "limit_cnt": 42,
       "admit_cnt": 0,
-      "wait_cnt": 95,
+      "wait_cnt": 96,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -138542,7 +138091,7 @@
       "class_name": "興趣選項課程",
       "limit_cnt": 40,
       "admit_cnt": 0,
-      "wait_cnt": 267,
+      "wait_cnt": 268,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -139430,7 +138979,7 @@
       "class_name": "興趣選項課程",
       "limit_cnt": 42,
       "admit_cnt": 0,
-      "wait_cnt": 229,
+      "wait_cnt": 231,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -139578,7 +139127,7 @@
       "class_name": "興趣選項課程",
       "limit_cnt": 42,
       "admit_cnt": 0,
-      "wait_cnt": 437,
+      "wait_cnt": 440,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -139726,7 +139275,7 @@
       "class_name": "興趣選項課程",
       "limit_cnt": 42,
       "admit_cnt": 0,
-      "wait_cnt": 494,
+      "wait_cnt": 496,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -139874,7 +139423,7 @@
       "class_name": "興趣選項課程",
       "limit_cnt": 42,
       "admit_cnt": 0,
-      "wait_cnt": 521,
+      "wait_cnt": 522,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -140022,7 +139571,7 @@
       "class_name": "興趣選項課程",
       "limit_cnt": 42,
       "admit_cnt": 0,
-      "wait_cnt": 452,
+      "wait_cnt": 454,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -140170,7 +139719,7 @@
       "class_name": "興趣選項課程",
       "limit_cnt": 42,
       "admit_cnt": 0,
-      "wait_cnt": 461,
+      "wait_cnt": 462,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -140318,7 +139867,7 @@
       "class_name": "興趣選項課程",
       "limit_cnt": 42,
       "admit_cnt": 0,
-      "wait_cnt": 448,
+      "wait_cnt": 449,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -140540,7 +140089,7 @@
       "class_name": "興趣選項課程",
       "limit_cnt": 42,
       "admit_cnt": 0,
-      "wait_cnt": 72,
+      "wait_cnt": 71,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -140828,7 +140377,7 @@
       "class_name": "興趣選項課程",
       "limit_cnt": 40,
       "admit_cnt": 0,
-      "wait_cnt": 436,
+      "wait_cnt": 437,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -140976,7 +140525,7 @@
       "class_name": "興趣選項課程",
       "limit_cnt": 40,
       "admit_cnt": 0,
-      "wait_cnt": 503,
+      "wait_cnt": 505,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -141124,7 +140673,7 @@
       "class_name": "興趣選項課程",
       "limit_cnt": 40,
       "admit_cnt": 0,
-      "wait_cnt": 484,
+      "wait_cnt": 486,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -141420,7 +140969,7 @@
       "class_name": "興趣選項課程",
       "limit_cnt": 42,
       "admit_cnt": 0,
-      "wait_cnt": 264,
+      "wait_cnt": 267,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -141568,7 +141117,7 @@
       "class_name": "興趣選項課程",
       "limit_cnt": 42,
       "admit_cnt": 0,
-      "wait_cnt": 244,
+      "wait_cnt": 246,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -141716,7 +141265,7 @@
       "class_name": "興趣選項課程",
       "limit_cnt": 42,
       "admit_cnt": 0,
-      "wait_cnt": 300,
+      "wait_cnt": 302,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -141864,7 +141413,7 @@
       "class_name": "興趣選項課程",
       "limit_cnt": 42,
       "admit_cnt": 0,
-      "wait_cnt": 302,
+      "wait_cnt": 303,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -142012,7 +141561,7 @@
       "class_name": "興趣選項課程",
       "limit_cnt": 42,
       "admit_cnt": 0,
-      "wait_cnt": 356,
+      "wait_cnt": 357,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -142160,7 +141709,7 @@
       "class_name": "興趣選項課程",
       "limit_cnt": 42,
       "admit_cnt": 0,
-      "wait_cnt": 295,
+      "wait_cnt": 297,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -142308,7 +141857,7 @@
       "class_name": "興趣選項課程",
       "limit_cnt": 42,
       "admit_cnt": 0,
-      "wait_cnt": 250,
+      "wait_cnt": 252,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -142752,7 +142301,7 @@
       "class_name": "興趣選項課程",
       "limit_cnt": 40,
       "admit_cnt": 0,
-      "wait_cnt": 290,
+      "wait_cnt": 292,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -142966,7 +142515,7 @@
       "class_name": "興趣選項課程",
       "limit_cnt": 42,
       "admit_cnt": 0,
-      "wait_cnt": 81,
+      "wait_cnt": 83,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -143040,7 +142589,7 @@
       "class_name": "興趣選項課程",
       "limit_cnt": 42,
       "admit_cnt": 0,
-      "wait_cnt": 15,
+      "wait_cnt": 16,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -143114,7 +142663,7 @@
       "class_name": "通識選修-人文與思想",
       "limit_cnt": 50,
       "admit_cnt": 0,
-      "wait_cnt": 261,
+      "wait_cnt": 260,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -143212,7 +142761,7 @@
       "class_name": "通識選修-人文與思想",
       "limit_cnt": 50,
       "admit_cnt": 0,
-      "wait_cnt": 340,
+      "wait_cnt": 341,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -143257,7 +142806,7 @@
       "class_name": "通識選修-人文與思想",
       "limit_cnt": 130,
       "admit_cnt": 0,
-      "wait_cnt": 706,
+      "wait_cnt": 710,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -143302,7 +142851,7 @@
       "class_name": "通識選修-人文與思想",
       "limit_cnt": 50,
       "admit_cnt": 0,
-      "wait_cnt": 421,
+      "wait_cnt": 423,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -143455,7 +143004,7 @@
       "class_name": "通識選修-人文與思想",
       "limit_cnt": 130,
       "admit_cnt": 0,
-      "wait_cnt": 535,
+      "wait_cnt": 536,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -143500,7 +143049,7 @@
       "class_name": "通識選修-人文與思想",
       "limit_cnt": 50,
       "admit_cnt": 0,
-      "wait_cnt": 360,
+      "wait_cnt": 365,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -143566,7 +143115,7 @@
       "class_name": "通識選修-人文與思想",
       "limit_cnt": 50,
       "admit_cnt": 0,
-      "wait_cnt": 558,
+      "wait_cnt": 560,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -143611,7 +143160,7 @@
       "class_name": "通識選修-人文與思想",
       "limit_cnt": 120,
       "admit_cnt": 0,
-      "wait_cnt": 328,
+      "wait_cnt": 329,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -143927,7 +143476,7 @@
       "class_name": "通識選修-自然科學",
       "limit_cnt": 100,
       "admit_cnt": 0,
-      "wait_cnt": 430,
+      "wait_cnt": 431,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -143972,7 +143521,7 @@
       "class_name": "通識選修-應用科學",
       "limit_cnt": 50,
       "admit_cnt": 0,
-      "wait_cnt": 410,
+      "wait_cnt": 409,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -144590,7 +144139,7 @@
       "class_name": "通識選修-應用科學",
       "limit_cnt": 50,
       "admit_cnt": 0,
-      "wait_cnt": 268,
+      "wait_cnt": 269,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -144635,7 +144184,7 @@
       "class_name": "通識選修-應用科學",
       "limit_cnt": 60,
       "admit_cnt": 0,
-      "wait_cnt": 352,
+      "wait_cnt": 353,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -144796,7 +144345,7 @@
       "class_name": "通識選修-應用科學",
       "limit_cnt": 50,
       "admit_cnt": 0,
-      "wait_cnt": 100,
+      "wait_cnt": 99,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -144940,7 +144489,7 @@
       "class_name": "通識選修-社會思潮與現象",
       "limit_cnt": 50,
       "admit_cnt": 0,
-      "wait_cnt": 146,
+      "wait_cnt": 148,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -145036,7 +144585,7 @@
       "class_name": "通識選修-社會思潮與現象",
       "limit_cnt": 50,
       "admit_cnt": 0,
-      "wait_cnt": 69,
+      "wait_cnt": 70,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -145081,7 +144630,7 @@
       "class_name": "通識選修-社會思潮與現象",
       "limit_cnt": 60,
       "admit_cnt": 0,
-      "wait_cnt": 198,
+      "wait_cnt": 200,
       "password_card": "ALL",
       "enrollment_data_available": true,
       "sources": [
@@ -145285,7 +144834,7 @@
       "class_name": "通識選修-社會思潮與現象",
       "limit_cnt": 50,
       "admit_cnt": 0,
-      "wait_cnt": 118,
+      "wait_cnt": 120,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -145330,7 +144879,7 @@
       "class_name": "通識選修-社會思潮與現象",
       "limit_cnt": 50,
       "admit_cnt": 0,
-      "wait_cnt": 261,
+      "wait_cnt": 262,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -145420,7 +144969,7 @@
       "class_name": "通識選修-社會思潮與現象",
       "limit_cnt": 50,
       "admit_cnt": 0,
-      "wait_cnt": 106,
+      "wait_cnt": 107,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -145516,7 +145065,7 @@
       "class_name": "通識選修-社會思潮與現象",
       "limit_cnt": 60,
       "admit_cnt": 0,
-      "wait_cnt": 207,
+      "wait_cnt": 208,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -145597,7 +145146,7 @@
       "class_name": "通識選修-社會思潮與現象",
       "limit_cnt": 50,
       "admit_cnt": 0,
-      "wait_cnt": 162,
+      "wait_cnt": 164,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -145642,7 +145191,7 @@
       "class_name": "通識選修-社會思潮與現象",
       "limit_cnt": 50,
       "admit_cnt": 0,
-      "wait_cnt": 201,
+      "wait_cnt": 203,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -145732,7 +145281,7 @@
       "class_name": "通識選修-社會思潮與現象",
       "limit_cnt": 50,
       "admit_cnt": 0,
-      "wait_cnt": 169,
+      "wait_cnt": 168,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -145864,7 +145413,7 @@
       "class_name": "通識選修-社會思潮與現象",
       "limit_cnt": 50,
       "admit_cnt": 0,
-      "wait_cnt": 405,
+      "wait_cnt": 406,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -145909,7 +145458,7 @@
       "class_name": "通識選修-社會思潮與現象",
       "limit_cnt": 50,
       "admit_cnt": 0,
-      "wait_cnt": 334,
+      "wait_cnt": 335,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -145954,7 +145503,7 @@
       "class_name": "通識選修-社會思潮與現象",
       "limit_cnt": 50,
       "admit_cnt": 0,
-      "wait_cnt": 246,
+      "wait_cnt": 247,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -145999,7 +145548,7 @@
       "class_name": "通識選修-社會思潮與現象",
       "limit_cnt": 120,
       "admit_cnt": 0,
-      "wait_cnt": 222,
+      "wait_cnt": 223,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -146076,7 +145625,7 @@
       "class_name": "通識選修-社會思潮與現象",
       "limit_cnt": 120,
       "admit_cnt": 0,
-      "wait_cnt": 976,
+      "wait_cnt": 982,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -146142,7 +145691,7 @@
       "class_name": "通識選修-社會思潮與現象",
       "limit_cnt": 50,
       "admit_cnt": 0,
-      "wait_cnt": 337,
+      "wait_cnt": 338,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -146187,7 +145736,7 @@
       "class_name": "通識選修-社會思潮與現象",
       "limit_cnt": 50,
       "admit_cnt": 0,
-      "wait_cnt": 97,
+      "wait_cnt": 96,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -146232,7 +145781,7 @@
       "class_name": "通識選修-社會思潮與現象",
       "limit_cnt": 50,
       "admit_cnt": 0,
-      "wait_cnt": 268,
+      "wait_cnt": 269,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -146277,7 +145826,7 @@
       "class_name": "通識選修-社會思潮與現象",
       "limit_cnt": 50,
       "admit_cnt": 0,
-      "wait_cnt": 621,
+      "wait_cnt": 624,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -146366,7 +145915,7 @@
       "class_name": "通識選修-社會思潮與現象",
       "limit_cnt": 50,
       "admit_cnt": 0,
-      "wait_cnt": 511,
+      "wait_cnt": 513,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -146489,7 +146038,7 @@
       "class_name": "通識選修-社會思潮與現象",
       "limit_cnt": 60,
       "admit_cnt": 0,
-      "wait_cnt": 226,
+      "wait_cnt": 225,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -146534,7 +146083,7 @@
       "class_name": "通識選修-社會思潮與現象",
       "limit_cnt": 50,
       "admit_cnt": 0,
-      "wait_cnt": 526,
+      "wait_cnt": 528,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -146579,7 +146128,7 @@
       "class_name": "通識選修-社會思潮與現象",
       "limit_cnt": 50,
       "admit_cnt": 0,
-      "wait_cnt": 257,
+      "wait_cnt": 258,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -146624,7 +146173,7 @@
       "class_name": "通識選修-社會思潮與現象",
       "limit_cnt": 20,
       "admit_cnt": 0,
-      "wait_cnt": 119,
+      "wait_cnt": 118,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -146732,7 +146281,7 @@
       "class_name": "核心必修-人文與思想",
       "limit_cnt": 120,
       "admit_cnt": 0,
-      "wait_cnt": 289,
+      "wait_cnt": 291,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -146839,7 +146388,7 @@
       "class_name": "核心必修-人文與思想",
       "limit_cnt": 120,
       "admit_cnt": 0,
-      "wait_cnt": 508,
+      "wait_cnt": 512,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -146963,7 +146512,7 @@
       "class_name": "核心必修-人文與思想",
       "limit_cnt": 110,
       "admit_cnt": 0,
-      "wait_cnt": 482,
+      "wait_cnt": 487,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -147025,7 +146574,7 @@
       "class_name": "核心必修-自然科學",
       "limit_cnt": 120,
       "admit_cnt": 0,
-      "wait_cnt": 442,
+      "wait_cnt": 446,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -147132,7 +146681,7 @@
       "class_name": "核心必修-自然科學",
       "limit_cnt": 125,
       "admit_cnt": 0,
-      "wait_cnt": 633,
+      "wait_cnt": 634,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -147206,7 +146755,7 @@
       "class_name": "核心必修-自然科學",
       "limit_cnt": 120,
       "admit_cnt": 0,
-      "wait_cnt": 859,
+      "wait_cnt": 863,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -147268,7 +146817,7 @@
       "class_name": "核心必修-自然科學",
       "limit_cnt": 125,
       "admit_cnt": 0,
-      "wait_cnt": 688,
+      "wait_cnt": 693,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -147342,7 +146891,7 @@
       "class_name": "核心必修-應用科學",
       "limit_cnt": 105,
       "admit_cnt": 0,
-      "wait_cnt": 367,
+      "wait_cnt": 369,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -147387,7 +146936,7 @@
       "class_name": "核心必修-應用科學",
       "limit_cnt": 80,
       "admit_cnt": 0,
-      "wait_cnt": 183,
+      "wait_cnt": 182,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -147432,7 +146981,7 @@
       "class_name": "核心必修-應用科學",
       "limit_cnt": 50,
       "admit_cnt": 0,
-      "wait_cnt": 269,
+      "wait_cnt": 270,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -147485,7 +147034,7 @@
       "class_name": "核心必修-應用科學",
       "limit_cnt": 60,
       "admit_cnt": 0,
-      "wait_cnt": 209,
+      "wait_cnt": 210,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -147553,7 +147102,7 @@
       "class_name": "核心必修-應用科學",
       "limit_cnt": 120,
       "admit_cnt": 0,
-      "wait_cnt": 360,
+      "wait_cnt": 364,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -147623,7 +147172,7 @@
       "class_name": "核心必修-應用科學",
       "limit_cnt": 100,
       "admit_cnt": 0,
-      "wait_cnt": 288,
+      "wait_cnt": 289,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -147713,7 +147262,7 @@
       "class_name": "核心必修-社會思潮與現象",
       "limit_cnt": 50,
       "admit_cnt": 0,
-      "wait_cnt": 356,
+      "wait_cnt": 359,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -147758,7 +147307,7 @@
       "class_name": "核心必修-社會思潮與現象",
       "limit_cnt": 120,
       "admit_cnt": 0,
-      "wait_cnt": 412,
+      "wait_cnt": 414,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -147820,7 +147369,7 @@
       "class_name": "核心必修-社會思潮與現象",
       "limit_cnt": 120,
       "admit_cnt": 0,
-      "wait_cnt": 297,
+      "wait_cnt": 299,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -147894,7 +147443,7 @@
       "class_name": "核心必修-社會思潮與現象",
       "limit_cnt": 120,
       "admit_cnt": 0,
-      "wait_cnt": 339,
+      "wait_cnt": 341,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -147956,7 +147505,7 @@
       "class_name": "核心必修-社會思潮與現象",
       "limit_cnt": 60,
       "admit_cnt": 0,
-      "wait_cnt": 204,
+      "wait_cnt": 205,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -148007,7 +147556,7 @@
       "class_name": "核心必修-社會思潮與現象",
       "limit_cnt": 60,
       "admit_cnt": 0,
-      "wait_cnt": 253,
+      "wait_cnt": 254,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -148052,7 +147601,7 @@
       "class_name": "核心必修-社會思潮與現象",
       "limit_cnt": 120,
       "admit_cnt": 0,
-      "wait_cnt": 318,
+      "wait_cnt": 321,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -148097,7 +147646,7 @@
       "class_name": "不分類",
       "limit_cnt": 48,
       "admit_cnt": 0,
-      "wait_cnt": 382,
+      "wait_cnt": 384,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -148142,7 +147691,7 @@
       "class_name": "不分類",
       "limit_cnt": 48,
       "admit_cnt": 0,
-      "wait_cnt": 464,
+      "wait_cnt": 467,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -148187,7 +147736,7 @@
       "class_name": "不分類",
       "limit_cnt": 48,
       "admit_cnt": 0,
-      "wait_cnt": 270,
+      "wait_cnt": 271,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -148239,7 +147788,7 @@
       "class_name": "不分類",
       "limit_cnt": 48,
       "admit_cnt": 0,
-      "wait_cnt": 261,
+      "wait_cnt": 264,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -148284,7 +147833,7 @@
       "class_name": "不分類",
       "limit_cnt": 48,
       "admit_cnt": 0,
-      "wait_cnt": 249,
+      "wait_cnt": 253,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -148329,7 +147878,7 @@
       "class_name": "不分類",
       "limit_cnt": 48,
       "admit_cnt": 0,
-      "wait_cnt": 253,
+      "wait_cnt": 254,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -148374,7 +147923,7 @@
       "class_name": "不分類",
       "limit_cnt": 48,
       "admit_cnt": 0,
-      "wait_cnt": 86,
+      "wait_cnt": 89,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -148442,7 +147991,7 @@
       "class_name": "不分類",
       "limit_cnt": 48,
       "admit_cnt": 0,
-      "wait_cnt": 126,
+      "wait_cnt": 127,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -148510,7 +148059,7 @@
       "class_name": "不分類",
       "limit_cnt": 48,
       "admit_cnt": 0,
-      "wait_cnt": 114,
+      "wait_cnt": 115,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -148578,7 +148127,7 @@
       "class_name": "不分類",
       "limit_cnt": 48,
       "admit_cnt": 0,
-      "wait_cnt": 105,
+      "wait_cnt": 106,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -148646,7 +148195,7 @@
       "class_name": "不分類",
       "limit_cnt": 48,
       "admit_cnt": 0,
-      "wait_cnt": 93,
+      "wait_cnt": 94,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -148714,7 +148263,7 @@
       "class_name": "不分類",
       "limit_cnt": 48,
       "admit_cnt": 0,
-      "wait_cnt": 163,
+      "wait_cnt": 164,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -148782,7 +148331,7 @@
       "class_name": "不分類",
       "limit_cnt": 48,
       "admit_cnt": 0,
-      "wait_cnt": 106,
+      "wait_cnt": 107,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -148864,7 +148413,7 @@
       "class_name": "不分類",
       "limit_cnt": 48,
       "admit_cnt": 0,
-      "wait_cnt": 101,
+      "wait_cnt": 103,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -148932,7 +148481,7 @@
       "class_name": "不分類",
       "limit_cnt": 48,
       "admit_cnt": 0,
-      "wait_cnt": 106,
+      "wait_cnt": 107,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -149000,7 +148549,7 @@
       "class_name": "不分類",
       "limit_cnt": 48,
       "admit_cnt": 0,
-      "wait_cnt": 87,
+      "wait_cnt": 89,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -149068,7 +148617,7 @@
       "class_name": "不分類",
       "limit_cnt": 48,
       "admit_cnt": 0,
-      "wait_cnt": 78,
+      "wait_cnt": 77,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -149215,7 +148764,7 @@
       "class_name": "不分類",
       "limit_cnt": 48,
       "admit_cnt": 0,
-      "wait_cnt": 18,
+      "wait_cnt": 19,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -149266,7 +148815,7 @@
       "class_name": "不分類",
       "limit_cnt": 48,
       "admit_cnt": 0,
-      "wait_cnt": 314,
+      "wait_cnt": 319,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -149362,7 +148911,7 @@
       "class_name": "不分類",
       "limit_cnt": 48,
       "admit_cnt": 0,
-      "wait_cnt": 31,
+      "wait_cnt": 32,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -149458,7 +149007,7 @@
       "class_name": "不分類",
       "limit_cnt": 48,
       "admit_cnt": 0,
-      "wait_cnt": 221,
+      "wait_cnt": 220,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -149593,7 +149142,7 @@
       "class_name": "不分類",
       "limit_cnt": 48,
       "admit_cnt": 0,
-      "wait_cnt": 334,
+      "wait_cnt": 337,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -149689,7 +149238,7 @@
       "class_name": "不分類",
       "limit_cnt": 48,
       "admit_cnt": 0,
-      "wait_cnt": 231,
+      "wait_cnt": 233,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -149734,7 +149283,7 @@
       "class_name": "不分類",
       "limit_cnt": 48,
       "admit_cnt": 0,
-      "wait_cnt": 36,
+      "wait_cnt": 37,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -149785,7 +149334,7 @@
       "class_name": "不分類",
       "limit_cnt": 48,
       "admit_cnt": 0,
-      "wait_cnt": 20,
+      "wait_cnt": 19,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -149836,7 +149385,7 @@
       "class_name": "不分類",
       "limit_cnt": 48,
       "admit_cnt": 0,
-      "wait_cnt": 188,
+      "wait_cnt": 190,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -150623,6 +150172,76 @@
       "is_required": true
     },
     {
+      "課程編號": "00068",
+      "課程代碼": "LN1004",
+      "課程名稱": "大一英文:科學課群",
+      "授課教師": "任秀英",
+      "學分": "3",
+      "必選修": "必修",
+      "上課時間/教室": "一5A/TR-A204 三34/E1-136",
+      "分發條件": "(1) 學制:限學士班。系所:限大氣科學學系、地球科學學系、地球科學學院學士班、太空科學與工程學系。年級:限一年級。 |",
+      "url": "https://cis.ncu.edu.tw/Course/main/support/courseDetail.html?crs=00068",
+      "dept_name": "語言中心",
+      "class_name": "不分類",
+      "limit_cnt": 45,
+      "admit_cnt": 42,
+      "wait_cnt": 0,
+      "password_card": "ALL",
+      "enrollment_data_available": true,
+      "sources": [
+        {
+          "dept": "語言中心",
+          "class": "不分類"
+        }
+      ],
+      "time_parsed": [
+        {
+          "day": 0,
+          "start": 5,
+          "end": 5
+        },
+        {
+          "day": 0,
+          "start": 10,
+          "end": 10
+        },
+        {
+          "day": 2,
+          "start": 2,
+          "end": 3
+        }
+      ],
+      "rules_parsed": [
+        {
+          "priority": 1,
+          "rules": {
+            "system": {
+              "mode": "include",
+              "values": [
+                "學士班"
+              ]
+            },
+            "dept": {
+              "mode": "include",
+              "values": [
+                "大氣科學學系",
+                "地球科學學系",
+                "地球科學學院學士班",
+                "太空科學與工程學系"
+              ]
+            },
+            "grade": {
+              "mode": "include",
+              "values": [
+                "1"
+              ]
+            }
+          }
+        }
+      ],
+      "is_required": true
+    },
+    {
       "課程編號": "00086",
       "課程代碼": "LN1028",
       "課程名稱": "進修英文",
@@ -150681,7 +150300,7 @@
       "class_name": "不分類",
       "limit_cnt": 30,
       "admit_cnt": 0,
-      "wait_cnt": 25,
+      "wait_cnt": 26,
       "password_card": "OPTIONAL",
       "enrollment_data_available": true,
       "sources": [
@@ -151632,7 +151251,7 @@
       "class_name": "不分類",
       "limit_cnt": 50,
       "admit_cnt": 0,
-      "wait_cnt": 44,
+      "wait_cnt": 45,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
@@ -151783,7 +151402,7 @@
       "class_name": "不分類",
       "limit_cnt": 50,
       "admit_cnt": 0,
-      "wait_cnt": 30,
+      "wait_cnt": 31,
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
