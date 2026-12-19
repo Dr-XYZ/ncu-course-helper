@@ -1,7 +1,7 @@
 {
   "source": "https://cis.ncu.edu.tw/Course/main/support/courseDetail.html",
   "catalog": "courses_processed.json",
-  "checked_at_utc": "2026-12-19T05:10:49+00:00",
+  "checked_at_utc": "2026-12-19T06:09:10+00:00",
   "course_count": 2165,
   "pages": {
     "00001": {
@@ -626,7 +626,7 @@
     },
     "01046": {
       "bytes": 194842,
-      "sha256": "4247c9a0ee357c636a69ff037772f5d3d0f94521f39b5da1060a0ba7b56dadb2"
+      "sha256": "a44d26f860cbbded75e48508dfc1f7414e2aa888cc0e7b32c633fb3c4e6eced8"
     },
     "01047": {
       "bytes": 163574,
@@ -662,7 +662,7 @@
     },
     "01055": {
       "bytes": 34087,
-      "sha256": "cda8d7af9c15842d4db3acd12f7736941ef8d8aec3be5444a3b34e16ee06f65d"
+      "sha256": "915925bcd4cbe03475b136f014d45047cd5267606e670fd43629abecc1426296"
     },
     "01056": {
       "bytes": 42784,
@@ -1514,7 +1514,7 @@
     },
     "07010": {
       "bytes": 207780,
-      "sha256": "1037ef3b66a8d1677091d2389e7d1006be39a279ead9bf26a1643c7ac3951108"
+      "sha256": "01aff43178a9cd45c75cd924ce7eee523ccaba8ae29434475f8025912cd343a9"
     },
     "07011": {
       "bytes": 123479,
@@ -1538,7 +1538,7 @@
     },
     "07016": {
       "bytes": 94853,
-      "sha256": "b46989a2a78961c940c7ed8bc40e6c6379908677cd40d603bc5e0fec2e31b1ae"
+      "sha256": "ff3161b99842993641f007cfe43b3c19f8c836b9001196f5564a77fa4e151788"
     },
     "07017": {
       "bytes": 68199,
@@ -1550,7 +1550,7 @@
     },
     "07019": {
       "bytes": 135324,
-      "sha256": "40cf3f18c04d02ba1fc236c8a88daf779ce574dacc145b6d3cf4764971b0ad9d"
+      "sha256": "f12505fecf147c1e583e7d37cf05fef52227d2ab89b05ec74f77d5829ab0511e"
     },
     "07020": {
       "bytes": 98903,
@@ -2521,8 +2521,8 @@
       "sha256": "44436948ff643f36ea4314ec32e0428ec72028fde968770837c126c284539b28"
     },
     "13030": {
-      "bytes": 15343,
-      "sha256": "1944f902a60edd85d47e30e5cb3e2499c316bdbfa76b3e0799f69e13e92c3586"
+      "bytes": 15120,
+      "sha256": "61438ea2bca6263f54060fe00d15ba6fe566f631048504294a4784e7210bd3fe"
     },
     "13031": {
       "bytes": 23816,
@@ -3234,7 +3234,7 @@
     },
     "22025": {
       "bytes": 37831,
-      "sha256": "7255ffb4eb617ffedeeb1f1568f6aab083f833a57ecf190a441841db841d993b"
+      "sha256": "2680f34ea81f7f0191194ee128911e77f018f68a367e09bf73bae396c4b93a11"
     },
     "22026": {
       "bytes": 43443,
