@@ -1,8 +1,8 @@
 {
   "source": "https://cis.ncu.edu.tw/Course/main/support/courseDetail.html",
   "catalog": "courses_processed.json",
-  "checked_at_utc": "2026-12-20T01:09:19+00:00",
-  "course_count": 2165,
+  "checked_at_utc": "2026-12-20T02:08:55+00:00",
+  "course_count": 2158,
   "pages": {
     "00001": {
       "bytes": 123447,
@@ -7856,10 +7856,6 @@
       "bytes": 13983,
       "sha256": "13c9d5bee315b3975bdeb4a3eb7fc3f1865a74b2f8ea4d1c0ce5b83755e5033e"
     },
-    "72002": {
-      "bytes": 9989,
-      "sha256": "ee49ce3491d139d06b113e45089f881545e86beb9e24b6a7a1c20ddb203eaca8"
-    },
     "72003": {
       "bytes": 32368,
       "sha256": "bfa70849d3ef3dc3047772f31c784fab2464a21c0fa265b788ad05f2b283bf36"
@@ -7895,30 +7891,6 @@
     "74006": {
       "bytes": 13524,
       "sha256": "3b2f1a0b58a4bc266816ed5b5350eada92846640ff37d5c61841b810e6c090af"
-    },
-    "74007": {
-      "bytes": 11068,
-      "sha256": "da9d82bb68b003fca82cf2489acfdd0da2bbf946dfb8d02dafbad70c8bc88e7a"
-    },
-    "74008": {
-      "bytes": 14363,
-      "sha256": "79bb05f5017424607b09fe41af3c66707dce5c152b85514642545c3f223577b2"
-    },
-    "74009": {
-      "bytes": 14741,
-      "sha256": "f67c42136f7c20b6d5174116476e439697f6d2b3ef95350cd0e5de2de0a6b549"
-    },
-    "74010": {
-      "bytes": 14855,
-      "sha256": "55580303c18bf0aa1891de4519d53dccfb7ad31468d0d740a7a19a63403bd83a"
-    },
-    "74011": {
-      "bytes": 15942,
-      "sha256": "53bd5651e67aafb4ec7b6101c2c7997c2fd63c71e25baf95c292475b82a821bd"
-    },
-    "74012": {
-      "bytes": 16397,
-      "sha256": "ad61dba92f5624187d4b70c1acc62b8b4ac436ad033652d65474c08b4da068a6"
     },
     "74013": {
       "bytes": 16867,
