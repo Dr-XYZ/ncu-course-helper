@@ -1,5 +1,5 @@
 {
-  "last_update": "2026-12-20 10:04:20",
+  "last_update": "2026-12-20 11:02:36",
   "courses": [
     {
       "課程編號": "05001",
@@ -24411,6 +24411,10 @@
         },
         {
           "dept": "客家語文暨社會科學學系客家社會及政策碩士班",
+          "class": "不分類"
+        },
+        {
+          "dept": "客家語文暨社會科學學系客家語文碩士班",
           "class": "不分類"
         },
         {
@@ -117990,6 +117994,10 @@
         {
           "dept": "客家語文暨社會科學學系客家社會及政策碩士班",
           "class": "不分類"
+        },
+        {
+          "dept": "客家語文暨社會科學學系客家語文碩士班",
+          "class": "不分類"
         }
       ],
       "time_parsed": [
@@ -118239,6 +118247,10 @@
         {
           "dept": "客家語文暨社會科學學系客家社會及政策碩士班",
           "class": "不分類"
+        },
+        {
+          "dept": "客家語文暨社會科學學系客家語文碩士班",
+          "class": "不分類"
         }
       ],
       "time_parsed": [
@@ -118313,6 +118325,10 @@
         {
           "dept": "客家語文暨社會科學學系客家社會及政策碩士班",
           "class": "不分類"
+        },
+        {
+          "dept": "客家語文暨社會科學學系客家語文碩士班",
+          "class": "不分類"
         }
       ],
       "time_parsed": [
@@ -118369,6 +118385,10 @@
       "sources": [
         {
           "dept": "客家語文暨社會科學學系客家社會及政策碩士班",
+          "class": "不分類"
+        },
+        {
+          "dept": "客家語文暨社會科學學系客家語文碩士班",
           "class": "不分類"
         },
         {
@@ -118450,6 +118470,10 @@
           "class": "不分類"
         },
         {
+          "dept": "客家語文暨社會科學學系客家語文碩士班",
+          "class": "不分類"
+        },
+        {
           "dept": "客家語文暨社會科學學系客家研究博士班",
           "class": "不分類"
         }
@@ -118506,6 +118530,10 @@
           "class": "不分類"
         },
         {
+          "dept": "客家語文暨社會科學學系客家語文碩士班",
+          "class": "不分類"
+        },
+        {
           "dept": "客家語文暨社會科學學系客家研究博士班",
           "class": "不分類"
         }
@@ -118556,6 +118584,10 @@
           "class": "不分類"
         },
         {
+          "dept": "客家語文暨社會科學學系客家語文碩士班",
+          "class": "不分類"
+        },
+        {
           "dept": "客家語文暨社會科學學系客家研究博士班",
           "class": "不分類"
         }
@@ -118593,7 +118625,7 @@
       "上課時間/教室": "四567/HK-303",
       "分發條件": "(1) 學制:限碩士班、博士班。 | (2) 系所:限客家語文暨社會科學學系客家研究碩士在職專班。 | (3) 學制:限學士班。 |",
       "url": "https://cis.ncu.edu.tw/Course/main/support/courseDetail.html?crs=72001",
-      "dept_name": "客家語文暨社會科學學系客家研究碩士在職專班",
+      "dept_name": "客家語文暨社會科學學系客家語文碩士班",
       "class_name": "不分類",
       "limit_cnt": 0,
       "admit_cnt": 0,
@@ -118601,6 +118633,10 @@
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
+        {
+          "dept": "客家語文暨社會科學學系客家語文碩士班",
+          "class": "不分類"
+        },
         {
           "dept": "客家語文暨社會科學學系客家研究碩士在職專班",
           "class": "不分類"
@@ -118656,6 +118692,74 @@
       "is_required": false
     },
     {
+      "課程編號": "72002",
+      "課程代碼": "HL5022",
+      "課程名稱": "漢文典籍之客語音讀研究",
+      "授課教師": "",
+      "學分": "3",
+      "必選修": "選修",
+      "上課時間/教室": "四234/HK-418",
+      "分發條件": "(1) 學制:限碩士班、博士班。 | (2) 系所:限客家語文暨社會科學學系。 | (3) 系所:限客家語文暨社會科學學系客家研究碩士在職專班。 |",
+      "url": "https://cis.ncu.edu.tw/Course/main/support/courseDetail.html?crs=72002",
+      "dept_name": "客家語文暨社會科學學系客家語文碩士班",
+      "class_name": "不分類",
+      "limit_cnt": 0,
+      "admit_cnt": 0,
+      "wait_cnt": 17,
+      "password_card": "NONE",
+      "enrollment_data_available": true,
+      "sources": [
+        {
+          "dept": "客家語文暨社會科學學系客家語文碩士班",
+          "class": "不分類"
+        }
+      ],
+      "time_parsed": [
+        {
+          "day": 3,
+          "start": 1,
+          "end": 3
+        }
+      ],
+      "rules_parsed": [
+        {
+          "priority": 1,
+          "rules": {
+            "system": {
+              "mode": "include",
+              "values": [
+                "碩士班",
+                "博士班"
+              ]
+            }
+          }
+        },
+        {
+          "priority": 2,
+          "rules": {
+            "dept": {
+              "mode": "include",
+              "values": [
+                "客家語文暨社會科學學系"
+              ]
+            }
+          }
+        },
+        {
+          "priority": 3,
+          "rules": {
+            "dept": {
+              "mode": "include",
+              "values": [
+                "客家語文暨社會科學學系客家研究碩士在職專班"
+              ]
+            }
+          }
+        }
+      ],
+      "is_required": false
+    },
+    {
       "課程編號": "72003",
       "課程代碼": "HL5030",
       "課程名稱": "漢語方言通論",
@@ -118665,7 +118769,7 @@
       "上課時間/教室": "三678/HK-502",
       "分發條件": "(1) 系所:限客家語文暨社會科學學系客家語文碩士班。年級:限一年級。 | (2) 學制:限碩士班、博士班。學院:限客家學院。 | (3) 系所:限客家語文暨社會科學學系客家研究碩士在職專班。 | (4) 學制:限學士班。 |",
       "url": "https://cis.ncu.edu.tw/Course/main/support/courseDetail.html?crs=72003",
-      "dept_name": "客家語文暨社會科學學系客家研究碩士在職專班",
+      "dept_name": "客家語文暨社會科學學系客家語文碩士班",
       "class_name": "不分類",
       "limit_cnt": 0,
       "admit_cnt": 0,
@@ -118673,6 +118777,10 @@
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
+        {
+          "dept": "客家語文暨社會科學學系客家語文碩士班",
+          "class": "不分類"
+        },
         {
           "dept": "客家語文暨社會科學學系客家研究碩士在職專班",
           "class": "不分類"
@@ -118760,7 +118868,7 @@
       "上課時間/教室": "三234/HK-303",
       "分發條件": "(1) 系所:限客家語文暨社會科學學系客家語文碩士班。年級:限一年級。 | (2) 學制:限碩士班、博士班。學院:限客家學院。 | (3) 系所:限客家語文暨社會科學學系客家研究碩士在職專班。 | (4) 學制:限學士班。 |",
       "url": "https://cis.ncu.edu.tw/Course/main/support/courseDetail.html?crs=72004",
-      "dept_name": "客家語文暨社會科學學系客家研究碩士在職專班",
+      "dept_name": "客家語文暨社會科學學系客家語文碩士班",
       "class_name": "不分類",
       "limit_cnt": 0,
       "admit_cnt": 0,
@@ -118768,6 +118876,10 @@
       "password_card": "NONE",
       "enrollment_data_available": true,
       "sources": [
+        {
+          "dept": "客家語文暨社會科學學系客家語文碩士班",
+          "class": "不分類"
+        },
         {
           "dept": "客家語文暨社會科學學系客家研究碩士在職專班",
           "class": "不分類"
@@ -118844,6 +118956,315 @@
         }
       ],
       "is_required": true
+    },
+    {
+      "課程編號": "74007",
+      "課程代碼": "LG5044",
+      "課程名稱": "社會科學方法論",
+      "授課教師": "李廣均",
+      "學分": "3",
+      "必選修": "選修",
+      "上課時間/教室": "一678/HK-513",
+      "分發條件": "(1) 學制:限碩士班。 |",
+      "url": "https://cis.ncu.edu.tw/Course/main/support/courseDetail.html?crs=74007",
+      "dept_name": "法律與政府學系碩士班",
+      "class_name": "不分類",
+      "limit_cnt": 20,
+      "admit_cnt": 0,
+      "wait_cnt": 3,
+      "password_card": "OPTIONAL",
+      "enrollment_data_available": true,
+      "sources": [
+        {
+          "dept": "法律與政府學系碩士班",
+          "class": "不分類"
+        }
+      ],
+      "time_parsed": [
+        {
+          "day": 0,
+          "start": 6,
+          "end": 8
+        }
+      ],
+      "rules_parsed": [
+        {
+          "priority": 1,
+          "rules": {
+            "system": {
+              "mode": "include",
+              "values": [
+                "碩士班"
+              ]
+            }
+          }
+        }
+      ],
+      "is_required": false
+    },
+    {
+      "課程編號": "74008",
+      "課程代碼": "LG5121",
+      "課程名稱": "近代西方政治思想專題研究",
+      "授課教師": "傅寶玉",
+      "學分": "3",
+      "必選修": "選修",
+      "上課時間/教室": "三678/HK-304",
+      "分發條件": "(1) 學制:限碩士班。 | (2) 系所:限法律與政府學系碩士班。 |",
+      "url": "https://cis.ncu.edu.tw/Course/main/support/courseDetail.html?crs=74008",
+      "dept_name": "法律與政府學系碩士班",
+      "class_name": "不分類",
+      "limit_cnt": 10,
+      "admit_cnt": 0,
+      "wait_cnt": 13,
+      "password_card": "NONE",
+      "enrollment_data_available": true,
+      "sources": [
+        {
+          "dept": "法律與政府學系碩士班",
+          "class": "不分類"
+        }
+      ],
+      "time_parsed": [
+        {
+          "day": 2,
+          "start": 6,
+          "end": 8
+        }
+      ],
+      "rules_parsed": [
+        {
+          "priority": 1,
+          "rules": {
+            "system": {
+              "mode": "include",
+              "values": [
+                "碩士班"
+              ]
+            }
+          }
+        },
+        {
+          "priority": 2,
+          "rules": {
+            "dept": {
+              "mode": "include",
+              "values": [
+                "法律與政府學系碩士班"
+              ]
+            }
+          }
+        }
+      ],
+      "is_required": false
+    },
+    {
+      "課程編號": "74009",
+      "課程代碼": "LG5125",
+      "課程名稱": "行政法專題研究",
+      "授課教師": "陳英鈐",
+      "學分": "3",
+      "必選修": "選修",
+      "上課時間/教室": "四234/HK-103",
+      "分發條件": "(1) 學制:限碩士班。系所:限法律與政府學系碩士班。 |",
+      "url": "https://cis.ncu.edu.tw/Course/main/support/courseDetail.html?crs=74009",
+      "dept_name": "法律與政府學系碩士班",
+      "class_name": "不分類",
+      "limit_cnt": 0,
+      "admit_cnt": 0,
+      "wait_cnt": 11,
+      "password_card": "NONE",
+      "enrollment_data_available": true,
+      "sources": [
+        {
+          "dept": "法律與政府學系碩士班",
+          "class": "不分類"
+        }
+      ],
+      "time_parsed": [
+        {
+          "day": 3,
+          "start": 1,
+          "end": 3
+        }
+      ],
+      "rules_parsed": [
+        {
+          "priority": 1,
+          "rules": {
+            "system": {
+              "mode": "include",
+              "values": [
+                "碩士班"
+              ]
+            },
+            "dept": {
+              "mode": "include",
+              "values": [
+                "法律與政府學系碩士班"
+              ]
+            }
+          }
+        }
+      ],
+      "is_required": false
+    },
+    {
+      "課程編號": "74010",
+      "課程代碼": "LG5130",
+      "課程名稱": "法學寫作與研究方法",
+      "授課教師": "鍾國允",
+      "學分": "3",
+      "必選修": "選修",
+      "上課時間/教室": "一678/HK-103",
+      "分發條件": "",
+      "url": "https://cis.ncu.edu.tw/Course/main/support/courseDetail.html?crs=74010",
+      "dept_name": "法律與政府學系碩士班",
+      "class_name": "不分類",
+      "limit_cnt": 0,
+      "admit_cnt": 0,
+      "wait_cnt": 17,
+      "password_card": "NONE",
+      "enrollment_data_available": true,
+      "sources": [
+        {
+          "dept": "法律與政府學系碩士班",
+          "class": "不分類"
+        }
+      ],
+      "time_parsed": [
+        {
+          "day": 0,
+          "start": 6,
+          "end": 8
+        }
+      ],
+      "rules_parsed": [],
+      "is_required": false
+    },
+    {
+      "課程編號": "74011",
+      "課程代碼": "LG5131",
+      "課程名稱": "科技、社會與政策專題",
+      "授課教師": "黃之棟",
+      "學分": "3",
+      "必選修": "選修",
+      "上課時間/教室": "四567/HK-513",
+      "分發條件": "(1) 學制:限碩士班。系所:限法律與政府學系碩士班。 |",
+      "url": "https://cis.ncu.edu.tw/Course/main/support/courseDetail.html?crs=74011",
+      "dept_name": "法律與政府學系碩士班",
+      "class_name": "不分類",
+      "limit_cnt": 0,
+      "admit_cnt": 0,
+      "wait_cnt": 12,
+      "password_card": "NONE",
+      "enrollment_data_available": true,
+      "sources": [
+        {
+          "dept": "法律與政府學系碩士班",
+          "class": "不分類"
+        }
+      ],
+      "time_parsed": [
+        {
+          "day": 3,
+          "start": 5,
+          "end": 7
+        }
+      ],
+      "rules_parsed": [
+        {
+          "priority": 1,
+          "rules": {
+            "system": {
+              "mode": "include",
+              "values": [
+                "碩士班"
+              ]
+            },
+            "dept": {
+              "mode": "include",
+              "values": [
+                "法律與政府學系碩士班"
+              ]
+            }
+          }
+        }
+      ],
+      "is_required": false
+    },
+    {
+      "課程編號": "74012",
+      "課程代碼": "LG5142",
+      "課程名稱": "經濟刑法與刑事政策專題研究",
+      "授課教師": "溫祖德",
+      "學分": "3",
+      "必選修": "選修",
+      "上課時間/教室": "二678/HK-513",
+      "分發條件": "(1) 學制:限碩士班。系所:限法律與政府學系碩士班。 | (2) 系所:限法律與政府學系碩士在職專班。 | (3) 學制:限碩士在職專班。 |",
+      "url": "https://cis.ncu.edu.tw/Course/main/support/courseDetail.html?crs=74012",
+      "dept_name": "法律與政府學系碩士班",
+      "class_name": "不分類",
+      "limit_cnt": 0,
+      "admit_cnt": 0,
+      "wait_cnt": 23,
+      "password_card": "NONE",
+      "enrollment_data_available": true,
+      "sources": [
+        {
+          "dept": "法律與政府學系碩士班",
+          "class": "不分類"
+        }
+      ],
+      "time_parsed": [
+        {
+          "day": 1,
+          "start": 6,
+          "end": 8
+        }
+      ],
+      "rules_parsed": [
+        {
+          "priority": 1,
+          "rules": {
+            "system": {
+              "mode": "include",
+              "values": [
+                "碩士班"
+              ]
+            },
+            "dept": {
+              "mode": "include",
+              "values": [
+                "法律與政府學系碩士班"
+              ]
+            }
+          }
+        },
+        {
+          "priority": 2,
+          "rules": {
+            "dept": {
+              "mode": "include",
+              "values": [
+                "法律與政府學系碩士在職專班"
+              ]
+            }
+          }
+        },
+        {
+          "priority": 3,
+          "rules": {
+            "system": {
+              "mode": "include",
+              "values": [
+                "碩士在職專班"
+              ]
+            }
+          }
+        }
+      ],
+      "is_required": false
     },
     {
       "課程編號": "76001",
