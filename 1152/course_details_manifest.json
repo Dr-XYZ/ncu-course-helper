@@ -1,7 +1,7 @@
 {
   "source": "https://cis.ncu.edu.tw/Course/main/support/courseDetail.html",
   "catalog": "courses_processed.json",
-  "checked_at_utc": "2026-12-24T16:10:15+00:00",
+  "checked_at_utc": "2026-12-24T17:07:24+00:00",
   "course_count": 2165,
   "pages": {
     "00001": {
@@ -245,8 +245,8 @@
       "sha256": "0f510264aed335b6b458a1f7f1c5af4dd7a7081ad97f93f7a141e74588c15b30"
     },
     "00061": {
-      "bytes": 18988,
-      "sha256": "71a81924f811bd5b6013e33a89e535191b19b2b4f6ce5e1879704ae6675933f3"
+      "bytes": 20941,
+      "sha256": "6d0939937243787caf9a0e1b73614451e519f97136e20c38e9a1fad5e8dad318"
     },
     "00062": {
       "bytes": 19257,
@@ -285,16 +285,16 @@
       "sha256": "4ac43e861105ce5211f97420843fe7b587f5a6d1ff2b49b5ed493c40459bca27"
     },
     "00071": {
-      "bytes": 24813,
-      "sha256": "0921a7b9298daebe743ea3b3e24327bcdd5132372b55bd1b8206aa46db8a31a6"
+      "bytes": 21793,
+      "sha256": "96cd2b88719432f460ef8020e5aabfaef372116c4b610cecfb1af26cd807c436"
     },
     "00072": {
       "bytes": 24778,
       "sha256": "f373f5d4c732d0ac12034c1d144a379e776d802175413b90917cc87e0c70d022"
     },
     "00073": {
-      "bytes": 24960,
-      "sha256": "4a512e0ac1e15281b3397c95f2e8cfb736da0eec8d4b84ca11c36c51335b10dd"
+      "bytes": 21946,
+      "sha256": "e1d653bdd85be188434db847c10b3749b48538310a7a3de8ef8b2441e9ed871b"
     },
     "00074": {
       "bytes": 20397,
@@ -417,8 +417,8 @@
       "sha256": "92dfe473e61b038e3eb69d48a47407f8c9b85713284ce5f679fa91bf05396299"
     },
     "00104": {
-      "bytes": 20817,
-      "sha256": "48066bf39a925ddbd8b21109ce91627e601da5ca675fb6d56a691fb7a9fe282c"
+      "bytes": 20867,
+      "sha256": "8df5befd2eff34f1d62e73cac10076557b35979f37ea0a3bdd20d9c0fb8e8376"
     },
     "00105": {
       "bytes": 19590,
@@ -626,7 +626,7 @@
     },
     "01046": {
       "bytes": 194842,
-      "sha256": "27780c39a56876b9492982126fceb1d094b1cafef9e5f1078025af2ae0a3a3a4"
+      "sha256": "6051775254ba9721b282d2e0a83cc99a62c0eaf8bca402daa0f3335312c57d2a"
     },
     "01047": {
       "bytes": 163574,
@@ -758,7 +758,7 @@
     },
     "01079": {
       "bytes": 87521,
-      "sha256": "316e96f3116c80224b162d886824f8e275b425ed9f1d52fa44d69a3e57a202df"
+      "sha256": "fbd00f4014b4a49ce1b8cfb6325e941cb54b334b3b9c612c52771c426a1af2cf"
     },
     "01080": {
       "bytes": 85039,
