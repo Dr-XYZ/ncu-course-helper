@@ -1,7 +1,7 @@
 {
   "source": "https://cis.ncu.edu.tw/Course/main/support/courseDetail.html",
   "catalog": "courses_processed.json",
-  "checked_at_utc": "2026-12-27T01:06:36+00:00",
+  "checked_at_utc": "2026-12-28T01:07:22+00:00",
   "course_count": 2165,
   "pages": {
     "00001": {
@@ -58,7 +58,7 @@
     },
     "00014": {
       "bytes": 38002,
-      "sha256": "99298807dabbe65f7060e305655f62fbe0024faf70cdd6abbcdf40bfbb036294"
+      "sha256": "2958fc54e9c4170c3f4aaeec55ccd6228b8b75d26220c12a76c96e52f1339531"
     },
     "00015": {
       "bytes": 40346,
@@ -70,7 +70,7 @@
     },
     "00017": {
       "bytes": 32203,
-      "sha256": "8d1789d3214e4480b33619c7234ede3058796b46b4912f5109ca3f84f4697ac7"
+      "sha256": "e889ceacbc99e46c5c3e234cc3b7304e18b2e5a706232d8684414636141d8688"
     },
     "00018": {
       "bytes": 34165,
@@ -1398,11 +1398,11 @@
     },
     "05002": {
       "bytes": 270659,
-      "sha256": "7e27ff155524245829e8ac25243d7025c5631e83a62941cef3f6cb2f2c51ae39"
+      "sha256": "09a9d8d64eaf86ddf33aca5fe55deb1928bcfe33b0a5a4fe3c80799c038de360"
     },
     "05003": {
       "bytes": 262200,
-      "sha256": "3949e7b4694e248b058efa0419220726f3c99c790942aad76b4dbc56bfd63a65"
+      "sha256": "2e0c80bdf068c37683992774501c613b085130a1ff2f9eb0c72155f9ec8bd533"
     },
     "05004": {
       "bytes": 258141,
@@ -2097,8 +2097,8 @@
       "sha256": "30b668d6902d89c44123f4c31195f47df72f55bb638c76f156bd4ad9bbea6790"
     },
     "11030": {
-      "bytes": 34816,
-      "sha256": "56d06b5458be1a4c88f95d11c2a1e06aa2216dd3cf417e4b5c2b416126beb733"
+      "bytes": 40453,
+      "sha256": "3ac2cc8b90cd004f7302b290f464cd2f077575f03234a98895d3e230288f44a6"
     },
     "11031": {
       "bytes": 42604,
@@ -2902,7 +2902,7 @@
     },
     "21009": {
       "bytes": 84265,
-      "sha256": "2d91502f9140a60a229593c4d96442395ff31407b493631c8666b473edb2fe51"
+      "sha256": "667b978d49fa95884e0618b5165c2d1913041181997d912e1afd2b35b1816a05"
     },
     "21010": {
       "bytes": 64734,
@@ -3381,8 +3381,8 @@
       "sha256": "7d32d3f8397e3a005f68e8f7a734e07715808eeff163d07cab2898e383eafd8d"
     },
     "22062": {
-      "bytes": 10544,
-      "sha256": "b9d73b3990bd1cb6ccad850e4eb47cfd981e0e556da1294052a5509ddd4bf999"
+      "bytes": 12257,
+      "sha256": "0a2c1d56f178675fc9bd4a270162f3b7c05badaee5c10a6b790fe016c992c861"
     },
     "22063": {
       "bytes": 14641,
@@ -5897,12 +5897,12 @@
       "sha256": "e313298892c7f0b2c14de2492b77cdf55ba2ce0796b9a382bf478b82deedb183"
     },
     "46004": {
-      "bytes": 15651,
-      "sha256": "757e7ed8e98d78502eecbffee6a91401eda984e64d7c2439eb66f433e795578f"
+      "bytes": 15627,
+      "sha256": "64cbeed2d1e88cdda8f25fe5fb6c4215e0578766e7a80aaafcb562970fe4b034"
     },
     "46005": {
-      "bytes": 15968,
-      "sha256": "8adbf0633d86c11851c99894382b1996ed8eb7b8d61c6a7a621b0babcb218404"
+      "bytes": 15944,
+      "sha256": "789627afd2fe41e712d05baa39172b7857e75ef95b05df02eb34f2e72599b755"
     },
     "46006": {
       "bytes": 8807,
@@ -5929,8 +5929,8 @@
       "sha256": "131ebe252529523397cce36f01087842923ac41f0c6ea3da20f80e2d8dfa9d30"
     },
     "46012": {
-      "bytes": 9091,
-      "sha256": "95cb94b8a392689365a4b12ea4b89e95fc4d638bcec374da14dc7ff98c00b877"
+      "bytes": 9121,
+      "sha256": "b12bcabf88c8901c0a283519e52d268db956c53edcb3fe14b5d0a89a95892b07"
     },
     "46013": {
       "bytes": 11062,
@@ -7397,8 +7397,8 @@
       "sha256": "81c9a3c083a5e58d93fb4a812f5ce24d51b939769477f0c37f529926c984c12d"
     },
     "62037": {
-      "bytes": 5700,
-      "sha256": "92abeba64cb8bd61258d920231138ee3b93b6922bea56eeb366f4fcbc5c8bdac"
+      "bytes": 11426,
+      "sha256": "5bdec30c630c61218aa60e5dd59150e3b3ed93f4cbc41073453ac09273da3721"
     },
     "62038": {
       "bytes": 10907,
@@ -7517,8 +7517,8 @@
       "sha256": "180c594d68d2706a176e8a87f2cf5f4fa361628e1e2ec431f9ba6b90baeaa073"
     },
     "62067": {
-      "bytes": 5237,
-      "sha256": "50a7becdcf1d24c97155817002c87016f3d3a094fd8a23476bd7a5561138e064"
+      "bytes": 8611,
+      "sha256": "b641f7ee1ea45d6dbe714d96fe2d0b3e9b83e86878fe71577f75f6e0dd897967"
     },
     "63001": {
       "bytes": 22281,
